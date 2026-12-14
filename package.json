@@ -1,0 +1,21 @@
+{
+  "name": "atelier-ronde",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Atelier Ronde — portfolio site for an architect working in round, harmonious form.",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "start": "node src/server.ts",
+    "dev": "node --watch src/server.ts",
+    "test": "node --test tests/"
+  },
+  "dependencies": {
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "puppeteer-core": "^26.1.0"
+  }
+}
