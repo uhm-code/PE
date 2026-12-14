@@ -1,6 +1,6 @@
 node_modules/
-data/
-shots/
+/data/
+/shots/
 *.log
 .env
 .env.*
