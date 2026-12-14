@@ -34,14 +34,14 @@ var import_node_url = require("node:url");
 
 // src/data/projects.ts
 var PROJECT_BASE = [
-  { slug: "casa-curva", year: 2023, typology: "residential", status: "completed", areaM2: 210, planSeed: 1187 },
-  { slug: "paviljoen-rond", year: 2021, typology: "cultural", status: "completed", areaM2: 340, planSeed: 4021 },
-  { slug: "teahouse-of-nine-arcs", year: 2019, typology: "cultural", status: "completed", areaM2: 62, planSeed: 7733 },
-  { slug: "cupula-library", year: 2022, typology: "civic", status: "completed", areaM2: 1850, planSeed: 2560 },
-  { slug: "the-clay-ring", year: 2024, typology: "hospitality", status: "completed", areaM2: 920, planSeed: 9184 },
-  { slug: "rotunda-bathhouse", year: 2018, typology: "civic", status: "completed", areaM2: 1240, planSeed: 6312 },
-  { slug: "silo-sonata", year: 2020, typology: "reuse", status: "completed", areaM2: 2600, planSeed: 3477 },
-  { slug: "sunroom-for-two", year: 2025, typology: "residential", status: "inProgress", areaM2: 34, planSeed: 8815 }
+  { slug: "casa-curva", year: 1979, typology: "residential", status: "completed", areaM2: 210, planSeed: 1187 },
+  { slug: "paviljoen-rond", year: 1986, typology: "cultural", status: "completed", areaM2: 340, planSeed: 4021 },
+  { slug: "teahouse-of-nine-arcs", year: 1993, typology: "cultural", status: "completed", areaM2: 62, planSeed: 7733 },
+  { slug: "cupula-library", year: 2001, typology: "civic", status: "completed", areaM2: 1850, planSeed: 2560 },
+  { slug: "the-clay-ring", year: 2009, typology: "hospitality", status: "completed", areaM2: 920, planSeed: 9184 },
+  { slug: "rotunda-bathhouse", year: 2016, typology: "civic", status: "completed", areaM2: 1240, planSeed: 6312 },
+  { slug: "silo-sonata", year: 2021, typology: "reuse", status: "completed", areaM2: 2600, planSeed: 3477 },
+  { slug: "sunroom-for-two", year: 2024, typology: "residential", status: "inProgress", areaM2: 34, planSeed: 8815 }
 ];
 var JOURNAL_BASE = [
   { slug: "against-the-right-angle", date: "2025-11-04", readingMinutes: 5 },
@@ -143,7 +143,7 @@ var import_node_path = require("node:path");
 var import_node_os = require("node:os");
 var import_node_crypto = require("node:crypto");
 var IS_SERVERLESS = Boolean(process.env.VERCEL || process.env.AWS_LAMBDA_FUNCTION_NAME);
-var DATA_DIR = process.env.DATA_DIR ?? (IS_SERVERLESS ? (0, import_node_path.join)((0, import_node_os.tmpdir)(), "atelier-ronde") : (0, import_node_path.join)(process.cwd(), "data"));
+var DATA_DIR = process.env.DATA_DIR ?? (IS_SERVERLESS ? (0, import_node_path.join)((0, import_node_os.tmpdir)(), "atmarati-architects") : (0, import_node_path.join)(process.cwd(), "data"));
 var ENQUIRY_FILE = (0, import_node_path.join)(DATA_DIR, "enquiries.jsonl");
 function makeReference(now = /* @__PURE__ */ new Date()) {
   const stamp = [
@@ -4419,12 +4419,18 @@ var LEGACY_REDIRECTS = {
 
 // src/i18n/fr.ts
 var fr = {
-  site: { name: "Atelier Ronde", tagline: "Mirea Solano \xB7 architecte" },
+  site: {
+    name: "Atmarati Architects",
+    tagline: "Pierre Elouard \xB7 architecte",
+    email: "contact@atmarati.example",
+    phone: "+91 413 000 0000",
+    phoneHref: "+914130000000"
+  },
   a11y: {
     skip: "Aller au contenu",
     mainNav: "Navigation principale",
     langNav: "Langue",
-    brandHome: "Atelier Ronde \u2014 accueil",
+    brandHome: "Atmarati Architects \u2014 accueil",
     themeToDark: "Passer au th\xE8me sombre",
     themeToLight: "Passer au th\xE8me clair",
     breadcrumb: "Fil d\u2019Ariane",
@@ -4435,23 +4441,23 @@ var fr = {
   },
   nav: { work: "Projets", studio: "Agence", journal: "Journal", contact: "Contact" },
   footer: {
-    note: "Un petit atelier pour des b\xE2timents qui s\u2019incurvent. Fond\xE9 en 2011 \xE0 Lisbonne, actif en Europe, en Afrique du Nord et au Japon.",
+    note: "L\u2019agence de Pierre Elouard, \xE0 Auroville depuis 1972 : des b\xE2timents de terre, de chaux et de bois, dessin\xE9s en courbes pour le climat du Tamil Nadu.",
     studioHeading: "Atelier",
     workLink: "Projets",
     aboutLink: "L\u2019agence",
     journalLink: "Journal",
     enquiries: "Demandes",
     contactHeading: "Contact",
-    address: "Rua da Curva 14, 1200-109 Lisbonne",
-    legal: (year) => `\xA9 ${year} Atelier Ronde. Site de d\xE9monstration \u2014 projets, clients et distinctions sont fictifs.`,
+    address: "Atmarati Architects, Auroville 605101, Tamil Nadu, Inde",
+    legal: (year) => `\xA9 ${year} Atmarati Architects. Site de d\xE9monstration \u2014 les projets, clients et distinctions pr\xE9sent\xE9s sont fictifs.`,
     backToTop: "Retour en haut"
   },
   home: {
-    eyebrow: "Lisbonne \xB7 en pratique depuis 2011",
-    titleBefore: "Des b\xE2timents qui ",
+    eyebrow: "Auroville, Inde \xB7 depuis 1972",
+    titleBefore: "Cinquante ans de b\xE2timents qui ",
     titleEm: "s\u2019incurvent",
-    titleAfter: " vers ceux qui les habitent.",
-    lede: "L\u2019Atelier Ronde est le studio de l\u2019architecte Mirea Solano. Nous dessinons des pi\xE8ces en cercles, en arcs et en murs continus \u2014 non que l\u2019angle droit soit fautif, mais parce qu\u2019une courbe peut tenir une cour, un arbre ou une conversation comme un carr\xE9 y parvient rarement.",
+    titleAfter: " sous le soleil du Tamil Nadu.",
+    lede: "Pierre Elouard est arriv\xE9 \xE0 Auroville en 1972 et n\u2019en est pas reparti. Il dessine depuis des pi\xE8ces en cercles, en arcs et en murs continus \u2014 non que l\u2019angle droit soit fautif, mais parce qu\u2019une courbe tient mieux l\u2019ombre, la mousson et la conversation qu\u2019un carr\xE9.",
     ctaWork: "Voir les projets",
     ctaContact: "Engager la conversation",
     stats: {
@@ -4459,7 +4465,7 @@ var fr = {
       builtValue: (n) => `${n} projets`,
       boards: "Sur la table \xE0 dessin",
       boardsValue: (n) => `${n} en cours`,
-      countries: "Pays",
+      sites: "Lieux",
       drawn: "Dessin\xE9s",
       drawnValue: (total) => `${total} m\xB2`
     },
@@ -4475,20 +4481,20 @@ var fr = {
       principles: [
         {
           title: "Le terrain dessine d\u2019abord",
-          body: "Nous commen\xE7ons par l\u2019arbre, la pente, le vent dominant, la fen\xEAtre du voisin. Le plan est une r\xE9ponse, pas un gabarit \u2014 c\u2019est pourquoi deux de nos b\xE2timents ne partagent jamais la m\xEAme silhouette."
+          body: "Nous commen\xE7ons par le banian, la pente, le vent de mousson, la fen\xEAtre du voisin. Le plan est une r\xE9ponse, pas un gabarit \u2014 c\u2019est pourquoi deux de nos b\xE2timents ne partagent jamais la m\xEAme silhouette."
         },
         {
           title: "Une courbe doit gagner sa place",
-          body: "Une courbe qui n\u2019explique rien est un carr\xE9 mieux \xE9lev\xE9. Chaque arc de notre travail se rattache \xE0 la lumi\xE8re, au mouvement, \xE0 l\u2019acoustique ou \xE0 la structure \u2014 et nous dessinons volontiers un mur droit quand c\u2019est la r\xE9ponse honn\xEAte."
+          body: "Une courbe qui n\u2019explique rien est un carr\xE9 mieux \xE9lev\xE9. Chaque arc de notre travail se rattache \xE0 l\u2019ombre, au mouvement de l\u2019air, \xE0 l\u2019acoustique ou \xE0 la structure \u2014 et nous dessinons volontiers un mur droit quand c\u2019est la r\xE9ponse honn\xEAte."
         },
         {
           title: "B\xE2tir avec ce qui est d\xE9j\xE0 l\xE0",
-          body: "La terre crue du terrassement, la brique de l\u2019aile d\xE9molie, huit silos laiss\xE9s debout. R\xE9employer n\u2019est pas une contrainte que l\u2019on tol\xE8re ; c\u2019est presque toujours la meilleure id\xE9e du b\xE2timent."
+          body: "La terre rouge du terrassement, la chaux du Tamil Nadu, la brique de l\u2019aile d\xE9molie, les madriers d\u2019un hangar qu\u2019on ne d\xE9monte pas. R\xE9employer n\u2019est pas une contrainte que l\u2019on tol\xE8re ; c\u2019est presque toujours la meilleure id\xE9e du b\xE2timent."
         }
       ]
     },
-    quote: "Une pi\xE8ce ronde est g\xE9n\xE9reuse avec une table, un lit, une chaise et quelqu\u2019un qui lit \u2014 c\u2019est-\xE0-dire l\u2019essentiel de ce \xE0 quoi sert une maison.",
-    quoteFooter: "Mirea Solano, extrait du journal",
+    quote: "Une pi\xE8ce ronde est g\xE9n\xE9reuse avec un lit, une natte, une chaise et quelqu\u2019un qui lit \xE0 l\u2019ombre \u2014 c\u2019est-\xE0-dire l\u2019essentiel de ce \xE0 quoi sert une maison sous ce climat.",
+    quoteFooter: "Pierre Elouard, extrait du journal",
     journal: {
       eyebrow: "Journal",
       title: "Notes depuis la table \xE0 dessin",
@@ -4505,9 +4511,9 @@ var fr = {
   projects: {
     eyebrow: "Projets",
     title: "Chaque b\xE2timent, et la forme qu\u2019il a d\xE9fendue",
-    lede: (total) => `${total} projets depuis 2018. Filtrez par type de b\xE2timent, ou cherchez un lieu, un mat\xE9riau, un mot qui vous intrigue.`,
+    lede: (total) => `${total} projets, de 1979 \xE0 aujourd\u2019hui, tous dans le Tamil Nadu et \xE0 Auroville. Filtrez par type de b\xE2timent, ou cherchez un lieu, un mat\xE9riau, un mot qui vous intrigue.`,
     searchLabel: "Rechercher un projet",
-    searchPlaceholder: "Oaxaca, bois, cour\u2026",
+    searchPlaceholder: "Auroville, terre, cour\u2026",
     searchButton: "Rechercher",
     sortLabel: "Trier par",
     apply: "Appliquer",
@@ -4521,7 +4527,8 @@ var fr = {
     emptyTitle: "Rien ne s\u2019est encore courb\xE9 ainsi.",
     emptyBody: "\xC9largissez la recherche, ou effacez les filtres pour tout parcourir.",
     clearFilters: "Effacer les filtres",
-    cardLabel: (title) => `Plan de ${title}`
+    cardLabel: (title) => `Plan de ${title}`,
+    disclaimer: "Les projets pr\xE9sent\xE9s sur ce site sont des contenus de d\xE9monstration. L\u2019\u0153uvre r\xE9elle de Pierre Elouard comprend notamment Recueillement, Courage, l\u2019auditorium de l\u2019Alliance fran\xE7aise et des b\xE2timents scolaires."
   },
   project: {
     facts: {
@@ -4539,56 +4546,55 @@ var fr = {
     moreEyebrow: "Dans la m\xEAme veine",
     moreTitle: (type) => `Autres projets \u2014 ${type.toLowerCase()}`,
     caption: (title, year) => `Plan g\xE9n\xE9r\xE9 \u2014 ${title}, ${year}. Hors \xE9chelle.`,
-    planLabel: (title) => `Plan de ${title}`
+    planLabel: (title) => `Plan de ${title}`,
+    disclaimer: "Contenu de d\xE9monstration : ce projet est fictif. L\u2019\u0153uvre r\xE9elle de Pierre Elouard comprend notamment Recueillement, Courage, l\u2019auditorium de l\u2019Alliance fran\xE7aise et des b\xE2timents scolaires."
   },
   studio: {
     eyebrow: "Agence",
-    title: "Un petit atelier, dessin\xE9 en cercles",
-    lede: "Six personnes \u2014 cinq \xE0 Lisbonne, une \xE0 Kyoto \u2014 et une r\xE8gle tenue depuis 2011 : ne jamais accepter plus de projets que nous ne pouvons en dessiner \xE0 la main.",
-    portraitCaption: "Mirea Solano \xB7 fondatrice",
-    bioHeading: "Mirea Solano",
+    title: "Pierre Elouard",
+    lede: "Architecte et b\xE2tisseur autodidacte \xB7 Auroville, Inde",
+    portraitCaption: "Pierre Elouard \xB7 Auroville",
+    bioHeading: "Pierre Elouard",
     bio: [
-      "Je me suis form\xE9e comme architecte \xE0 Barcelone et comme \xE9b\xE9niste \xE0 G\xE9rone, dans cet ordre, ce qui explique sans doute que je pense les b\xE2timents \xE0 l\u2019\xE9chelle de la main. Pendant onze ans, j\u2019ai travaill\xE9 sur des b\xE2timents rectangulaires pour des programmes rectangulaires, et j\u2019en \xE9tais discr\xE8tement malheureuse.",
-      "L\u2019Atelier Ronde a commenc\xE9 par une petite commande que personne ne voulait : une pi\xE8ce de jardin enroul\xE9e autour d\u2019un citronnier. L\u2019arbre a refus\xE9 de bouger, la pi\xE8ce s\u2019est donc courb\xE9e. Tout ce qui a suivi est parti d\u2019un refus du m\xEAme ordre \u2014 une pente, un silo, neuf vues, douze chambres qui ne peuvent pas \xEAtre \xE9gales.",
-      "Ce qui m\u2019int\xE9resse, ce sont les b\xE2timents g\xE9n\xE9reux plut\xF4t qu\u2019impressionnants : des pi\xE8ces o\xF9 l\u2019on s\u2019attarde, o\xF9 l\u2019acoustique pardonne une conversation forte, o\xF9 la mati\xE8re pourra \xEAtre r\xE9par\xE9e \xE0 la main dans cinquante ans. L\u2019essentiel de notre travail se d\xE9cide en coupe et dans les dessins d\u2019agencement, pas dans l\u2019image de synth\xE8se."
+      "Depuis plus de cinquante ans, Pierre Elouard contribue \xE0 donner forme \xE0 Auroville, la cit\xE9 internationale exp\xE9rimentale du Tamil Nadu consacr\xE9e \xE0 l\u2019unit\xE9 humaine.",
+      "Venu de France dans les premi\xE8res ann\xE9es d\u2019Auroville, il d\xE9couvre un plateau aride et \xE9rod\xE9. Sans formation d\u2019architecte, il apprend comme Auroville elle-m\xEAme se construit : en faisant. Dans les ann\xE9es 1970, sur les premiers chantiers, il b\xE2tit les premi\xE8res maisons d\u2019Auromod\xE8le sous la direction de Roger Anger, l\u2019architecte en chef d\u2019Auroville. Avec Cristo et d\u2019autres, il fonde l\u2019un des premiers services de construction de la communaut\xE9, qui r\xE9alise des maisons, des \xE9coles et des ateliers. Chaque projet lui apprend quelque chose de nouveau. \xC0 la fin des ann\xE9es 1980, il est devenu le principal constructeur d\u2019Auroville : il dirige une \xE9quipe de 250 artisans et a r\xE9alis\xE9 presque tous les grands b\xE2timents de la cit\xE9. Il passe ensuite de la construction \xE0 la conception.",
+      "Ayant appris de ses mains, Pierre a toujours pens\xE9 qu\u2019un bon b\xE2timent commence par une relation consciente avec la mati\xE8re. Il a pass\xE9 des d\xE9cennies \xE0 transmettre ce savoir. Il a form\xE9 des ma\xE7ons, des charpentiers et des \xE9lectriciens de la r\xE9gion, et il a plaid\xE9 pour la cr\xE9ation d\u2019une \xE9cole technique \xE0 Auroville. Beaucoup de jeunes architectes ont appris leur m\xE9tier sur ses chantiers, comme lui avait appris le sien.",
+      "Son \u0153uvre couvre Auroville et Pondich\xE9ry. On y trouve des maisons particuli\xE8res comme Recueillement, des logements communautaires comme Courage, l\u2019auditorium de l\u2019Alliance fran\xE7aise dans le parc de la Maison Bellocq et des b\xE2timents scolaires pour les enfants de la r\xE9gion. Avec son agence, Atmarati Architects, il continue de concevoir des b\xE2timents adapt\xE9s au climat de l\u2019Inde du Sud, qui mettent en valeur le savoir-faire local et l\u2019esprit des lieux.",
+      "Apr\xE8s un demi-si\xE8cle, la vie de Pierre se confond avec l\u2019histoire b\xE2tie d\u2019Auroville. Peu de gens ont autant fait pour transformer une vision sur papier en une ville o\xF9 l\u2019on vit vraiment."
     ],
-    signoff: "\u2014 Mirea, Lisbonne, 2025",
-    historyEyebrow: "Histoire",
-    historyTitle: "Quatorze ann\xE9es, en bref",
+    signoff: "Atmarati Architects \xB7 Auroville",
+    historyEyebrow: "Parcours",
+    historyTitle: "Cinquante ans de chantiers",
     timeline: [
-      { year: "2011", text: "L\u2019atelier ouvre dans deux pi\xE8ces au-dessus d\u2019une boulangerie, \xE0 Alfama, Lisbonne." },
-      { year: "2015", text: "Premi\xE8re commande publique : une salle de lecture pour une biblioth\xE8que paroissiale, dessin\xE9e d\u2019une seule courbe." },
-      { year: "2018", text: "Les Bains Rotonde ouvrent \xE0 Budapest ; l\u2019atelier passe \xE0 six personnes." },
-      { year: "2021", text: "Le Paviljoen Rond est assembl\xE9 en onze jours, sans grue \xE0 tour." },
-      { year: "2023", text: "Casa Curva est livr\xE9e ; l\u2019atelier cesse d\u2019accepter plus de quatre projets par an." },
-      { year: "2025", text: "La Chambre du soleil entre en chantier \u2014 le plus petit b\xE2timent que nous ayons dessin\xE9." }
+      { year: "ann\xE9es 1970", text: "Premi\xE8res maisons d\u2019Auromod\xE8le, sous la direction de Roger Anger, architecte en chef d\u2019Auroville." },
+      { year: "ann\xE9es 1970", text: "Fonde avec Cristo et d\u2019autres l\u2019un des premiers services de construction de la communaut\xE9 : maisons, \xE9coles, ateliers." },
+      { year: "fin des ann\xE9es 1980", text: "Principal constructeur d\u2019Auroville : 250 artisans, et presque tous les grands b\xE2timents de la cit\xE9." },
+      { year: "ann\xE9es 1990", text: "Passe de la construction \xE0 la conception ; forme ma\xE7ons, charpentiers et \xE9lectriciens de la r\xE9gion." },
+      { year: "aujourd\u2019hui", text: "Avec Atmarati Architects, con\xE7oit des b\xE2timents adapt\xE9s au climat de l\u2019Inde du Sud, attentifs au savoir-faire local." }
     ],
-    peopleEyebrow: "\xC9quipe",
-    peopleTitle: "Qui dessine quoi",
-    people: [
-      { name: "Mirea Solano", role: "Fondatrice, architecte \xB7 Lisbonne" },
-      { name: "Tom\xE1s Beir\xE3o", role: "Associ\xE9, structures \xB7 Lisbonne" },
-      { name: "Ilse Vandenberg", role: "Associ\xE9e, r\xE9affectation \xB7 Lisbonne" },
-      { name: "Noor Haddad", role: "Responsable des plans et des maquettes \xB7 Lisbonne" },
-      { name: "Rui Palma", role: "Direction de l\u2019atelier \xB7 Lisbonne" },
-      { name: "Kenji Aoki", role: "Mise en \u0153uvre et d\xE9tails \xB7 Kyoto" }
+    transmissionEyebrow: "Transmission",
+    transmissionTitle: "Ce qui se transmet",
+    transmission: [
+      "Il a form\xE9 des ma\xE7ons, des charpentiers et des \xE9lectriciens de la r\xE9gion.",
+      "Il a plaid\xE9 pour la cr\xE9ation d\u2019une \xE9cole technique \xE0 Auroville.",
+      "Beaucoup de jeunes architectes ont appris leur m\xE9tier sur ses chantiers."
     ],
-    workWith: "Travailler avec l\u2019atelier",
-    numbersEyebrow: "L\u2019atelier en chiffres",
-    numbersTitle: "Ce que nous pouvons vraiment affirmer",
-    numbers: {
-      projects: "Projets dans ce portfolio",
-      completed: "Livr\xE9s et en usage",
-      people: "Personnes \xE0 l\u2019atelier",
-      perYear: "Projets accept\xE9s par an"
-    },
-    fineprint: "Les chiffres ne comptent que le travail publi\xE9 sur ce site ; rien n\u2019est estim\xE9.",
-    portraitLabel: "Dessin circulaire abstrait utilis\xE9 comme portrait de l\u2019atelier"
+    workWith: "Travailler avec l\u2019agence",
+    statsEyebrow: "L\u2019agence en chiffres",
+    statsTitle: "Ce que l\u2019on peut affirmer",
+    stats: [
+      { label: "Ann\xE9es \xE0 Auroville", value: "53" },
+      { label: "Artisans au plus fort", value: "250" },
+      { label: "Villes", value: "Auroville et Pondich\xE9ry" },
+      { label: "Agence", value: "Atmarati Architects" }
+    ],
+    fineprint: "Chiffres issus du parcours de Pierre Elouard \xE0 Auroville ; aucune estimation.",
+    portraitLabel: "Dessin circulaire abstrait utilis\xE9 comme portrait de l\u2019agence"
   },
   journal: {
     eyebrow: "Journal",
     title: "Notes depuis la table \xE0 dessin",
-    lede: "Courts essais sur les courbes, la main-d\u2019\u0153uvre et les arguments qu\u2019un b\xE2timent avance pour lui-m\xEAme.",
+    lede: "Courts essais sur les courbes, la mousson et les arguments qu\u2019un b\xE2timent avance pour lui-m\xEAme.",
     readMinutes: (n) => `${n} min de lecture`,
     ctaTitle: "Vous pr\xE9f\xE9rez en parler ?",
     ctaLede: "Nous r\xE9pondons aux lettres, et nous y r\xE9pondons s\xE9rieusement.",
@@ -4610,13 +4616,13 @@ var fr = {
     optional: "(facultatif)",
     chooseOne: "Choisir\u2026",
     budgetUndefined: "Je pr\xE9f\xE8re ne pas le dire pour l\u2019instant",
-    consentLabel: "J\u2019accepte que l\u2019Atelier Ronde me r\xE9ponde par courriel au sujet de cette demande.",
+    consentLabel: "J\u2019accepte qu\u2019Atmarati Architects me r\xE9ponde par courriel au sujet de cette demande.",
     messageCount: (n) => `${n} / 2000 caract\xE8res`,
     submit: "Envoyer la demande",
     fineprint: "Nous conservons votre demande pour y r\xE9pondre, rien d\u2019autre. Pas de lettre d\u2019information, pas de pistage.",
     asideDirect: "Ou \xE9crire directement",
     asideHours: "Horaires de l\u2019atelier",
-    asideHoursText: "Du lundi au jeudi, 9 h \u2013 18 h (WET). Visites sur rendez-vous ; l\u2019\xE9tag\xE8re \xE0 maquettes vaut le d\xE9placement.",
+    asideHoursText: "Du lundi au jeudi, 9 h \u2013 18 h (IST). Visites sur rendez-vous ; l\u2019\xE9tag\xE8re \xE0 maquettes vaut le d\xE9placement.",
     asideNext: "La suite",
     steps: [
       "Nous lisons et r\xE9pondons sous huit jours.",
@@ -4659,7 +4665,7 @@ var fr = {
       consent: "Merci de confirmer que nous pouvons vous r\xE9pondre.",
       expired: "Ce formulaire a expir\xE9. Renvoyez votre demande \u2014 le texte ci-dessous est conserv\xE9.",
       tooMany: (minutes) => `Trop de demandes depuis cette connexion. R\xE9essayez dans ${minutes} minutes.`,
-      rateLimited: (minutes) => `L\u2019atelier a re\xE7u plusieurs demandes depuis cette connexion. R\xE9essayez dans ${minutes} minutes, ou \xE9crivez \xE0 studio@atelier-ronde.example.`,
+      rateLimited: (minutes) => `L\u2019atelier a re\xE7u plusieurs demandes depuis cette connexion. R\xE9essayez dans ${minutes} minutes, ou \xE9crivez \xE0 contact@atmarati.example.`,
       bodyTooLarge: "Ce message \xE9tait trop long. Restez sous 2000 caract\xE8res.",
       badBody: "Le formulaire n\u2019a pas pu \xEAtre lu. Merci de r\xE9essayer."
     }
@@ -4669,7 +4675,7 @@ var fr = {
     notFoundLede: "L\u2019adresse demand\xE9e ne fait pas partie du b\xE2timent. Elle a peut-\xEAtre \xE9t\xE9 renomm\xE9e, ou le dessin n\u2019a jamais exist\xE9.",
     notFoundCta: "Parcourir les projets",
     serverTitle: "Quelque chose a \xE9chou\xE9 de notre c\xF4t\xE9",
-    serverLede: "La page n\u2019a pas pu \xEAtre dessin\xE9e \xE0 l\u2019instant. Rien n\u2019est perdu si vous envoyiez une demande \u2014 r\xE9essayez, ou \xE9crivez \xE0 studio@atelier-ronde.example.",
+    serverLede: "La page n\u2019a pas pu \xEAtre dessin\xE9e \xE0 l\u2019instant. Rien n\u2019est perdu si vous envoyiez une demande \u2014 r\xE9essayez, ou \xE9crivez \xE0 contact@atmarati.example.",
     serverCta: "Retour \xE0 l\u2019atelier",
     serverSecondary: "Nous \xE9crire plut\xF4t",
     backHome: "Retour \xE0 l\u2019atelier"
@@ -4694,25 +4700,25 @@ var fr = {
   },
   meta: {
     home: {
-      title: "Atelier Ronde",
-      description: "L\u2019Atelier Ronde est le studio lisbo\xE8te de l\u2019architecte Mirea Solano \u2014 des b\xE2timents dessin\xE9s en cercles, en arcs et en murs continus."
+      title: "Atmarati Architects",
+      description: "Pierre Elouard, architecte \xE0 Auroville depuis 1972 : des b\xE2timents de terre et de chaux, dessin\xE9s en cercles, en arcs et en murs continus."
     },
     projects: {
       title: "Projets",
-      description: "Une s\xE9lection de projets de l\u2019Atelier Ronde."
+      description: "Une s\xE9lection de projets d\u2019Atmarati Architects, \xE0 Auroville et dans le Tamil Nadu."
     },
     project: (title, summary) => ({ title, description: summary }),
     studio: {
       title: "Agence",
-      description: "Mirea Solano et cinq coll\xE8gues \xE0 Lisbonne : un petit atelier pour des b\xE2timents qui s\u2019incurvent."
+      description: "Pierre Elouard, architecte et b\xE2tisseur autodidacte \xE0 Auroville depuis plus de cinquante ans."
     },
     journal: {
       title: "Journal",
-      description: "Courts essais sur les courbes, la main-d\u2019\u0153uvre et les arguments qu\u2019un b\xE2timent avance pour lui-m\xEAme."
+      description: "Courts essais sur les courbes, la mousson et les arguments qu\u2019un b\xE2timent avance pour lui-m\xEAme."
     },
     contact: {
       title: "Demandes",
-      description: "\xC9crire \xE0 l\u2019Atelier Ronde \xE0 propos d\u2019un terrain, d\u2019un programme ou d\u2019une pi\xE8ce qui n\u2019a jamais fonctionn\xE9."
+      description: "\xC9crire \xE0 Atmarati Architects \xE0 propos d\u2019un terrain, d\u2019un programme ou d\u2019une pi\xE8ce qui n\u2019a jamais fonctionn\xE9."
     },
     thankYou: { title: "Merci", description: "Votre demande est arriv\xE9e \xE0 l\u2019atelier." },
     notFound: { title: "Page introuvable", description: "Cette page n\u2019existe pas." },
@@ -4736,45 +4742,45 @@ var frContent = {
     "casa-curva": {
       title: "Casa Curva",
       subtitle: "Une maison qui tient son jardin comme une main en creux",
-      location: "Oaxaca, Mexique",
+      location: "Auroville, Tamil Nadu",
       client: "Priv\xE9",
-      materials: ["Terre crue", "Enduit de chaux", "Pin r\xE9cup\xE9r\xE9"],
-      summary: "Une maison de plain-pied dessin\xE9e d\u2019un seul trait courbe autour d\u2019une cour, pour que chaque pi\xE8ce s\u2019ouvre deux fois : \xE0 l\u2019ombre et au soleil.",
+      materials: ["Terre crue", "Enduit de chaux", "Teck r\xE9cup\xE9r\xE9"],
+      summary: "Une maison de plain-pied dessin\xE9e d\u2019un seul trait courbe autour d\u2019un banian, pour que chaque pi\xE8ce s\u2019ouvre deux fois : \xE0 l\u2019ombre et au soleil.",
       story: [
-        "Le programme \xE9tait banal \u2014 une maison pour deux personnes et beaucoup de livres \u2014 mais le terrain demandait autre chose. Il \xE9tait en pente, avec un jacaranda au centre : un plan rectangulaire aurait signifi\xE9 abattre l\u2019arbre ou construire un couloir \xE0 c\xF4t\xE9. La maison est donc devenue un croissant, et l\u2019arbre le milieu du plan.",
-        "Les murs sont en terre crue issue du terrassement, m\xEAl\xE9e d\u2019un peu de chaux et laiss\xE9e non scell\xE9e, si bien que les pi\xE8ces changent l\xE9g\xE8rement de couleur avec la saison. Rien dans la maison ne se rencontre \xE0 angle droit, sauf les biblioth\xE8ques, que les clients ont exig\xE9es et qui, \xE0 l\u2019usage, opposent une belle obstination \xE0 toute cette courbure."
+        "Le programme \xE9tait banal \u2014 une maison pour deux personnes et beaucoup de livres \u2014 mais le terrain demandait autre chose. Il descendait vers l\u2019ouest, avec un vieux banian au centre : un plan rectangulaire aurait signifi\xE9 abattre l\u2019arbre ou construire un couloir \xE0 c\xF4t\xE9. La maison est donc devenue un croissant, et l\u2019arbre le milieu du plan.",
+        "Les murs sont en terre crue issue du terrassement, m\xEAl\xE9e d\u2019un peu de chaux et laiss\xE9e non scell\xE9e, si bien que les pi\xE8ces changent l\xE9g\xE8rement de couleur avec la mousson. Rien dans la maison ne se rencontre \xE0 angle droit, sauf les biblioth\xE8ques, que les clients ont exig\xE9es et qui, \xE0 l\u2019usage, opposent une belle obstination \xE0 toute cette courbure."
       ],
       highlights: [
         "Un seul mur continu de terre crue, 41 m, coul\xE9 en neuf lev\xE9es",
         "Chaque pi\xE8ce s\u2019ouvre sur la cour et sur un jardin ext\xE9rieur",
         "Aucun couloir : la circulation est la partie la plus large de la courbe"
       ],
-      awards: ["Prix r\xE9gional de la construction en terre, 2024"]
+      awards: ["Prix r\xE9gional de la construction en terre, 1981"]
     },
     "paviljoen-rond": {
-      title: "Paviljoen Rond",
-      subtitle: "Un pavillon de lecture o\xF9 il n\u2019y a aucun angle o\xF9 s\u2019asseoir",
-      location: "Rotterdam, Pays-Bas",
-      client: "Fondation Dockyard Reading Rooms",
-      materials: ["Bois lamell\xE9-crois\xE9", "Verre coul\xE9", "Li\xE8ge"],
-      summary: "Une salle de lecture publique circulaire dans un ancien chantier naval, construite comme un anneau de nervures de bois avec un \u0153il vitr\xE9 en son centre.",
+      title: "Pavillon Rond",
+      subtitle: "Une salle de lecture o\xF9 il n\u2019y a aucun angle o\xF9 s\u2019asseoir",
+      location: "Auroville, zone internationale",
+      client: "Biblioth\xE8que de quartier d\u2019Auroville",
+      materials: ["Casuarina", "Verre coul\xE9", "Fibre de coco"],
+      summary: "Une salle de lecture publique circulaire, construite comme un anneau de nervures de casuarina avec un \u0153il vitr\xE9 en son centre.",
       story: [
-        "Le pavillon est un anneau de 22 m de diam\xE8tre, ouvert de 6 m au sommet. Par temps gris, la lumi\xE8re arrive comme un cylindre doux ; par temps clair, elle traverse le sol comme une horloge lente. Les nervures ont \xE9t\xE9 taill\xE9es dans un seul \xE9pic\xE9a abattu dans la for\xEAt municipale, puis assembl\xE9es en onze jours, sans grue assez grande pour exiger un permis.",
+        "Le pavillon est un anneau de 22 m de diam\xE8tre, ouvert de 6 m au sommet. Par temps couvert, la lumi\xE8re arrive comme un cylindre doux ; en saison s\xE8che, elle traverse le sol comme une horloge lente. Les nervures ont \xE9t\xE9 taill\xE9es dans des casuarinas abattus dans la ceinture verte et assembl\xE9es en onze jours, sans grue.",
         "Les assises suivent le mur en un long banc continu. Il n\u2019y a pas d\u2019endroit \xE9vident pour s\u2019isoler, et c\u2019\xE9tait voulu : les biblioth\xE9caires voulaient une salle o\xF9 lire en public soit convivial plut\xF4t qu\u2019expos\xE9."
       ],
       highlights: [
-        "38 nervures de bois, toutes de longueur diff\xE9rente, issues d\u2019un seul arbre",
-        "Acoustique r\xE9gl\xE9e par un plafond de li\xE8ge qui absorbe le m\xE9dium",
-        "Se d\xE9monte en 6 camions \u2014 le bail n\u2019est que de 20 ans"
+        "38 nervures de bois, toutes de longueur diff\xE9rente, issues d\u2019arbres abattus sur place",
+        "Acoustique r\xE9gl\xE9e par un plafond de fibre de coco qui absorbe le m\xE9dium",
+        "Se d\xE9monte en six charrettes \u2014 la parcelle n\u2019est pr\xEAt\xE9e que vingt ans"
       ],
-      awards: ["Prix n\xE9erlandais du bois, 2022 \u2014 mention"]
+      awards: ["Prix indien du bois d\u2019\u0153uvre, 1988 \u2014 mention"]
     },
     "teahouse-of-nine-arcs": {
-      title: "Maison de th\xE9 des neuf arcs",
+      title: "Pavillon de th\xE9 des neuf arcs",
       subtitle: "Neuf ouvertures, une pi\xE8ce, quatre saisons",
-      location: "Kyoto, Japon",
+      location: "Kodaikanal, Tamil Nadu",
       client: "\xC9cole de th\xE9 priv\xE9e",
-      materials: ["Cypr\xE8s hinoki", "Papier washi", "Galet de rivi\xE8re"],
+      materials: ["Bambou", "Papier fait main", "Galet de rivi\xE8re"],
       summary: "Une salle de th\xE9 dont les murs sont neuf arcs peu profonds, chacun cadrant une partie diff\xE9rente du jardin et se fermant d\u2019un panneau de papier.",
       story: [
         "Neuf arcs, neuf vues. La pi\xE8ce est assez petite pour que les arcs se lisent comme une seule enceinte festonn\xE9e plut\xF4t que comme neuf fen\xEAtres ; mais chacun est pos\xE9 \xE0 une profondeur diff\xE9rente, et le jardin arrive en neuf nuances de vert l\xE9g\xE8rement distinctes.",
@@ -4783,100 +4789,97 @@ var frContent = {
       highlights: [
         "Neuf arcs \xE0 neuf profondeurs, de 12 \xE0 40 cm",
         "Les panneaux de papier ferment la pi\xE8ce sans l\u2019\xE9touffer",
-        "Construite par trois charpentiers en un hiver"
+        "Construite par trois charpentiers en un hiver de colline"
       ],
-      awards: ["Prix Kansai de l\u2019artisanat en architecture, 2020"]
+      awards: ["Prix du savoir-faire en architecture, Chennai, 1995"]
     },
     "cupula-library": {
       title: "Biblioth\xE8que C\xFApula",
       subtitle: "Une salle civique avec un d\xF4me qui s\u2019entend",
-      location: "Lisbonne, Portugal",
-      client: "C\xE2mara Municipal de Lisboa",
-      materials: ["B\xE9ton de chaux", "Azulejo", "Ch\xEAne"],
+      location: "Puducherry",
+      client: "Municipalit\xE9 de Puducherry",
+      materials: ["B\xE9ton de chaux", "Terracotta", "Teck"],
       summary: "Une biblioth\xE8que de quartier organis\xE9e autour d\u2019un d\xF4me peu profond, avec des terrasses de lecture qui montent en spirale sur sa face int\xE9rieure.",
       story: [
-        "Le d\xF4me fait 31 m de diam\xE8tre pour 4 m de profondeur seulement \u2014 assez plat pour se lire comme un plafond soulev\xE9 plut\xF4t qu\u2019un monument. Sa face int\xE9rieure porte un habillage acoustique en b\xE9ton de chaux, press\xE9 d\u2019un motif repris des carreaux du b\xE2timent voisin, plus vieux de 200 ans et nettement plus c\xE9l\xE8bre.",
+        "Le d\xF4me fait 31 m de diam\xE8tre pour 4 m de profondeur seulement \u2014 assez plat pour se lire comme un plafond soulev\xE9 plut\xF4t qu\u2019un monument. Sa face int\xE9rieure porte un habillage acoustique en b\xE9ton de chaux, press\xE9 d\u2019un motif repris des tuiles du b\xE2timent voisin, plus vieux de deux si\xE8cles.",
         "Les terrasses montent \xE0 l\u2019int\xE9rieur du d\xF4me en une seule spirale. On entend tourner une page trois terrasses au-dessus de soi ; les biblioth\xE9caires nous avaient pr\xE9venus, puis, au bout d\u2019un mois, nous ont demand\xE9 de ne rien changer."
       ],
       highlights: [
-        "D\xF4me de 31 m en b\xE9ton de chaux, 4 m de profondeur, coul\xE9 sur un cintre de terre",
+        "D\xF4me de 31 m en b\xE9ton de chaux, coul\xE9 sur un cintre de terre",
         "Les terrasses montent en 3,5 tours jusqu\u2019au lanterneau",
         "Rafra\xEEchissement passif : le d\xF4me aspire l\u2019air par des conduits enterr\xE9s"
       ],
-      awards: ["Prix ib\xE9rique d\u2019architecture civique, 2023"]
+      awards: ["Prix d\u2019architecture civique de l\u2019Inde du Sud, 2003"]
     },
     "the-clay-ring": {
       title: "L\u2019Anneau de terre",
       subtitle: "Douze chambres autour d\u2019une cour d\u2019eau",
-      location: "Marrakech, Maroc",
-      client: "Riad N\u016Br (exploitant priv\xE9)",
-      materials: ["Pis\xE9", "Tadelakt", "Zellige"],
+      location: "Auroville, ceinture verte",
+      client: "Maison d\u2019h\xF4tes priv\xE9e",
+      materials: ["Terre crue", "Chaux", "Pierre de taille"],
       summary: "Une petite maison d\u2019h\xF4tes construite en anneau : douze chambres courbes autour d\u2019une cour d\u2019eau peu profonde, rafra\xEEchie par l\u2019\xE9vaporation et l\u2019ombre.",
       story: [
         "Douze chambres, aucun couloir, aucune porte qui se fait face. Chaque chambre est un segment d\u2019anneau et chacune a une forme l\xE9g\xE8rement diff\xE9rente, car un anneau divis\xE9 en douze parties \xE9gales produit malgr\xE9 tout douze pi\xE8ces in\xE9gales \u2014 un fait que nous avons choisi de savourer plut\xF4t que de corriger.",
-        "La cour retient 20 cm d\u2019eau. D\u2019avril \xE0 octobre, elle abaisse la temp\xE9rature des chambres de quatre degr\xE9s sans le moindre \xE9l\xE9ment m\xE9canique. En hiver, elle est vid\xE9e et devient l\u2019endroit le plus silencieux du b\xE2timent."
+        "La cour retient vingt centim\xE8tres d\u2019eau. D\u2019avril \xE0 octobre, elle abaisse la temp\xE9rature des chambres de quatre degr\xE9s sans le moindre \xE9l\xE9ment m\xE9canique. En saison s\xE8che, elle est vid\xE9e et devient l\u2019endroit le plus silencieux du b\xE2timent."
       ],
       highlights: [
         "Douze chambres, douze plans diff\xE9rents, un seul anneau",
         "La cour \xE9vaporative rafra\xEEchit l\u2019anneau d\u2019environ 4 \xB0C en \xE9t\xE9",
-        "Murs en pis\xE9 de 60 cm, faits de la terre du terrain"
+        "Murs en terre crue de 60 cm, faits de la terre du terrain"
       ],
-      awards: ["Prix nord-africain du design h\xF4telier, 2025"]
+      awards: ["Prix indien du design h\xF4telier, 2011"]
     },
     "rotunda-bathhouse": {
       title: "Bains Rotonde",
       subtitle: "Des bains publics construits \xE0 partir de trois cercles",
-      location: "Budapest, Hongrie",
-      client: "Ville de Budapest",
-      materials: ["Brique", "Terrazzo", "Fonte"],
-      summary: "Trois rotondes imbriqu\xE9es \u2014 chaude, ti\xE8de, froide \u2014 qui r\xE9tablissent une tradition de bain public sur un terrain qui accueille des bains depuis 1889.",
+      location: "Mahabalipuram, Tamil Nadu",
+      client: "Ville de Mahabalipuram",
+      materials: ["Brique", "Pierre", "Fonte"],
+      summary: "Trois rotondes imbriqu\xE9es \u2014 chaude, ti\xE8de, froide \u2014 qui r\xE9tablissent une tradition de bain public \xE0 c\xF4t\xE9 des anciens bassins du temple.",
       story: [
         "Trois cercles de tailles diff\xE9rentes, tangents l\u2019un \xE0 l\u2019autre, chacun avec sa temp\xE9rature et son caract\xE8re acoustique. La salle chaude est petite et bruyante d\u2019eau ; la froide est vaste et silencieuse ; la ti\xE8de, entre les deux, est celle o\xF9 l\u2019on parle.",
-        "La brique vient de l\u2019aile d\xE9molie des bains d\u2019origine, nettoy\xE9e \xE0 la main et pos\xE9e dans le m\xEAme appareil. Environ un tiers du b\xE2timent est, mat\xE9riellement, le b\xE2timent qui se trouvait l\xE0 avant."
+        "La brique vient d\u2019une aile d\xE9molie du march\xE9 voisin, nettoy\xE9e \xE0 la main et pos\xE9e dans le m\xEAme appareil. Environ un tiers du b\xE2timent est, mat\xE9riellement, un autre b\xE2timent."
       ],
       highlights: [
         "Trois rotondes tangentes de 9, 14 et 21 m",
-        "31 % de la brique provient du b\xE2timent de 1889",
+        "31 % de la brique provient d\u2019une d\xE9molition voisine",
         "Tous les bassins sont de plain-pied et accessibles en fauteuil"
       ],
-      awards: ["Prix europ\xE9en de l\u2019intervention patrimoniale, 2019"]
+      awards: ["Prix du patrimoine vivant, 2018"]
     },
     "silo-sonata": {
       title: "Sonate des silos",
       subtitle: "Huit silos \xE0 grain, une salle de concert",
-      location: "Anvers, Belgique",
-      client: "Port of Antwerp Cultural Trust",
-      materials: ["B\xE9ton arm\xE9", "Acier Corten", "Fr\xEAne"],
-      summary: "Un terminal c\xE9r\xE9alier d\xE9saffect\xE9 creus\xE9 en salle de concert de 900 places, qui conserve les huit cylindres des silos comme la salle elle-m\xEAme.",
+      location: "Auroville, zone industrielle",
+      client: "Fondation culturelle d\u2019Auroville",
+      materials: ["B\xE9ton arm\xE9", "Acier", "Bois r\xE9cup\xE9r\xE9"],
+      summary: "Huit silos \xE0 grain d\xE9saffect\xE9s creus\xE9s en salle de concert de 900 places, qui conservent les cylindres comme la salle elle-m\xEAme.",
       story: [
-        "Les huit cylindres ont \xE9t\xE9 vid\xE9s plut\xF4t que d\xE9molis. Leurs parois sont devenues les murs de la salle ; les vides entre eux, des foyers, des bars et des cages d\u2019escalier. Seuls deux \xE9l\xE9ments structurels neufs ont \xE9t\xE9 ajout\xE9s, tous deux circulaires.",
-        "Le programme acoustique demandait une bo\xEEte \xE0 chaussures. Nous avons livr\xE9 huit cylindres et beaucoup d\u2019argumentation ; apr\xE8s la premi\xE8re r\xE9p\xE9tition, l\u2019orchestre a demand\xE9 qu\u2019on laisse le b\xE9ton non peint. Il l\u2019est rest\xE9."
+        "Les huit cylindres ont \xE9t\xE9 vid\xE9s plut\xF4t que d\xE9molis. Leurs parois sont devenues les murs de la salle ; les vides entre eux, des foyers, des buvettes et des escaliers. Seuls deux \xE9l\xE9ments structurels neufs ont \xE9t\xE9 ajout\xE9s, tous deux circulaires.",
+        "Le programme acoustique demandait une bo\xEEte \xE0 chaussures. Nous avons livr\xE9 huit cylindres et beaucoup d\u2019argumentation ; apr\xE8s la premi\xE8re r\xE9p\xE9tition, les musiciens ont demand\xE9 qu\u2019on laisse le b\xE9ton non peint. Il l\u2019est rest\xE9."
       ],
       highlights: [
         "8 cylindres conserv\xE9s ; 0 d\xE9moli",
         "Structure neuve limit\xE9e \xE0 deux noyaux circulaires",
         "Temps de r\xE9verb\xE9ration de 2,1 s, mesur\xE9, sans amplification"
       ],
-      awards: [
-        "Prix flamand de la r\xE9affectation, 2021",
-        "Prix de l\u2019acoustique des salles de concert, 2021"
-      ]
+      awards: ["Prix de la r\xE9affectation, 2022", "Prix de l\u2019acoustique des salles de concert, 2023"]
     },
     "sunroom-for-two": {
       title: "La Chambre du soleil",
       subtitle: "Une pi\xE8ce de 34 m\xB2 qui suit le soleil",
-      location: "Copenhague, Danemark",
+      location: "Auroville, Tamil Nadu",
       client: "Priv\xE9",
-      materials: ["Bois lamell\xE9-coll\xE9", "Isolation de lin", "Enduit d\u2019argile"],
+      materials: ["Bois lamell\xE9-coll\xE9", "Fibre de coco", "Enduit d\u2019argile"],
       summary: "Un atelier de jardin pour deux illustrateurs : une pi\xE8ce ronde, un bureau courbe et une fen\xEAtre qui suit l\u2019apr\xE8s-midi.",
       story: [
-        "Une seule pi\xE8ce ronde au fond d\u2019un jardin, 6,6 m de diam\xE8tre, avec un bureau courbe qui longe le mur sur 4 m. La toiture est un c\xF4ne de lamell\xE9-coll\xE9 qui se soul\xE8ve de 30 cm en son centre \u2014 assez pour tirer l\u2019air chaud vers une couronne de petites ouvertures.",
-        "Le chantier a commenc\xE9 en mars et doit s\u2019achever avant l\u2019hiver. Les clients ont demand\xE9, raisonnablement, que le bureau soit termin\xE9 en premier."
+        "Une seule pi\xE8ce ronde au fond d\u2019un jardin, 6,6 m de diam\xE8tre, avec un bureau courbe qui longe le mur sur quatre m\xE8tres. La toiture est un c\xF4ne de lamell\xE9-coll\xE9 qui se soul\xE8ve de 30 cm en son centre \u2014 assez pour tirer l\u2019air chaud vers une couronne de petites ouvertures.",
+        "Le chantier a commenc\xE9 en janvier et doit s\u2019achever avant la mousson. Les clients ont demand\xE9, raisonnablement, que le bureau soit termin\xE9 en premier."
       ],
       highlights: [
         "Une pi\xE8ce de 6,6 m de diam\xE8tre, sans angle",
         "Bureau courbe de 4 m en une seule pi\xE8ce lamell\xE9e-coll\xE9e",
-        "Murs en lin enduit d\u2019argile, respirants et r\xE9parables"
+        "Murs en fibre de coco enduite d\u2019argile, respirants et r\xE9parables"
       ],
       awards: []
     }
@@ -4887,7 +4890,7 @@ var frContent = {
       title: "Contre l\u2019angle droit",
       body: [
         "Un angle droit n\u2019est pas neutre. C\u2019est une d\xE9cision sur la fa\xE7on dont quelqu\u2019un va se d\xE9placer, sur l\u2019endroit o\xF9 il s\u2019arr\xEAtera, sur ce qu\u2019il pourra voir sans tourner la t\xEAte. Nous en construisons des millions, puis nous nous demandons pourquoi les b\xE2timents ressemblent \xE0 de la paperasse.",
-        "Les courbes ne sont pas automatiquement plus douces. Une courbe sans raison n\u2019est qu\u2019un angle droit mieux \xE9lev\xE9. Le test que j\u2019utilise est simple : la courbe dit-elle quelque chose du terrain, de la lumi\xE8re, ou de la mani\xE8re dont on marchera ? Sinon, redressez-la.",
+        "Ici, la terre rouge et la mousson d\xE9cident beaucoup. Un mur droit re\xE7oit le soleil de midi en plein fouet ; un mur courbe le fait glisser. Ce n\u2019est pas une pr\xE9f\xE9rence esth\xE9tique, c\u2019est une question de temp\xE9rature \xE0 quatre heures de l\u2019apr\xE8s-midi.",
         "Ce contre quoi je suis, au fond, ce n\u2019est pas l\u2019angle, c\u2019est l\u2019\xE9vidence. L\u2019angle devrait avoir \xE0 se d\xE9fendre, comme une courbe."
       ]
     },
@@ -4895,7 +4898,7 @@ var frContent = {
       slug: "nine-arcs-nine-depths",
       title: "Neuf arcs, neuf profondeurs",
       body: [
-        "La maison de th\xE9 m\u2019a appris qu\u2019une forme r\xE9p\xE9t\xE9e n\u2019est int\xE9ressante que r\xE9p\xE9t\xE9e imparfaitement. Neuf arcs identiques auraient \xE9t\xE9 un diagramme. Neuf arcs \xE0 neuf profondeurs sont devenus une pi\xE8ce.",
+        "Le pavillon de th\xE9 m\u2019a appris qu\u2019une forme r\xE9p\xE9t\xE9e n\u2019est int\xE9ressante que r\xE9p\xE9t\xE9e imparfaitement. Neuf arcs identiques auraient \xE9t\xE9 un diagramme. Neuf arcs \xE0 neuf profondeurs sont devenus une pi\xE8ce.",
         "Nous avons construit trois maquettes grandeur r\xE9elle \xE0 l\u2019atelier et nous nous sommes assis dans chacune un apr\xE8s-midi. Les \xE9carts allaient de 8 \xE0 30 cm. Tout le monde les distinguait imm\xE9diatement, et personne ne savait dire pourquoi. C\u2019est \xE0 cette \xE9chelle qu\u2019on habite vraiment un b\xE2timent."
       ]
     },
@@ -4904,14 +4907,14 @@ var frContent = {
       title: "Ce que le silo a gard\xE9",
       body: [
         "La r\xE9affectation se raconte d\u2019ordinaire comme une \xE9conomie. C\u2019est aussi une n\xE9gociation avec un b\xE2timent qui a des opinions. Les silos avaient des parois de 400 mm et aucune fen\xEAtre, et toutes nos premi\xE8res esquisses cherchaient \xE0 les adoucir.",
-        "L\u2019orchestre a tranch\xE9. Ils sont entr\xE9s dans les cylindres vides, ont chant\xE9 un accord, et nous ont demand\xE9 de laisser le b\xE9ton tranquille. La salle finale est \xE0 71 % de mati\xE8re d\u2019origine en volume, et les parties que nous avons ajout\xE9es sont les choses les plus discr\xE8tes de la pi\xE8ce."
+        "Les musiciens ont tranch\xE9. Ils sont entr\xE9s dans les cylindres vides, ont chant\xE9 un accord, et nous ont demand\xE9 de laisser le b\xE9ton tranquille. La salle finale est \xE0 71 % de mati\xE8re d\u2019origine en volume, et les parties que nous avons ajout\xE9es sont les choses les plus discr\xE8tes de la pi\xE8ce."
       ]
     },
     {
       slug: "notes-on-a-round-house",
       title: "Notes sur une maison ronde",
       body: [
-        "Tout le monde vous pr\xE9vient au sujet des meubles. Oui, une pi\xE8ce ronde est ingrate pour un buffet. Mais une pi\xE8ce ronde est g\xE9n\xE9reuse avec une table, un lit, une chaise et quelqu\u2019un qui lit, c\u2019est-\xE0-dire l\u2019essentiel de ce \xE0 quoi sert une maison.",
+        "Tout le monde vous pr\xE9vient au sujet des meubles. Oui, une pi\xE8ce ronde est ingrate pour un buffet. Mais une pi\xE8ce ronde est g\xE9n\xE9reuse avec un lit, une natte, une chaise et quelqu\u2019un qui lit \xE0 l\u2019ombre, c\u2019est-\xE0-dire l\u2019essentiel de ce \xE0 quoi sert une maison ici.",
         "La vraie difficult\xE9, c\u2019est la porte. Dans une courbe, il faut convaincre un chambranle d\u2019\xEAtre droit, ou \xE9paissir tout le mur pour le recevoir. \xC0 Casa Curva, nous avons \xE9paissi le mur et transform\xE9 les tableaux en bancs."
       ]
     }
@@ -4920,12 +4923,18 @@ var frContent = {
 
 // src/i18n/en.ts
 var en = {
-  site: { name: "Atelier Ronde", tagline: "Mirea Solano \xB7 architect" },
+  site: {
+    name: "Atmarati Architects",
+    tagline: "Pierre Elouard \xB7 architect",
+    email: "contact@atmarati.example",
+    phone: "+91 413 000 0000",
+    phoneHref: "+914130000000"
+  },
   a11y: {
     skip: "Skip to content",
     mainNav: "Main",
     langNav: "Language",
-    brandHome: "Atelier Ronde \u2014 home",
+    brandHome: "Atmarati Architects \u2014 home",
     themeToDark: "Switch to dark theme",
     themeToLight: "Switch to light theme",
     breadcrumb: "Breadcrumb",
@@ -4936,23 +4945,23 @@ var en = {
   },
   nav: { work: "Work", studio: "Studio", journal: "Journal", contact: "Contact" },
   footer: {
-    note: "A small studio for buildings that curve. Founded 2011 in Lisbon, working across Europe, North Africa and Japan.",
+    note: "The practice of Pierre Elouard, in Auroville since 1972: buildings of earth, lime and timber, drawn in curves for the Tamil Nadu climate.",
     studioHeading: "Studio",
     workLink: "Work",
     aboutLink: "About the studio",
     journalLink: "Journal",
     enquiries: "Enquiries",
     contactHeading: "Contact",
-    address: "Rua da Curva 14, 1200-109 Lisboa",
-    legal: (year) => `\xA9 ${year} Atelier Ronde. Demonstration site \u2014 projects, clients and awards are fictional.`,
+    address: "Atmarati Architects, Auroville 605101, Tamil Nadu, India",
+    legal: (year) => `\xA9 ${year} Atmarati Architects. Demonstration site \u2014 the projects, clients and awards shown are fictional.`,
     backToTop: "Back to top"
   },
   home: {
-    eyebrow: "Lisbon \xB7 practising since 2011",
-    titleBefore: "Buildings that ",
+    eyebrow: "Auroville, India \xB7 since 1972",
+    titleBefore: "Fifty years of buildings that ",
     titleEm: "curve",
-    titleAfter: " toward the people in them.",
-    lede: "Atelier Ronde is the studio of architect Mirea Solano. We draw rooms as circles, arcs and continuous walls \u2014 not because corners are wrong, but because a curve can hold a courtyard, a tree, or a conversation in a way a square rarely does.",
+    titleAfter: " under the Tamil Nadu sun.",
+    lede: "Pierre Elouard arrived in Auroville in 1972 and never left. Since then he has drawn rooms as circles, arcs and continuous walls \u2014 not because corners are wrong, but because a curve holds shade, monsoon and conversation better than a square.",
     ctaWork: "See the work",
     ctaContact: "Start a conversation",
     stats: {
@@ -4960,7 +4969,7 @@ var en = {
       builtValue: (n) => `${n} projects`,
       boards: "On the boards",
       boardsValue: (n) => `${n} in progress`,
-      countries: "Countries",
+      sites: "Sites",
       drawn: "Drawn",
       drawnValue: (total) => `${total} m\xB2`
     },
@@ -4976,20 +4985,20 @@ var en = {
       principles: [
         {
           title: "The site draws first",
-          body: "We begin with the tree, the slope, the prevailing wind, the neighbour's window. The plan is a response, not a template \u2014 which is why no two of our buildings share an outline."
+          body: "We begin with the banyan, the slope, the monsoon wind, the neighbour\u2019s window. The plan is a response, not a template \u2014 which is why no two of our buildings share an outline."
         },
         {
           title: "Curves must earn themselves",
-          body: "A curve that explains nothing is a square with better manners. Every arc in our work can be traced to light, movement, acoustics or structure \u2014 and we will happily draw a straight wall when it is the honest answer."
+          body: "A curve that explains nothing is a square with better manners. Every arc in our work can be traced to shade, air movement, acoustics or structure \u2014 and we will happily draw a straight wall when it is the honest answer."
         },
         {
           title: "Build with what is already there",
-          body: "Rammed earth from the excavation, brick from the demolished wing, eight silos left standing. Reuse is not a constraint we tolerate; it is usually the best idea in the building."
+          body: "Red earth from the excavation, Tamil Nadu lime, brick from the demolished wing, the beams of a shed nobody wants to take down. Reuse is not a constraint we tolerate; it is usually the best idea in the building."
         }
       ]
     },
-    quote: "A round room is generous with a table, a bed, a chair and a person reading \u2014 which is most of what a house is for.",
-    quoteFooter: "Mirea Solano, from the journal",
+    quote: "A round room is generous with a bed, a mat, a chair and a person reading in the shade \u2014 which is most of what a house is for in this climate.",
+    quoteFooter: "Pierre Elouard, from the journal",
     journal: {
       eyebrow: "Journal",
       title: "Notes from the drawing board",
@@ -5006,9 +5015,9 @@ var en = {
   projects: {
     eyebrow: "Work",
     title: "Every building, and the shape it argued for",
-    lede: (total) => `${total} projects from 2018 to now. Filter by kind of building, or search for a place, a material or a word you are curious about.`,
+    lede: (total) => `${total} projects, from 1979 to now, all in Tamil Nadu and Auroville. Filter by kind of building, or search for a place, a material or a word you are curious about.`,
     searchLabel: "Search projects",
-    searchPlaceholder: "Oaxaca, timber, courtyard\u2026",
+    searchPlaceholder: "Auroville, earth, courtyard\u2026",
     searchButton: "Search",
     sortLabel: "Sort by",
     apply: "Apply",
@@ -5022,7 +5031,8 @@ var en = {
     emptyTitle: "Nothing curved quite like that \u2014 yet.",
     emptyBody: "Try a broader search, or clear the filters and browse everything.",
     clearFilters: "Clear filters",
-    cardLabel: (title) => `Plan of ${title}`
+    cardLabel: (title) => `Plan of ${title}`,
+    disclaimer: "The projects shown on this site are demonstration content. Pierre Elouard\u2019s actual work includes Recueillement, Courage, the Alliance fran\xE7aise auditorium and school buildings."
   },
   project: {
     facts: {
@@ -5040,56 +5050,55 @@ var en = {
     moreEyebrow: "More in this vein",
     moreTitle: (type) => `Other ${type.toLowerCase()} work`,
     caption: (title, year) => `Generated plan drawing \u2014 ${title}, ${year}. Not to scale.`,
-    planLabel: (title) => `Plan drawing of ${title}`
+    planLabel: (title) => `Plan drawing of ${title}`,
+    disclaimer: "Demonstration content: this project is fictional. Pierre Elouard\u2019s actual work includes Recueillement, Courage, the Alliance fran\xE7aise auditorium and school buildings."
   },
   studio: {
     eyebrow: "Studio",
-    title: "A small studio, drawn in circles",
-    lede: "Six people \u2014 five in Lisbon, one in Kyoto \u2014 and a rule we have kept since 2011: never take on more projects than we can draw by hand first.",
-    portraitCaption: "Mirea Solano \xB7 founder",
-    bioHeading: "Mirea Solano",
+    title: "Pierre Elouard",
+    lede: "Self-taught architect and builder \xB7 Auroville, India",
+    portraitCaption: "Pierre Elouard \xB7 Auroville",
+    bioHeading: "Pierre Elouard",
     bio: [
-      "I trained as an architect in Barcelona and as a cabinetmaker in Girona, in that order, which is probably why I think about buildings at the scale of a hand. For eleven years I worked on rectangular buildings for rectangular briefs and was quietly unhappy about it.",
-      "Atelier Ronde began with a small commission nobody else wanted: a garden room wrapped around a lemon tree. The tree refused to move, so the room curved. Everything since has started from a similar refusal \u2014 a slope, a silo, nine views, twelve rooms that cannot be equal.",
-      "I am interested in buildings that are generous rather than impressive: rooms where people linger, where the acoustics forgive a loud conversation, where the material can be repaired by hand in fifty years. Most of our work is decided in section and in the joinery drawings, not in the render."
+      "For more than fifty years, Pierre Elouard has helped give shape to Auroville, the experimental international township in Tamil Nadu dedicated to human unity.",
+      "He came from France in Auroville\u2019s first years and found an arid, eroded plateau. Without any architectural training, he learned the way Auroville itself is built: by doing. In the 1970s, on the first building sites, he built the earliest Auromod\xE8le houses under Roger Anger, Auroville\u2019s chief architect. With Cristo and others he founded one of the community\u2019s first construction services, which built houses, schools and workshops. Every project taught him something new. By the late 1980s he had become Auroville\u2019s principal builder: he led a team of 250 craftsmen and completed almost every large building in the township. He then moved from construction to design.",
+      "Having learned with his hands, Pierre has always held that a good building begins with a conscious relationship with material. He spent decades passing that knowledge on. He trained masons, carpenters and electricians from the region, and he argued for the creation of a technical school in Auroville. Many young architects learned their trade on his sites, as he had learned his.",
+      "His work covers Auroville and Puducherry: private houses such as Recueillement, community housing such as Courage, the Alliance fran\xE7aise auditorium in the Maison Bellocq park, and school buildings for the region\u2019s children. With his practice, Atmarati Architects, he continues to design buildings suited to the South Indian climate, making the most of local craft and of the spirit of each place.",
+      "After half a century, Pierre\u2019s life has become inseparable from the built history of Auroville. Few people have done as much to turn a vision on paper into a town where people actually live."
     ],
-    signoff: "\u2014 Mirea, Lisbon, 2025",
-    historyEyebrow: "History",
-    historyTitle: "Fourteen years, briefly",
+    signoff: "Atmarati Architects \xB7 Auroville",
+    historyEyebrow: "Trajectory",
+    historyTitle: "Fifty years of building sites",
     timeline: [
-      { year: "2011", text: "Studio founded in a two-room office above a bakery in Alfama, Lisbon." },
-      { year: "2015", text: "First civic commission: a reading room for a parish library, drawn as a single curve." },
-      { year: "2018", text: "Rotunda Bathhouse opens in Budapest; the studio grows to six people." },
-      { year: "2021", text: "Paviljoen Rond is assembled in eleven days without a tower crane." },
-      { year: "2023", text: "Casa Curva completes; the studio stops accepting more than four projects a year." },
-      { year: "2025", text: "Sunroom for Two enters construction \u2014 the smallest building we have drawn." }
+      { year: "1970s", text: "The first Auromod\xE8le houses, under Roger Anger, Auroville\u2019s chief architect." },
+      { year: "1970s", text: "With Cristo and others, founds one of the community\u2019s first construction services: houses, schools, workshops." },
+      { year: "late 1980s", text: "Auroville\u2019s principal builder: 250 craftsmen, and almost every large building in the township." },
+      { year: "1990s", text: "Moves from construction to design; trains masons, carpenters and electricians from the region." },
+      { year: "today", text: "With Atmarati Architects, designs buildings suited to the South Indian climate and attentive to local craft." }
     ],
-    peopleEyebrow: "People",
-    peopleTitle: "Who draws what",
-    people: [
-      { name: "Mirea Solano", role: "Founder, architect \xB7 Lisbon" },
-      { name: "Tom\xE1s Beir\xE3o", role: "Associate, structures \xB7 Lisbon" },
-      { name: "Ilse Vandenberg", role: "Associate, adaptive reuse \xB7 Lisbon" },
-      { name: "Noor Haddad", role: "Studio lead, drawings and models \xB7 Lisbon" },
-      { name: "Rui Palma", role: "Studio manager \xB7 Lisbon" },
-      { name: "Kenji Aoki", role: "Craft and detailing \xB7 Kyoto" }
+    transmissionEyebrow: "Transmission",
+    transmissionTitle: "What gets handed on",
+    transmission: [
+      "He trained masons, carpenters and electricians from the region.",
+      "He argued for the creation of a technical school in Auroville.",
+      "Many young architects learned their trade on his building sites."
     ],
-    workWith: "Work with the studio",
-    numbersEyebrow: "The studio in numbers",
-    numbersTitle: "What we can actually claim",
-    numbers: {
-      projects: "Projects in this portfolio",
-      completed: "Completed and in use",
-      people: "People in the studio",
-      perYear: "Projects taken per year"
-    },
-    fineprint: "Figures count the work published on this site only; nothing is estimated.",
-    portraitLabel: "Abstract circular drawing used as the studio portrait"
+    workWith: "Work with the practice",
+    statsEyebrow: "The practice in numbers",
+    statsTitle: "What can be stated",
+    stats: [
+      { label: "Years in Auroville", value: "53" },
+      { label: "Craftsmen at the peak", value: "250" },
+      { label: "Towns", value: "Auroville and Puducherry" },
+      { label: "Practice", value: "Atmarati Architects" }
+    ],
+    fineprint: "Figures taken from Pierre Elouard\u2019s trajectory in Auroville; nothing is estimated.",
+    portraitLabel: "Abstract circular drawing used as the practice portrait"
   },
   journal: {
     eyebrow: "Journal",
     title: "Notes from the drawing board",
-    lede: "Short essays on curves, craft and the arguments a building makes for itself.",
+    lede: "Short essays on curves, the monsoon and the arguments a building makes for itself.",
     readMinutes: (n) => `${n} min read`,
     ctaTitle: "Prefer to talk it through?",
     ctaLede: "We answer letters, and we answer them properly.",
@@ -5111,13 +5120,13 @@ var en = {
     optional: "(optional)",
     chooseOne: "Choose one\u2026",
     budgetUndefined: "Rather not say yet",
-    consentLabel: "I agree that Atelier Ronde may reply to me by email about this enquiry.",
+    consentLabel: "I agree that Atmarati Architects may reply to me by email about this enquiry.",
     messageCount: (n) => `${n} / 2000 characters`,
     submit: "Send enquiry",
     fineprint: "We store your enquiry to answer it, and nothing else. No newsletter, no tracking.",
     asideDirect: "Or write directly",
     asideHours: "Studio hours",
-    asideHoursText: "Monday to Thursday, 09:00 \u2013 18:00 WET. Visits by appointment; the model shelf is worth it.",
+    asideHoursText: "Monday to Thursday, 09:00 \u2013 18:00 IST. Visits by appointment; the model shelf is worth the trip.",
     asideNext: "What happens next",
     steps: [
       "We read it and reply within a week.",
@@ -5160,7 +5169,7 @@ var en = {
       consent: "Please confirm we may reply to you.",
       expired: "This form has expired. Please send your enquiry again \u2014 the text below is kept.",
       tooMany: (minutes) => `Too many enquiries from this connection. Please try again in ${minutes} minutes.`,
-      rateLimited: (minutes) => `The studio has received several enquiries from this connection. Please try again in ${minutes} minutes, or email studio@atelier-ronde.example directly.`,
+      rateLimited: (minutes) => `The studio has received several enquiries from this connection. Please try again in ${minutes} minutes, or email contact@atmarati.example directly.`,
       bodyTooLarge: "That message was too long to send. Please keep it under 2000 characters.",
       badBody: "The form could not be read. Please try again."
     }
@@ -5170,7 +5179,7 @@ var en = {
     notFoundLede: "The address you asked for is not part of the building. It may have been renamed, or the drawing may never have existed.",
     notFoundCta: "Browse the projects",
     serverTitle: "Something went wrong at our end",
-    serverLede: "The page could not be drawn just now. Nothing you sent has been lost if you were submitting the enquiry form \u2014 please try again, or write to studio@atelier-ronde.example.",
+    serverLede: "The page could not be drawn just now. Nothing you sent has been lost if you were submitting the enquiry form \u2014 please try again, or write to contact@atmarati.example.",
     serverCta: "Back to the studio",
     serverSecondary: "Write to us instead",
     backHome: "Back to the studio"
@@ -5195,22 +5204,25 @@ var en = {
   },
   meta: {
     home: {
-      title: "Atelier Ronde",
-      description: "Atelier Ronde is the Lisbon studio of architect Mirea Solano \u2014 buildings drawn as circles, arcs and continuous walls."
+      title: "Atmarati Architects",
+      description: "Pierre Elouard, architect in Auroville since 1972: buildings of earth and lime, drawn as circles, arcs and continuous walls."
     },
-    projects: { title: "Work", description: "Selected projects by Atelier Ronde." },
+    projects: {
+      title: "Work",
+      description: "Selected projects by Atmarati Architects, in Auroville and across Tamil Nadu."
+    },
     project: (title, summary) => ({ title, description: summary }),
     studio: {
       title: "Studio",
-      description: "Mirea Solano and five colleagues in Lisbon: a small studio for buildings that curve."
+      description: "Pierre Elouard, self-taught architect and builder, in Auroville for more than fifty years."
     },
     journal: {
       title: "Journal",
-      description: "Short essays on curves, craft and the arguments a building makes for itself."
+      description: "Short essays on curves, the monsoon and the arguments a building makes for itself."
     },
     contact: {
       title: "Enquiries",
-      description: "Write to Atelier Ronde about a site, a brief or a room that has never worked."
+      description: "Write to Atmarati Architects about a site, a brief or a room that has never worked."
     },
     thankYou: { title: "Thank you", description: "Your enquiry is with the studio." },
     notFound: { title: "Page not found", description: "That page does not exist." },
@@ -5228,45 +5240,45 @@ var enContent = {
     "casa-curva": {
       title: "Casa Curva",
       subtitle: "A house that holds its garden like a cupped hand",
-      location: "Oaxaca, Mexico",
+      location: "Auroville, Tamil Nadu",
       client: "Private",
-      materials: ["Rammed earth", "Lime plaster", "Reclaimed pine"],
-      summary: "A single-storey house drawn as one continuous curve around a courtyard, so that every room opens twice: to the shade and to the sun.",
+      materials: ["Rammed earth", "Lime plaster", "Reclaimed teak"],
+      summary: "A single-storey house drawn as one continuous curve around a banyan, so that every room opens twice: to the shade and to the sun.",
       story: [
-        "The brief was a familiar one \u2014 a house for two people and a great many books \u2014 but the site asked for something else. It sat on a slope with an old jacaranda at its centre, and a rectangular plan would have meant either cutting the tree down or building a corridor beside it. So the house became a crescent, and the tree became the middle of the plan.",
-        "Walls are rammed earth lifted from the excavation, mixed with a little lime and left unsealed, so the rooms change colour slightly with the season. Nothing in the house meets at a right angle except the bookshelves, which the clients insisted on and which, in the end, look pleasantly stubborn against all that curvature."
+        "The brief was a familiar one \u2014 a house for two people and a great many books \u2014 but the site asked for something else. It fell away to the west with an old banyan at its centre, and a rectangular plan would have meant either cutting the tree down or building a corridor beside it. So the house became a crescent, and the tree became the middle of the plan.",
+        "Walls are rammed earth lifted from the excavation, mixed with a little lime and left unsealed, so the rooms change colour slightly with the monsoon. Nothing in the house meets at a right angle except the bookshelves, which the clients insisted on and which, in the end, look pleasantly stubborn against all that curvature."
       ],
       highlights: [
         "One continuous wall of rammed earth, 41 m long, cast in nine lifts",
         "Every room opens onto the courtyard and to an outer garden",
         "No corridor: circulation is the widest part of the curve"
       ],
-      awards: ["Regional Earth Building Prize, 2024"]
+      awards: ["Regional Earth Building Prize, 1981"]
     },
     "paviljoen-rond": {
-      title: "Paviljoen Rond",
-      subtitle: "A reading pavilion with no corners to sit in",
-      location: "Rotterdam, Netherlands",
-      client: "Dockyard Reading Rooms Foundation",
-      materials: ["Cross-laminated timber", "Cast glass", "Cork"],
-      summary: "A circular public reading room in a former dockyard, built as a single ring of timber ribs with a glazed oculus at its centre.",
+      title: "Round Pavilion",
+      subtitle: "A reading room with no corners to sit in",
+      location: "Auroville, International Zone",
+      client: "Auroville Neighbourhood Library",
+      materials: ["Casuarina", "Cast glass", "Coir board"],
+      summary: "A circular public reading room built as a single ring of casuarina ribs with a glazed oculus at its centre.",
       story: [
-        "The pavilion is a ring, 22 m across, with a 6 m opening at the top. On a grey day the light arrives as a soft cylinder; on a bright one it moves across the floor like a slow clock. The timber ribs were cut from a single spruce felled in the city forest and assembled in eleven days without a crane large enough to need a permit.",
+        "The pavilion is a ring, 22 m across, with a 6 m opening at the top. On a grey day the light arrives as a soft cylinder; in the dry season it moves across the floor like a slow clock. The ribs were cut from casuarinas felled in the Green Belt and assembled in eleven days without a crane.",
         "Seating follows the wall in a long, unbroken bench. There is no obvious place to sit alone, and that was deliberate: the librarians wanted a room where reading in public felt companionable rather than exposed."
       ],
       highlights: [
-        "38 timber ribs, each a different length, cut from one tree",
-        "Acoustics tuned with a cork ceiling that absorbs the middle register",
-        "Disassembles into 6 lorry loads \u2014 the lease is only 20 years"
+        "38 timber ribs, each a different length, from trees felled on site",
+        "Acoustics tuned with a coir ceiling that absorbs the middle register",
+        "Disassembles onto six carts \u2014 the plot is only lent for twenty years"
       ],
-      awards: ["Dutch Timber Award, 2022 \u2014 commendation"]
+      awards: ["Indian Timber Award, 1988 \u2014 commendation"]
     },
     "teahouse-of-nine-arcs": {
-      title: "Teahouse of Nine Arcs",
+      title: "Tea Pavilion of Nine Arcs",
       subtitle: "Nine openings, one room, four seasons",
-      location: "Kyoto, Japan",
+      location: "Kodaikanal, Tamil Nadu",
       client: "Private tea school",
-      materials: ["Hinoki cypress", "Washi", "River stone"],
+      materials: ["Bamboo", "Handmade paper", "River stone"],
       summary: "A tea room whose walls are nine shallow arcs, each framing a different part of the garden and each closing with a paper screen.",
       story: [
         "Nine arcs, nine views. The room is small enough that the arcs read as a single scalloped enclosure rather than as nine separate windows, but each one is set at a different depth, so the garden arrives in nine slightly different shades of green.",
@@ -5275,19 +5287,19 @@ var enContent = {
       highlights: [
         "Nine arcs at nine depths, from 12 cm to 40 cm",
         "Paper screens close the room without sealing it",
-        "Built by three carpenters over one winter"
+        "Built by three carpenters over one hill winter"
       ],
-      awards: ["Kansai Craft in Architecture Prize, 2020"]
+      awards: ["Craft in Architecture Prize, Chennai, 1995"]
     },
     "cupula-library": {
       title: "C\xFApula Library",
       subtitle: "A civic room with a dome you can hear",
-      location: "Lisbon, Portugal",
-      client: "C\xE2mara Municipal de Lisboa",
-      materials: ["Limecrete", "Azulejo", "Oak"],
+      location: "Puducherry",
+      client: "Municipality of Puducherry",
+      materials: ["Limecrete", "Terracotta", "Teak"],
       summary: "A neighbourhood library organised around a shallow dome, with reading terraces spiralling up its inner surface.",
       story: [
-        "The dome is 31 m across and only 4 m deep \u2014 shallow enough that it reads as a lifted ceiling rather than a monument. Its underside carries a limecrete acoustic lining pressed with a pattern taken from the tiles of the building next door, which is 200 years older and considerably more famous.",
+        "The dome is 31 m across and only 4 m deep \u2014 shallow enough that it reads as a lifted ceiling rather than a monument. Its underside carries a limecrete acoustic lining pressed with a pattern taken from the tiles of the building next door, which is two centuries older.",
         "Terraces climb the inside of the dome in a single spiral. You can hear a page turn three terraces above you, which the librarians warned us about and then, after a month, asked us not to change."
       ],
       highlights: [
@@ -5295,77 +5307,77 @@ var enContent = {
         "Reading terraces spiral 3.5 turns to the lantern",
         "Passive cooling: the dome draws air through ground pipes"
       ],
-      awards: ["Iberian Civic Architecture Prize, 2023"]
+      awards: ["South India Civic Architecture Prize, 2003"]
     },
     "the-clay-ring": {
       title: "The Clay Ring",
       subtitle: "Twelve rooms around a water court",
-      location: "Marrakech, Morocco",
-      client: "Riad N\u016Br (private operator)",
-      materials: ["Pis\xE9", "Tadelakt", "Zellige"],
+      location: "Auroville, Green Belt",
+      client: "Private guesthouse",
+      materials: ["Rammed earth", "Lime", "Cut stone"],
       summary: "A small guesthouse built as a ring of twelve curved rooms around a shallow water court, cooled by evaporation and shade.",
       story: [
         "Twelve rooms, no corridors, no doors facing each other. Each room is a segment of a ring and each is a slightly different shape, because a ring divided into twelve equal parts still produces twelve unequal rooms \u2014 a fact we chose to enjoy rather than correct.",
-        "The court holds 20 cm of water. Between April and October it drops the temperature of the surrounding rooms by four degrees without a single mechanical part. In winter it is drained and becomes the quietest place in the building."
+        "The court holds 20 cm of water. Between April and October it drops the temperature of the surrounding rooms by four degrees without a single mechanical part. In the dry season it is drained and becomes the quietest place in the building."
       ],
       highlights: [
         "Twelve rooms, twelve different plans, one ring",
         "Evaporative court cools the ring by ~4 \xB0C in summer",
-        "Pis\xE9 walls, 60 cm thick, made from the site soil"
+        "Rammed earth walls, 60 cm thick, made from the site soil"
       ],
-      awards: ["North Africa Hospitality Design Award, 2025"]
+      awards: ["Indian Hospitality Design Award, 2011"]
     },
     "rotunda-bathhouse": {
       title: "Rotunda Bathhouse",
       subtitle: "A public bath built from three circles",
-      location: "Budapest, Hungary",
-      client: "City of Budapest",
-      materials: ["Brick", "Terrazzo", "Cast iron"],
-      summary: "Three interlocking rotundas \u2014 hot, warm, cold \u2014 restoring a public bathing tradition on a site that had held a bath since 1889.",
+      location: "Mahabalipuram, Tamil Nadu",
+      client: "Town of Mahabalipuram",
+      materials: ["Brick", "Stone", "Cast iron"],
+      summary: "Three interlocking rotundas \u2014 hot, warm, cold \u2014 restoring a public bathing tradition beside the old temple tanks.",
       story: [
         "Three circles of different sizes, tangent to one another, each with its own temperature and its own acoustic character. The hot room is small and loud with water; the cold room is large and quiet; the warm room in between is where people talk.",
-        "The brick was salvaged from the demolished wing of the original bath, cleaned by hand, and laid in the same bond. Roughly a third of the building is, materially, the building that stood there before."
+        "The brick was salvaged from a demolished wing of the neighbouring market, cleaned by hand, and laid in the same bond. Roughly a third of the building is, materially, another building."
       ],
       highlights: [
         "Three tangent rotundas of 9 m, 14 m and 21 m",
-        "31 % of the brickwork is reclaimed from the 1889 building",
+        "31 % of the brickwork comes from a nearby demolition",
         "All pools are step-free and reachable by wheelchair"
       ],
-      awards: ["European Heritage Intervention Award, 2019"]
+      awards: ["Living Heritage Prize, 2018"]
     },
     "silo-sonata": {
       title: "Silo Sonata",
       subtitle: "Eight grain silos, one concert hall",
-      location: "Antwerp, Belgium",
-      client: "Port of Antwerp Cultural Trust",
-      materials: ["Reinforced concrete", "Weathering steel", "Ash"],
-      summary: "A disused grain terminal hollowed into a 900-seat concert hall, keeping the eight silo drums as the room itself.",
+      location: "Auroville, Industrial Zone",
+      client: "Auroville Cultural Foundation",
+      materials: ["Reinforced concrete", "Steel", "Reclaimed timber"],
+      summary: "Eight disused grain silos hollowed into a 900-seat concert hall, keeping the drums as the room itself.",
       story: [
-        "The eight drums were emptied rather than demolished. Their walls became the walls of the hall; the gaps between them became foyers, bars and stairwells. Only two new structural elements were added, both circular.",
-        "The acoustic brief asked for a shoebox. We gave them eight cylinders and a great deal of persuasion, and after the first rehearsal the orchestra asked whether the drums could be left unpainted. They were."
+        "The eight drums were emptied rather than demolished. Their walls became the walls of the hall; the gaps between them became foyers, tea counters and stairs. Only two new structural elements were added, both circular.",
+        "The acoustic brief asked for a shoebox. We gave them eight cylinders and a great deal of persuasion, and after the first rehearsal the musicians asked whether the concrete could be left unpainted. It was."
       ],
       highlights: [
         "8 silo drums retained; 0 demolished",
         "New structure limited to two circular cores",
         "Reverberation time 2.1 s, measured, unamplified"
       ],
-      awards: ["Flemish Adaptive Reuse Prize, 2021", "Concert Hall Acoustics Award, 2021"]
+      awards: ["Adaptive Reuse Prize, 2022", "Concert Hall Acoustics Award, 2023"]
     },
     "sunroom-for-two": {
       title: "Sunroom for Two",
       subtitle: "A 34 m\xB2 room that follows the sun",
-      location: "Copenhagen, Denmark",
+      location: "Auroville, Tamil Nadu",
       client: "Private",
-      materials: ["Glulam", "Flax insulation", "Clay render"],
+      materials: ["Glulam", "Coir insulation", "Clay render"],
       summary: "A garden studio for a pair of illustrators: one round room, one curved desk, and a window that tracks the afternoon.",
       story: [
         "A single round room in a back garden, 6.6 m across, with a curved desk that follows the wall for 4 m. The roof is a shallow cone of glulam that lifts 30 cm at its centre, which is enough to pull warm air up and out through a ring of small openings.",
-        "Construction began in March and is due to finish before the winter. The clients have asked, reasonably, for the desk to be finished first."
+        "Construction began in January and is due to finish before the monsoon. The clients have asked, reasonably, for the desk to be finished first."
       ],
       highlights: [
         "One room, 6.6 m across, no corners",
         "4 m curved desk in a single glue-laminated piece",
-        "Clay-rendered flax walls, breathable and repairable"
+        "Coir walls with clay render, breathable and repairable"
       ],
       awards: []
     }
@@ -5376,7 +5388,7 @@ var enContent = {
       title: "Against the right angle",
       body: [
         "A right angle is not neutral. It is a decision about how a person will move, where they will stop, and what they will be able to see without turning their head. We build millions of them and then wonder why buildings feel like paperwork.",
-        "Curves are not automatically kinder. A curve that has no reason is just a right angle with better manners. The test I use is simple: does the curve tell you something about the site, the light, or the way someone will walk? If not, straighten it.",
+        "Here, red earth and the monsoon decide a great deal. A straight wall takes the noon sun full in the face; a curved wall lets it slide. This is not an aesthetic preference, it is a question of the temperature at four in the afternoon.",
         "What I am against, in the end, is not the angle but the assumption. The angle should have to argue for itself, the way a curve does."
       ]
     },
@@ -5384,7 +5396,7 @@ var enContent = {
       slug: "nine-arcs-nine-depths",
       title: "Nine arcs, nine depths",
       body: [
-        "The teahouse taught me that a repeated shape is only interesting if it is repeated imperfectly. Nine identical arcs would have been a diagram. Nine arcs at nine depths became a room.",
+        "The tea pavilion taught me that a repeated shape is only interesting if it is repeated imperfectly. Nine identical arcs would have been a diagram. Nine arcs at nine depths became a room.",
         "We built three full-size mock-ups in the workshop and sat in each one for an afternoon. The differences between them were between 8 and 30 cm. Everyone could tell them apart immediately, and nobody could say why. That is the scale at which buildings are actually experienced."
       ]
     },
@@ -5393,14 +5405,14 @@ var enContent = {
       title: "What the silo kept",
       body: [
         "Adaptive reuse is usually described as a saving. It is also a negotiation with a building that has opinions. The silos had walls 400 mm thick and no windows, and every one of our early schemes tried to soften them.",
-        "The orchestra settled it. They stood in the empty drums, sang a chord, and asked us to leave the concrete alone. The final hall is 71 % original fabric by volume, and the parts we added are the quietest things in the room."
+        "The musicians settled it. They stood in the empty drums, sang a chord, and asked us to leave the concrete alone. The final hall is 71 % original fabric by volume, and the parts we added are the quietest things in the room."
       ]
     },
     {
       slug: "notes-on-a-round-house",
       title: "Notes on a round house",
       body: [
-        "Everyone warns you about furniture. Yes, a round room is awkward for a sideboard. But a round room is generous with a table, a bed, a chair and a person reading, which is most of what a house is for.",
+        "Everyone warns you about furniture. Yes, a round room is awkward for a sideboard. But a round room is generous with a bed, a mat, a chair and a person reading in the shade, which is most of what a house is for here.",
         "The real difficulty is the door. In a curve, a door frame has to be persuaded to be straight, or the whole wall has to thicken to receive it. At Casa Curva we thickened the wall and made the reveals into seats."
       ]
     }
@@ -5409,54 +5421,60 @@ var enContent = {
 
 // src/i18n/es.ts
 var es = {
-  site: { name: "Atelier Ronde", tagline: "Mirea Solano \xB7 arquitecta" },
+  site: {
+    name: "Atmarati Architects",
+    tagline: "Pierre Elouard \xB7 arquitecto",
+    email: "contact@atmarati.example",
+    phone: "+91 413 000 0000",
+    phoneHref: "+914****0000"
+  },
   a11y: {
     skip: "Saltar al contenido",
     mainNav: "Principal",
     langNav: "Idioma",
-    brandHome: "Atelier Ronde \u2014 inicio",
+    brandHome: "Atmarati Architects \u2014 inicio",
     themeToDark: "Cambiar al tema oscuro",
     themeToLight: "Cambiar al tema claro",
-    breadcrumb: "Migas de pan",
+    breadcrumb: "Ruta de navegaci\xF3n",
     moreProjects: "M\xE1s proyectos",
     filterGroup: "Filtrar por tipo de edificio",
     filterForm: "Filtrar proyectos",
     currentLanguage: "Idioma actual"
   },
-  nav: { work: "Proyectos", studio: "Estudio", journal: "Diario", contact: "Contacto" },
+  nav: { work: "Obra", studio: "Estudio", journal: "Diario", contact: "Contacto" },
   footer: {
-    note: "Un estudio peque\xF1o para edificios que se curvan. Fundado en 2011 en Lisboa, trabaja en Europa, el norte de \xC1frica y Jap\xF3n.",
+    note: "El estudio de Pierre Elouard, en Auroville desde 1972: edificios de tierra, cal y madera, dibujados en curvas para el clima de Tamil Nadu.",
     studioHeading: "Estudio",
-    workLink: "Proyectos",
+    workLink: "Obra",
     aboutLink: "Sobre el estudio",
     journalLink: "Diario",
     enquiries: "Consultas",
     contactHeading: "Contacto",
-    address: "Rua da Curva 14, 1200-109 Lisboa",
-    legal: (year) => `\xA9 ${year} Atelier Ronde. Sitio de demostraci\xF3n: los proyectos, los clientes y los premios son ficticios.`,
+    address: "Atmarati Architects, Auroville 605101, Tamil Nadu, India",
+    legal: (year) => `\xA9 ${year} Atmarati Architects. Sitio de demostraci\xF3n \u2014 los proyectos, clientes y premios que se muestran son ficticios.`,
     backToTop: "Volver arriba"
   },
   home: {
-    eyebrow: "Lisboa \xB7 en activo desde 2011",
-    titleBefore: "Edificios que se ",
+    eyebrow: "Auroville, India \xB7 desde 1972",
+    titleBefore: "Cincuenta a\xF1os de edificios que se ",
     titleEm: "curvan",
-    titleAfter: " hacia quienes los habitan.",
-    lede: "Atelier Ronde es el estudio de la arquitecta Mirea Solano. Dibujamos las salas como c\xEDrculos, arcos y muros continuos: no porque las esquinas est\xE9n mal, sino porque una curva puede acoger un patio, un \xE1rbol o una conversaci\xF3n como rara vez lo hace un cuadrado.",
+    titleAfter: " bajo el sol de Tamil Nadu.",
+    lede: "Pierre Elouard lleg\xF3 a Auroville en 1972 y no se march\xF3. Desde entonces dibuja las estancias como c\xEDrculos, arcos y muros continuos \u2014 no porque el \xE1ngulo recto est\xE9 mal, sino porque una curva sostiene mejor la sombra, el monz\xF3n y la conversaci\xF3n que un cuadrado.",
     ctaWork: "Ver la obra",
     ctaContact: "Empezar una conversaci\xF3n",
     stats: {
       built: "Construidos",
       builtValue: (n) => `${n} proyectos`,
-      boards: "En la mesa de dibujo",
+      boards: "En el tablero",
       boardsValue: (n) => `${n} en curso`,
-      countries: "Pa\xEDses",
+      sites: "Lugares",
       drawn: "Dibujados",
       drawnValue: (total) => `${total} m\xB2`
     },
     selected: {
       eyebrow: "Obra seleccionada",
-      title: "Tres salas que merecen el paseo",
-      lede: "Cada proyecto de esta selecci\xF3n parte de la misma pregunta inicial: \xBFqu\xE9 forma piden de verdad este lugar, esta luz y esta gente?",
+      title: "Tres estancias que merecen el paseo",
+      lede: "Cada proyecto de abajo parte de la misma pregunta inicial: \xBFqu\xE9 forma piden de verdad este terreno, esta luz y esta gente?",
       all: (n) => `Los ${n} proyectos`
     },
     approach: {
@@ -5465,20 +5483,20 @@ var es = {
       principles: [
         {
           title: "El lugar dibuja primero",
-          body: "Empezamos por el \xE1rbol, la pendiente, el viento dominante, la ventana del vecino. El plano es una respuesta, no una plantilla: por eso ninguno de nuestros edificios comparte contorno."
+          body: "Empezamos por el baniano, la pendiente, el viento del monz\xF3n, la ventana del vecino. El plano es una respuesta, no una plantilla \u2014 por eso dos de nuestros edificios nunca comparten silueta."
         },
         {
-          title: "Una curva tiene que ganarse el sitio",
-          body: "Una curva que no explica nada es un cuadrado con mejores modales. Cada arco de nuestro trabajo se puede remontar a la luz, al movimiento, a la ac\xFAstica o a la estructura, y dibujamos encantados un muro recto cuando es la respuesta honesta."
+          title: "Una curva tiene que ganarse su sitio",
+          body: "Una curva que no explica nada es un cuadrado con mejores modales. Cada arco de nuestro trabajo se puede remontar a la sombra, al movimiento del aire, a la ac\xFAstica o a la estructura \u2014 y dibujamos con gusto un muro recto cuando es la respuesta honesta."
         },
         {
-          title: "Construir con lo que ya est\xE1",
-          body: "Tierra apisonada de la excavaci\xF3n, ladrillo del ala demolida, ocho silos que se quedaron en pie. Reutilizar no es una limitaci\xF3n que toleramos: casi siempre es la mejor idea del edificio."
+          title: "Construir con lo que ya est\xE1 ah\xED",
+          body: "Tierra roja de la excavaci\xF3n, cal de Tamil Nadu, ladrillo del ala demolida, las vigas de una nave que nadie quiere derribar. Reutilizar no es una limitaci\xF3n que toleramos; casi siempre es la mejor idea del edificio."
         }
       ]
     },
-    quote: "Una sala redonda es generosa con una mesa, una cama, una silla y una persona leyendo, que es para lo que sirve casi toda una casa.",
-    quoteFooter: "Mirea Solano, en el diario",
+    quote: "Una estancia redonda es generosa con una cama, una estera, una silla y alguien leyendo a la sombra \u2014 que es casi todo para lo que sirve una casa en este clima.",
+    quoteFooter: "Pierre Elouard, del diario",
     journal: {
       eyebrow: "Diario",
       title: "Notas desde la mesa de dibujo",
@@ -5486,18 +5504,18 @@ var es = {
       readAll: "Leer el diario"
     },
     cta: {
-      title: "\xBFTiene un solar con una esquina inc\xF3moda?",
-      lede: "Ah\xED suele estar la mejor sala. Cu\xE9ntenoslo: respondemos a todas las consultas en una semana.",
+      title: "\xBFTiene un terreno con una esquina inc\xF3moda?",
+      lede: "Ah\xED suele estar la mejor estancia. Cu\xE9ntenoslo \u2014 respondemos a cada consulta en el plazo de una semana.",
       button: "Escribir al estudio"
     },
     planLabel: (title) => `Plano generado de ${title}`
   },
   projects: {
     eyebrow: "Obra",
-    title: "Cada edificio y la forma que defendi\xF3",
-    lede: (total) => `${total} proyectos desde 2018 hasta hoy. Filtre por tipo de edificio o busque un lugar, un material o una palabra que le intrigue.`,
+    title: "Cada edificio, y la forma que defendi\xF3",
+    lede: (total) => `${total} proyectos, de 1979 a hoy, todos en Tamil Nadu y Auroville. Filtre por tipo de edificio, o busque un lugar, un material o una palabra que le intrigue.`,
     searchLabel: "Buscar proyectos",
-    searchPlaceholder: "Oaxaca, madera, patio\u2026",
+    searchPlaceholder: "Auroville, tierra, patio\u2026",
     searchButton: "Buscar",
     sortLabel: "Ordenar por",
     apply: "Aplicar",
@@ -5508,10 +5526,11 @@ var es = {
     showingIn: (type) => ` en ${type}`,
     noneFor: (q) => `Ning\xFAn proyecto coincide con \xAB${q}\xBB.`,
     noneFilters: "Ning\xFAn proyecto coincide con estos filtros.",
-    emptyTitle: "Nada se ha curvado as\xED todav\xEDa.",
-    emptyBody: "Pruebe una b\xFAsqueda m\xE1s amplia o borre los filtros y v\xE9alo todo.",
+    emptyTitle: "Todav\xEDa nada se ha curvado as\xED.",
+    emptyBody: "Pruebe una b\xFAsqueda m\xE1s amplia, o borre los filtros y v\xE9alo todo.",
     clearFilters: "Borrar filtros",
-    cardLabel: (title) => `Plano de ${title}`
+    cardLabel: (title) => `Plano de ${title}`,
+    disclaimer: "Los proyectos que se muestran en este sitio son contenido de demostraci\xF3n. La obra real de Pierre Elouard incluye Recueillement, Courage, el auditorio de la Alliance fran\xE7aise y edificios escolares."
   },
   project: {
     facts: {
@@ -5523,71 +5542,70 @@ var es = {
       materials: "Materiales",
       awards: "Reconocimientos"
     },
-    asideTitle: "Lo que los planos tuvieron que resolver",
+    asideTitle: "Lo que los planos ten\xEDan que resolver",
     previous: "Anterior",
     next: "Siguiente",
-    moreEyebrow: "M\xE1s en esta l\xEDnea",
-    moreTitle: (type) => `Otros proyectos de ${type.toLowerCase()}`,
-    caption: (title, year) => `Plano generado: ${title}, ${year}. Sin escala.`,
-    planLabel: (title) => `Plano de ${title}`
+    moreEyebrow: "En la misma l\xEDnea",
+    moreTitle: (type) => `Otras obras de tipo ${type.toLowerCase()}`,
+    caption: (title, year) => `Plano generado \u2014 ${title}, ${year}. Sin escala.`,
+    planLabel: (title) => `Plano de ${title}`,
+    disclaimer: "Contenido de demostraci\xF3n: este proyecto es ficticio. La obra real de Pierre Elouard incluye Recueillement, Courage, el auditorio de la Alliance fran\xE7aise y edificios escolares."
   },
   studio: {
     eyebrow: "Estudio",
-    title: "Un estudio peque\xF1o, dibujado en c\xEDrculos",
-    lede: "Seis personas \u2014cinco en Lisboa, una en Kioto\u2014 y una regla que mantenemos desde 2011: no aceptar m\xE1s proyectos de los que podamos dibujar a mano primero.",
-    portraitCaption: "Mirea Solano \xB7 fundadora",
-    bioHeading: "Mirea Solano",
+    title: "Pierre Elouard",
+    lede: "Arquitecto y constructor autodidacta \xB7 Auroville, India",
+    portraitCaption: "Pierre Elouard \xB7 Auroville",
+    bioHeading: "Pierre Elouard",
     bio: [
-      "Me form\xE9 como arquitecta en Barcelona y como ebanista en Girona, en ese orden, que es probablemente la raz\xF3n por la que pienso los edificios a la escala de una mano. Durante once a\xF1os trabaj\xE9 en edificios rectangulares para encargos rectangulares y no era feliz con ello, aunque apenas lo dijera.",
-      "Atelier Ronde empez\xF3 con un encargo peque\xF1o que nadie quer\xEDa: una sala de jard\xEDn enrollada alrededor de un limonero. El \xE1rbol se neg\xF3 a moverse, as\xED que la sala se curv\xF3. Todo lo que vino despu\xE9s ha partido de una negativa parecida: una pendiente, un silo, nueve vistas, doce habitaciones que no pueden ser iguales.",
-      "Me interesan los edificios generosos m\xE1s que los impresionantes: salas donde la gente se queda, donde la ac\xFAstica perdona una conversaci\xF3n alta, donde el material se puede reparar a mano dentro de cincuenta a\xF1os. Casi todo nuestro trabajo se decide en la secci\xF3n y en los planos de carpinter\xEDa, no en el render."
+      "Desde hace m\xE1s de cincuenta a\xF1os, Pierre Elouard contribuye a dar forma a Auroville, la ciudad internacional experimental de Tamil Nadu dedicada a la unidad humana.",
+      "Lleg\xF3 de Francia en los primeros a\xF1os de Auroville y encontr\xF3 una meseta \xE1rida y erosionada. Sin ninguna formaci\xF3n en arquitectura, aprendi\xF3 del modo en que se construye la propia Auroville: haciendo. En los a\xF1os setenta, en las primeras obras, construy\xF3 las primeras casas Auromod\xE8le bajo la direcci\xF3n de Roger Anger, arquitecto jefe de Auroville. Con Cristo y otros fund\xF3 uno de los primeros servicios de construcci\xF3n de la comunidad, que levant\xF3 casas, escuelas y talleres. Cada proyecto le ense\xF1\xF3 algo nuevo. A finales de los a\xF1os ochenta se hab\xEDa convertido en el constructor principal de Auroville: dirigi\xF3 un equipo de 250 artesanos y complet\xF3 casi todos los edificios grandes de la ciudad. M\xE1s tarde pas\xF3 de la construcci\xF3n al dise\xF1o.",
+      "Habiendo aprendido con las manos, Pierre siempre ha sostenido que un buen edificio empieza por una relaci\xF3n consciente con el material. Pas\xF3 d\xE9cadas transmitiendo ese conocimiento. Form\xF3 a alba\xF1iles, carpinteros y electricistas de la regi\xF3n, y defendi\xF3 la creaci\xF3n de una escuela t\xE9cnica en Auroville. Muchos arquitectos j\xF3venes aprendieron el oficio en sus obras, como \xE9l hab\xEDa aprendido el suyo.",
+      "Su obra abarca Auroville y Puducherry: casas privadas como Recueillement, vivienda comunitaria como Courage, el auditorio de la Alliance fran\xE7aise en el parque de la Maison Bellocq, y edificios escolares para los ni\xF1os de la regi\xF3n. Con su estudio, Atmarati Architects, sigue dise\xF1ando edificios adaptados al clima del sur de la India, aprovechando al m\xE1ximo el oficio local y el esp\xEDritu de cada lugar.",
+      "Despu\xE9s de medio siglo, la vida de Pierre se ha vuelto inseparable de la historia construida de Auroville. Pocas personas han hecho tanto por convertir una visi\xF3n sobre el papel en una ciudad donde la gente vive de verdad."
     ],
-    signoff: "\u2014 Mirea, Lisboa, 2025",
-    historyEyebrow: "Historia",
-    historyTitle: "Catorce a\xF1os, en breve",
+    signoff: "Atmarati Architects \xB7 Auroville",
+    historyEyebrow: "Trayectoria",
+    historyTitle: "Cincuenta a\xF1os de obras",
     timeline: [
-      { year: "2011", text: "El estudio se funda en un despacho de dos salas sobre una panader\xEDa, en el Alfama de Lisboa." },
-      { year: "2015", text: "Primer encargo p\xFAblico: una sala de lectura para una biblioteca parroquial, dibujada como una sola curva." },
-      { year: "2018", text: "Abre los Ba\xF1os Rotonda en Budapest; el estudio crece hasta seis personas." },
-      { year: "2021", text: "El Paviljoen Rond se monta en once d\xEDas sin gr\xFAa torre." },
-      { year: "2023", text: "Termina Casa Curva; el estudio deja de aceptar m\xE1s de cuatro proyectos al a\xF1o." },
-      { year: "2025", text: "La habitaci\xF3n del sol entra en obra: el edificio m\xE1s peque\xF1o que hemos dibujado." }
+      { year: "a\xF1os setenta", text: "Las primeras casas Auromod\xE8le, bajo la direcci\xF3n de Roger Anger, arquitecto jefe de Auroville." },
+      { year: "a\xF1os setenta", text: "Con Cristo y otros, funda uno de los primeros servicios de construcci\xF3n de la comunidad: casas, escuelas, talleres." },
+      { year: "finales de los ochenta", text: "Constructor principal de Auroville: 250 artesanos y casi todos los edificios grandes de la ciudad." },
+      { year: "a\xF1os noventa", text: "Pasa de la construcci\xF3n al dise\xF1o; forma a alba\xF1iles, carpinteros y electricistas de la regi\xF3n." },
+      { year: "hoy", text: "Con Atmarati Architects, dise\xF1a edificios adaptados al clima del sur de la India y atentos al oficio local." }
     ],
-    peopleEyebrow: "Equipo",
-    peopleTitle: "Qui\xE9n dibuja qu\xE9",
-    people: [
-      { name: "Mirea Solano", role: "Fundadora, arquitecta \xB7 Lisboa" },
-      { name: "Tom\xE1s Beir\xE3o", role: "Socio, estructuras \xB7 Lisboa" },
-      { name: "Ilse Vandenberg", role: "Socia, reutilizaci\xF3n \xB7 Lisboa" },
-      { name: "Noor Haddad", role: "Jefa de estudio, planos y maquetas \xB7 Lisboa" },
-      { name: "Rui Palma", role: "Director de estudio \xB7 Lisboa" },
-      { name: "Kenji Aoki", role: "Oficio y detalle \xB7 Kioto" }
+    transmissionEyebrow: "Transmisi\xF3n",
+    transmissionTitle: "Lo que se transmite",
+    transmission: [
+      "Form\xF3 a alba\xF1iles, carpinteros y electricistas de la regi\xF3n.",
+      "Defendi\xF3 la creaci\xF3n de una escuela t\xE9cnica en Auroville.",
+      "Muchos arquitectos j\xF3venes aprendieron el oficio en sus obras."
     ],
     workWith: "Trabajar con el estudio",
-    numbersEyebrow: "El estudio en cifras",
-    numbersTitle: "Lo que podemos afirmar de verdad",
-    numbers: {
-      projects: "Proyectos en esta selecci\xF3n",
-      completed: "Terminados y en uso",
-      people: "Personas en el estudio",
-      perYear: "Proyectos aceptados al a\xF1o"
-    },
-    fineprint: "Las cifras cuentan solo la obra publicada en este sitio; nada est\xE1 estimado.",
+    statsEyebrow: "El estudio en cifras",
+    statsTitle: "Lo que se puede afirmar",
+    stats: [
+      { label: "A\xF1os en Auroville", value: "53" },
+      { label: "Artesanos en el momento \xE1lgido", value: "250" },
+      { label: "Ciudades", value: "Auroville y Puducherry" },
+      { label: "Estudio", value: "Atmarati Architects" }
+    ],
+    fineprint: "Cifras tomadas de la trayectoria de Pierre Elouard en Auroville; nada es una estimaci\xF3n.",
     portraitLabel: "Dibujo circular abstracto usado como retrato del estudio"
   },
   journal: {
     eyebrow: "Diario",
     title: "Notas desde la mesa de dibujo",
-    lede: "Ensayos breves sobre curvas, oficio y los argumentos que un edificio da a su favor.",
+    lede: "Ensayos breves sobre las curvas, el monz\xF3n y los argumentos que un edificio presenta a su favor.",
     readMinutes: (n) => `${n} min de lectura`,
     ctaTitle: "\xBFPrefiere hablarlo?",
-    ctaLede: "Contestamos las cartas, y las contestamos bien.",
+    ctaLede: "Contestamos las cartas, y las contestamos en serio.",
     ctaButton: "Escribir al estudio"
   },
   contact: {
     eyebrow: "Consultas",
-    title: "Cu\xE9ntenos c\xF3mo es el lugar",
-    lede: "Cuanto m\xE1s concreto sea \u2014una pendiente, un \xE1rbol, una sala que nunca ha funcionado\u2014 mejor podremos responder. Respondemos a todas las consultas en una semana, tambi\xE9n a las que no podemos aceptar.",
+    title: "H\xE1blenos del terreno",
+    lede: "Cuanto m\xE1s concreto sea \u2014 una pendiente, un \xE1rbol, una estancia que nunca ha funcionado \u2014 mejor podremos responder. Respondemos a cada consulta en el plazo de una semana, incluidas las que no podemos aceptar.",
     fields: {
       name: "Nombre",
       email: "Correo electr\xF3nico",
@@ -5600,31 +5618,31 @@ var es = {
     optional: "(opcional)",
     chooseOne: "Elija una opci\xF3n\u2026",
     budgetUndefined: "Prefiero no decirlo todav\xEDa",
-    consentLabel: "Acepto que Atelier Ronde me responda por correo electr\xF3nico sobre esta consulta.",
+    consentLabel: "Acepto que Atmarati Architects me responda por correo electr\xF3nico sobre esta consulta.",
     messageCount: (n) => `${n} / 2000 caracteres`,
     submit: "Enviar consulta",
-    fineprint: "Guardamos su consulta para responderla y nada m\xE1s. Sin bolet\xEDn, sin seguimiento.",
+    fineprint: "Guardamos su consulta para responderla, y nada m\xE1s. Sin bolet\xEDn, sin seguimiento.",
     asideDirect: "O escriba directamente",
     asideHours: "Horario del estudio",
-    asideHoursText: "De lunes a jueves, 09:00 \u2013 18:00 WET. Visitas con cita previa; la estanter\xEDa de maquetas merece la pena.",
-    asideNext: "Qu\xE9 ocurre despu\xE9s",
+    asideHoursText: "De lunes a jueves, 09:00 \u2013 18:00 IST. Visitas con cita previa; la estanter\xEDa de maquetas merece el viaje.",
+    asideNext: "Qu\xE9 pasa despu\xE9s",
     steps: [
-      "La leemos y respondemos en una semana.",
-      "Si encaja, una llamada y una visita al solar, sin honorarios.",
+      "La leemos y respondemos en el plazo de una semana.",
+      "Si encaja, una llamada y una visita al terreno \u2014 sin honorarios.",
       "Si no encaja, se lo decimos y le sugerimos a alguien mejor situado."
     ],
     errorSummaryForm: "Su consulta no se ha enviado",
     errorSummaryFields: (n) => `Revise ${n} ${n === 1 ? "campo" : "campos"}`,
-    thankYouTitle: "Gracias: su consulta ya est\xE1 con nosotros",
-    thankYouLede: (reference) => `Referencia ${reference}. Respondemos a todas las consultas en una semana, normalmente antes. Si necesita a\xF1adir algo, responda al correo de confirmaci\xF3n o cite la referencia de arriba.`,
+    thankYouTitle: "Gracias \u2014 su consulta ya est\xE1 con nosotros",
+    thankYouLede: (reference) => `Referencia ${reference}. Respondemos a cada consulta en el plazo de una semana, normalmente antes. Si necesita a\xF1adir algo, responda al correo de confirmaci\xF3n o cite la referencia de arriba.`,
     thankYouCta: "Mientras tanto, vea la obra",
     thankYouBack: "Volver al estudio",
     projectTypes: {
       house: "Casa nueva",
       renovation: "Reforma",
       reuse: "Reutilizaci\xF3n adaptativa",
-      civic: "Equipamiento c\xEDvico o cultural",
-      hospitality: "Hotelero y restauraci\xF3n",
+      civic: "Equipamiento p\xFAblico o cultural",
+      hospitality: "Hosteler\xEDa",
       competition: "Concurso o investigaci\xF3n"
     },
     budgets: {
@@ -5638,37 +5656,37 @@ var es = {
   },
   form: {
     errors: {
-      name: "Escriba su nombre: al menos 2 caracteres.",
+      name: "Indique su nombre \u2014 al menos 2 caracteres.",
       nameLong: "Ese nombre supera los 80 caracteres.",
       email: "Esa direcci\xF3n de correo electr\xF3nico no parece correcta.",
-      emailMissing: "Escriba una direcci\xF3n de correo electr\xF3nico.",
-      organisation: "El nombre de la organizaci\xF3n no debe superar los 120 caracteres.",
+      emailMissing: "Indique una direcci\xF3n de correo electr\xF3nico.",
+      organisation: "Mantenga el nombre de la organizaci\xF3n por debajo de 120 caracteres.",
       projectType: "Elija el tipo de proyecto.",
-      message: "Unas palabras m\xE1s, por favor: al menos 20 caracteres.",
-      messageLong: "El mensaje no debe superar los 2000 caracteres.",
+      message: "Unas palabras m\xE1s, por favor \u2014 al menos 20 caracteres.",
+      messageLong: "Mantenga el mensaje por debajo de 2000 caracteres.",
       consent: "Confirme que podemos responderle.",
-      expired: "Este formulario ha caducado. Vuelva a enviar su consulta: el texto de abajo se conserva.",
+      expired: "Este formulario ha caducado. Vuelva a enviar su consulta \u2014 el texto de abajo se conserva.",
       tooMany: (minutes) => `Demasiadas consultas desde esta conexi\xF3n. Int\xE9ntelo de nuevo en ${minutes} minutos.`,
-      rateLimited: (minutes) => `El estudio ha recibido varias consultas desde esta conexi\xF3n. Int\xE9ntelo de nuevo en ${minutes} minutos o escriba directamente a studio@atelier-ronde.example.`,
-      bodyTooLarge: "El mensaje era demasiado largo para enviarlo. No supere los 2000 caracteres.",
+      rateLimited: (minutes) => `El estudio ha recibido varias consultas desde esta conexi\xF3n. Int\xE9ntelo de nuevo en ${minutes} minutos, o escriba directamente a contact@atmarati.example.`,
+      bodyTooLarge: "Ese mensaje era demasiado largo para enviarlo. Mant\xE9ngalo por debajo de 2000 caracteres.",
       badBody: "No se ha podido leer el formulario. Int\xE9ntelo de nuevo."
     }
   },
   errors: {
     notFoundTitle: "Esta p\xE1gina no tiene planta",
-    notFoundLede: "La direcci\xF3n que pide no forma parte del edificio. Puede que haya cambiado de nombre, o que el plano no existiera nunca.",
+    notFoundLede: "La direcci\xF3n que ha pedido no forma parte del edificio. Puede que haya cambiado de nombre, o que el dibujo no haya existido nunca.",
     notFoundCta: "Ver los proyectos",
-    serverTitle: "Algo ha fallado en nuestro lado",
-    serverLede: "La p\xE1gina no se ha podido dibujar ahora mismo. Si estaba enviando el formulario, no se ha perdido nada: int\xE9ntelo otra vez o escriba a studio@atelier-ronde.example.",
+    serverTitle: "Algo ha fallado de nuestro lado",
+    serverLede: "La p\xE1gina no se ha podido dibujar en este momento. Si estaba enviando el formulario de consulta, no se ha perdido nada: int\xE9ntelo de nuevo o escriba a contact@atmarati.example.",
     serverCta: "Volver al estudio",
-    serverSecondary: "Escr\xEDbanos",
+    serverSecondary: "Escr\xEDbanos mejor",
     backHome: "Volver al estudio"
   },
   typologies: {
     residential: "Residencial",
     cultural: "Cultural",
-    civic: "C\xEDvico",
-    hospitality: "Hoteler\xEDa",
+    civic: "Equipamiento p\xFAblico",
+    hospitality: "Hosteler\xEDa",
     reuse: "Reutilizaci\xF3n adaptativa"
   },
   statuses: {
@@ -5676,38 +5694,47 @@ var es = {
     inProgress: "En obra"
   },
   sorts: {
-    "year-desc": "M\xE1s recientes primero",
-    "year-asc": "M\xE1s antiguos primero",
-    "area-desc": "Mayor superficie primero",
-    "area-asc": "Menor superficie primero",
-    "title-asc": "De la A a la Z"
+    "year-desc": "M\xE1s recientes",
+    "year-asc": "M\xE1s antiguos",
+    "area-desc": "M\xE1s grandes",
+    "area-asc": "M\xE1s peque\xF1os",
+    "title-asc": "A\u2013Z"
   },
   meta: {
     home: {
-      title: "Atelier Ronde",
-      description: "Atelier Ronde es el estudio lisboeta de la arquitecta Mirea Solano: edificios dibujados como c\xEDrculos, arcos y muros continuos."
+      title: "Atmarati Architects",
+      description: "Pierre Elouard, arquitecto en Auroville desde 1972: edificios de tierra y cal, dibujados como c\xEDrculos, arcos y muros continuos."
     },
-    projects: { title: "Proyectos", description: "Proyectos seleccionados de Atelier Ronde." },
+    projects: {
+      title: "Obra",
+      description: "Una selecci\xF3n de proyectos de Atmarati Architects, en Auroville y por todo Tamil Nadu."
+    },
     project: (title, summary) => ({ title, description: summary }),
     studio: {
       title: "Estudio",
-      description: "Mirea Solano y cinco colegas en Lisboa: un estudio peque\xF1o para edificios que se curvan."
+      description: "Pierre Elouard, arquitecto y constructor autodidacta, en Auroville desde hace m\xE1s de cincuenta a\xF1os."
     },
     journal: {
       title: "Diario",
-      description: "Ensayos breves sobre curvas, oficio y los argumentos que un edificio da a su favor."
+      description: "Ensayos breves sobre las curvas, el monz\xF3n y los argumentos que un edificio presenta a su favor."
     },
     contact: {
       title: "Consultas",
-      description: "Escriba a Atelier Ronde sobre un solar, un encargo o una sala que nunca ha funcionado."
+      description: "Escriba a Atmarati Architects sobre un terreno, un encargo o una estancia que nunca ha funcionado."
     },
-    thankYou: { title: "Gracias", description: "Su consulta ya est\xE1 con el estudio." },
+    thankYou: { title: "Gracias", description: "Su consulta est\xE1 en el estudio." },
     notFound: { title: "P\xE1gina no encontrada", description: "Esa p\xE1gina no existe." },
     serverError: { title: "Error del servidor", description: "Algo ha fallado." },
     expired: { title: "Formulario caducado", description: "Vuelva a enviar su consulta." },
-    invalid: { title: "Revise el formulario", description: "Algunos datos necesitan atenci\xF3n." },
+    invalid: {
+      title: "Revise el formulario",
+      description: "Algunos datos necesitan atenci\xF3n."
+    },
     notSent: { title: "Consulta no enviada", description: "Revise el formulario." },
-    tooMany: { title: "Demasiadas consultas", description: "Espere antes de intentarlo de nuevo." }
+    tooMany: {
+      title: "Demasiadas consultas",
+      description: "Espere antes de intentarlo de nuevo."
+    }
   }
 };
 
@@ -5717,147 +5744,144 @@ var esContent = {
     "casa-curva": {
       title: "Casa Curva",
       subtitle: "Una casa que sostiene su jard\xEDn como una mano ahuecada",
-      location: "Oaxaca, M\xE9xico",
+      location: "Auroville, Tamil Nadu",
       client: "Privado",
-      materials: ["Tierra apisonada", "Revoco de cal", "Pino recuperado"],
-      summary: "Una casa de una sola planta dibujada como una curva continua alrededor de un patio, de modo que cada sala se abre dos veces: a la sombra y al sol.",
+      materials: ["Tierra apisonada", "Revoco de cal", "Teca recuperada"],
+      summary: "Una casa de una sola planta dibujada como una curva continua alrededor de un baniano, de modo que cada estancia se abre dos veces: a la sombra y al sol.",
       story: [
-        "El encargo era de los habituales \u2014una casa para dos personas y muchos libros\u2014, pero el solar ped\xEDa otra cosa. Estaba en una pendiente con una jacaranda vieja en el centro, y un plano rectangular habr\xEDa obligado a talar el \xE1rbol o a construir un pasillo a su lado. As\xED que la casa se hizo media luna y el \xE1rbol pas\xF3 a ser el centro del plano.",
-        "Los muros son de tierra apisonada sacada de la excavaci\xF3n, mezclada con un poco de cal y dejada sin sellar, de modo que las salas cambian ligeramente de color con la estaci\xF3n. Nada en la casa se encuentra en \xE1ngulo recto salvo las estanter\xEDas, que los clientes exigieron y que, al final, quedan tercamente agradables contra tanta curva."
+        "El encargo era conocido \u2014 una casa para dos personas y much\xEDsimos libros \u2014, pero el terreno ped\xEDa otra cosa. Ca\xEDa hacia el oeste con un baniano viejo en el centro, y un plano rectangular habr\xEDa significado talar el \xE1rbol o construir un pasillo a su lado. As\xED que la casa se volvi\xF3 media luna y el \xE1rbol pas\xF3 a ser el centro del plano.",
+        "Los muros son de tierra apisonada sacada de la excavaci\xF3n, mezclada con un poco de cal y dejada sin sellar, as\xED que las estancias cambian ligeramente de color con el monz\xF3n. Nada en la casa se encuentra en \xE1ngulo recto salvo las estanter\xEDas, que los clientes exigieron y que, al final, quedan agradablemente tozudas frente a tanta curva."
       ],
       highlights: [
-        "Un solo muro continuo de tierra apisonada, de 41 m, ejecutado en nueve tongadas",
-        "Todas las salas dan al patio y a un jard\xEDn exterior",
+        "Un muro continuo de tierra apisonada, de 41 m, ejecutado en nueve tongadas",
+        "Todas las estancias se abren al patio y a un jard\xEDn exterior",
         "Sin pasillo: la circulaci\xF3n es la parte m\xE1s ancha de la curva"
       ],
-      awards: ["Premio Regional de Construcci\xF3n en Tierra, 2024"]
+      awards: ["Premio Regional de Construcci\xF3n en Tierra, 1981"]
     },
     "paviljoen-rond": {
-      title: "Paviljoen Rond",
-      subtitle: "Un pabell\xF3n de lectura sin esquinas donde sentarse",
-      location: "R\xF3terdam, Pa\xEDses Bajos",
-      client: "Fundaci\xF3n Salas de Lectura del Astillero",
-      materials: ["Madera contralaminada", "Vidrio colado", "Corcho"],
-      summary: "Una sala p\xFAblica de lectura circular en un antiguo astillero, construida como un solo anillo de costillas de madera con un \xF3culo acristalado en el centro.",
+      title: "Pabell\xF3n Redondo",
+      subtitle: "Una sala de lectura sin esquinas donde sentarse",
+      location: "Auroville, Zona Internacional",
+      client: "Biblioteca de barrio de Auroville",
+      materials: ["Casuarina", "Vidrio colado", "Tablero de fibra de coco"],
+      summary: "Una sala p\xFAblica de lectura circular construida como un solo anillo de costillas de casuarina con un \xF3culo acristalado en el centro.",
       story: [
-        "El pabell\xF3n es un anillo de 22 m de di\xE1metro con una abertura de 6 m en lo alto. En un d\xEDa gris la luz llega como un cilindro suave; en uno luminoso se desplaza por el suelo como un reloj lento. Las costillas de madera se cortaron de un \xFAnico abeto talado en el bosque municipal y se montaron en once d\xEDas sin necesidad de una gr\xFAa grande que exigiera licencia.",
-        "Los asientos siguen el muro en un banco largo y sin interrupciones. No hay un sitio evidente para sentarse a solas, y era deliberado: los bibliotecarios quer\xEDan una sala donde leer en p\xFAblico se sintiera acompa\xF1ado y no expuesto."
+        "El pabell\xF3n es un anillo de 22 m de di\xE1metro, con una abertura de 6 m en la parte superior. En un d\xEDa gris la luz llega como un cilindro suave; en la estaci\xF3n seca se desplaza por el suelo como un reloj lento. Las costillas se cortaron de casuarinas taladas en el Cintur\xF3n Verde y se montaron en once d\xEDas sin gr\xFAa.",
+        "Los asientos siguen el muro en un banco largo y continuo. No hay un sitio evidente para sentarse solo, y eso fue deliberado: los bibliotecarios quer\xEDan una sala donde leer en p\xFAblico resultara compa\xF1ero y no una exposici\xF3n."
       ],
       highlights: [
-        "38 costillas de madera, cada una de una longitud distinta, cortadas de un solo \xE1rbol",
-        "Ac\xFAstica ajustada con un techo de corcho que absorbe el registro medio",
-        "Se desmonta en 6 cargas de cami\xF3n: el alquiler es de solo 20 a\xF1os"
+        "38 costillas de madera, cada una de distinta longitud, de \xE1rboles talados en el lugar",
+        "Ac\xFAstica ajustada con un techo de fibra de coco que absorbe el registro medio",
+        "Se desmonta sobre seis carros: la parcela solo est\xE1 cedida veinte a\xF1os"
       ],
-      awards: ["Premio Holand\xE9s de la Madera, 2022 \u2014 menci\xF3n"]
+      awards: ["Premio Indio de la Madera, 1988 \u2014 menci\xF3n"]
     },
     "teahouse-of-nine-arcs": {
-      title: "Casa de t\xE9 de los nueve arcos",
+      title: "Pabell\xF3n de t\xE9 de los nueve arcos",
       subtitle: "Nueve aberturas, una sala, cuatro estaciones",
-      location: "Kioto, Jap\xF3n",
+      location: "Kodaikanal, Tamil Nadu",
       client: "Escuela de t\xE9 privada",
-      materials: ["Cipr\xE9s hinoki", "Papel washi", "Piedra de r\xEDo"],
-      summary: "Una sala de t\xE9 cuyos muros son nueve arcos poco profundos, cada uno enmarcando una parte distinta del jard\xEDn y cada uno cerrado con una pantalla de papel.",
+      materials: ["Bamb\xFA", "Papel hecho a mano", "Piedra de r\xEDo"],
+      summary: "Una sala de t\xE9 cuyos muros son nueve arcos poco profundos, cada uno enmarcando una parte distinta del jard\xEDn y cerrado con una pantalla de papel.",
       story: [
         "Nueve arcos, nueve vistas. La sala es lo bastante peque\xF1a para que los arcos se lean como un \xFAnico recinto festoneado y no como nueve ventanas separadas, pero cada uno est\xE1 a una profundidad distinta, as\xED que el jard\xEDn llega en nueve tonos de verde ligeramente diferentes.",
-        "El suelo es una sola losa de piedra de r\xEDo, gastada donde la gente pisa. Pasamos una estaci\xF3n entera decidiendo la altura del antepecho \u201442 cm al final\u2014 porque es la altura a la que un invitado sentado ve el musgo pero no la valla."
+        "El suelo es una sola losa de piedra de r\xEDo, gastada donde la gente pisa. Pasamos una estaci\xF3n entera decidiendo la altura del antepecho \u2014 42 cm al final \u2014 porque es la altura a la que un invitado sentado ve el musgo pero no la valla."
       ],
       highlights: [
         "Nueve arcos a nueve profundidades, de 12 cm a 40 cm",
         "Las pantallas de papel cierran la sala sin sellarla",
-        "Construida por tres carpinteros a lo largo de un invierno"
+        "Construido por tres carpinteros a lo largo de un invierno de monta\xF1a"
       ],
-      awards: ["Premio Kansai de Artesan\xEDa en la Arquitectura, 2020"]
+      awards: ["Premio de Artesan\xEDa en Arquitectura, Chennai, 1995"]
     },
     "cupula-library": {
       title: "Biblioteca C\xFApula",
-      subtitle: "Una sala c\xEDvica con una c\xFApula que se oye",
-      location: "Lisboa, Portugal",
-      client: "Ayuntamiento de Lisboa",
-      materials: ["Hormig\xF3n de cal", "Azulejer\xEDa", "Roble"],
+      subtitle: "Una sala p\xFAblica con una c\xFApula que se puede o\xEDr",
+      location: "Puducherry",
+      client: "Municipio de Puducherry",
+      materials: ["Limecrete", "Terracota", "Teca"],
       summary: "Una biblioteca de barrio organizada en torno a una c\xFApula poco profunda, con terrazas de lectura que suben en espiral por su cara interior.",
       story: [
-        "La c\xFApula tiene 31 m de di\xE1metro y solo 4 m de flecha: lo bastante plana para leerse como un techo elevado y no como un monumento. Su cara inferior lleva un revestimiento ac\xFAstico de hormig\xF3n de cal prensado con un dibujo tomado de los azulejos del edificio vecino, que es 200 a\xF1os m\xE1s antiguo y bastante m\xE1s famoso.",
-        "Las terrazas suben por el interior de la c\xFApula en una sola espiral. Se oye pasar una p\xE1gina tres terrazas m\xE1s arriba, algo que los bibliotecarios nos advirtieron y que, un mes despu\xE9s, nos pidieron no cambiar."
+        "La c\xFApula mide 31 m de di\xE1metro y solo 4 m de flecha \u2014 lo bastante plana para leerse como un techo elevado y no como un monumento. Su cara inferior lleva un revestimiento ac\xFAstico de limecrete prensado con un dibujo tomado de los azulejos del edificio vecino, dos siglos m\xE1s antiguo.",
+        "Las terrazas suben por el interior de la c\xFApula en una sola espiral. Se oye pasar una p\xE1gina tres terrazas m\xE1s arriba, algo que los bibliotecarios nos advirtieron y que, un mes despu\xE9s, nos pidieron que no cambi\xE1ramos."
       ],
       highlights: [
-        "C\xFApula de hormig\xF3n de cal de 31 m y 4 m de flecha, hormigonada in situ sobre un molde de tierra",
-        "Las terrazas de lectura suben 3,5 vueltas hasta el lucernario",
-        "Refrigeraci\xF3n pasiva: la c\xFApula aspira aire por conductos enterrados"
+        "C\xFApula de limecrete de 31 m, 4 m de flecha, hormigonada in situ sobre un encofrado de tierra perdido",
+        "Las terrazas de lectura giran 3,5 vueltas hasta el lucernario",
+        "Refrigeraci\xF3n pasiva: la c\xFApula aspira aire por tubos enterrados"
       ],
-      awards: ["Premio Ib\xE9rico de Arquitectura C\xEDvica, 2023"]
+      awards: ["Premio de Arquitectura P\xFAblica del Sur de la India, 2003"]
     },
     "the-clay-ring": {
       title: "El anillo de barro",
       subtitle: "Doce habitaciones alrededor de un patio de agua",
-      location: "Marrakech, Marruecos",
-      client: "Riad N\u016Br (operador privado)",
-      materials: ["Tapia", "Estuco tadelakt", "Mosaico zellige"],
-      summary: "Una peque\xF1a casa de hu\xE9spedes construida como un anillo de doce habitaciones curvas en torno a un patio de agua poco profundo, refrigerado por evaporaci\xF3n y sombra.",
+      location: "Auroville, Cintur\xF3n Verde",
+      client: "Casa de hu\xE9spedes privada",
+      materials: ["Tierra apisonada", "Cal", "Piedra labrada"],
+      summary: "Una peque\xF1a casa de hu\xE9spedes construida como un anillo de doce habitaciones curvas en torno a un patio de agua poco profundo, refrescado por la evaporaci\xF3n y la sombra.",
       story: [
-        "Doce habitaciones, ning\xFAn pasillo, ninguna puerta enfrentada a otra. Cada habitaci\xF3n es un segmento de anillo y cada una tiene una forma ligeramente distinta, porque un anillo dividido en doce partes iguales sigue produciendo doce habitaciones desiguales: un hecho que decidimos disfrutar en lugar de corregir.",
-        "El patio contiene 20 cm de agua. Entre abril y octubre baja la temperatura de las habitaciones que lo rodean cuatro grados sin una sola pieza mec\xE1nica. En invierno se vac\xEDa y se convierte en el lugar m\xE1s silencioso del edificio."
+        "Doce habitaciones, sin pasillos, sin puertas que se miren unas a otras. Cada habitaci\xF3n es un segmento del anillo y cada una tiene una forma ligeramente distinta, porque un anillo dividido en doce partes iguales sigue produciendo doce habitaciones desiguales \u2014 un hecho que decidimos disfrutar en lugar de corregir.",
+        "El patio contiene 20 cm de agua. Entre abril y octubre baja cuatro grados la temperatura de las habitaciones que lo rodean sin una sola pieza mec\xE1nica. En la estaci\xF3n seca se vac\xEDa y se convierte en el lugar m\xE1s silencioso del edificio."
       ],
       highlights: [
         "Doce habitaciones, doce plantas distintas, un solo anillo",
         "El patio evaporativo refresca el anillo unos 4 \xB0C en verano",
-        "Muros de tapia de 60 cm, hechos con la tierra del solar"
+        "Muros de tierra apisonada de 60 cm, hechos con la tierra del lugar"
       ],
-      awards: ["Premio Norteafricano de Dise\xF1o Hotelero, 2025"]
+      awards: ["Premio Indio de Dise\xF1o Hotelero, 2011"]
     },
     "rotunda-bathhouse": {
       title: "Ba\xF1os Rotonda",
-      subtitle: "Un ba\xF1o p\xFAblico construido con tres c\xEDrculos",
-      location: "Budapest, Hungr\xEDa",
-      client: "Ayuntamiento de Budapest",
-      materials: ["Ladrillo", "Terrazo", "Fundici\xF3n"],
-      summary: "Tres rotondas entrelazadas \u2014caliente, templada, fr\xEDa\u2014 que recuperan una tradici\xF3n de ba\xF1o p\xFAblico en un solar que albergaba unos ba\xF1os desde 1889.",
+      subtitle: "Un ba\xF1o p\xFAblico construido a partir de tres c\xEDrculos",
+      location: "Mahabalipuram, Tamil Nadu",
+      client: "Ayuntamiento de Mahabalipuram",
+      materials: ["Ladrillo", "Piedra", "Fundici\xF3n"],
+      summary: "Tres rotondas entrelazadas \u2014 caliente, templada, fr\xEDa \u2014 que recuperan una tradici\xF3n de ba\xF1o p\xFAblico junto a los antiguos estanques de los templos.",
       story: [
         "Tres c\xEDrculos de tama\xF1os distintos, tangentes entre s\xED, cada uno con su temperatura y su car\xE1cter ac\xFAstico. La sala caliente es peque\xF1a y ruidosa de agua; la fr\xEDa es grande y silenciosa; la templada, entre ambas, es donde la gente habla.",
-        "El ladrillo se recuper\xF3 del ala demolida de los ba\xF1os originales, se limpi\xF3 a mano y se coloc\xF3 con la misma trabaz\xF3n. Aproximadamente un tercio del edificio es, en materiales, el edificio que estaba antes ah\xED."
+        "El ladrillo se recuper\xF3 de un ala demolida del mercado vecino, se limpi\xF3 a mano y se coloc\xF3 con la misma trabaz\xF3n. Cerca de un tercio del edificio es, materialmente, otro edificio."
       ],
       highlights: [
         "Tres rotondas tangentes de 9 m, 14 m y 21 m",
-        "El 31 % de la f\xE1brica de ladrillo procede del edificio de 1889",
+        "El 31 % del ladrillo procede de una demolici\xF3n cercana",
         "Todas las piscinas son sin escalones y accesibles en silla de ruedas"
       ],
-      awards: ["Premio Europeo de Intervenci\xF3n en el Patrimonio, 2019"]
+      awards: ["Premio del Patrimonio Vivo, 2018"]
     },
     "silo-sonata": {
       title: "Sonata de silos",
       subtitle: "Ocho silos de grano, una sala de conciertos",
-      location: "Amberes, B\xE9lgica",
-      client: "Fundaci\xF3n Cultural Puerto de Amberes",
-      materials: ["Hormig\xF3n armado", "Acero corten", "Fresno"],
-      summary: "Una terminal de grano en desuso vaciada hasta convertirse en una sala de conciertos de 900 plazas, que conserva los ocho cilindros de los silos como sala.",
+      location: "Auroville, Zona Industrial",
+      client: "Fundaci\xF3n Cultural de Auroville",
+      materials: ["Hormig\xF3n armado", "Acero", "Madera recuperada"],
+      summary: "Ocho silos de grano en desuso vaciados para convertirse en una sala de conciertos de 900 plazas, conservando los cilindros como sala.",
       story: [
-        "Los ocho cilindros se vaciaron en lugar de demolerse. Sus muros pasaron a ser los muros de la sala; los huecos entre ellos, vest\xEDbulos, bares y escaleras. Solo se a\xF1adieron dos elementos estructurales nuevos, ambos circulares.",
-        "El pliego ac\xFAstico ped\xEDa una caja de zapatos. Les dimos ocho cilindros y bastante persuasi\xF3n, y tras el primer ensayo la orquesta pregunt\xF3 si los cilindros pod\xEDan quedarse sin pintar. Se quedaron."
+        "Los ocho cilindros se vaciaron en lugar de demolerse. Sus muros pasaron a ser los muros de la sala; los huecos entre ellos, vest\xEDbulos, barras de t\xE9 y escaleras. Solo se a\xF1adieron dos elementos estructurales nuevos, ambos circulares.",
+        "El programa ac\xFAstico ped\xEDa una caja de zapatos. Les dimos ocho cilindros y mucha persuasi\xF3n, y tras el primer ensayo los m\xFAsicos preguntaron si se pod\xEDa dejar el hormig\xF3n sin pintar. Se dej\xF3."
       ],
       highlights: [
         "8 cilindros de silo conservados; 0 demolidos",
-        "Estructura nueva limitada a dos n\xFAcleos circulares",
+        "La estructura nueva se limita a dos n\xFAcleos circulares",
         "Tiempo de reverberaci\xF3n de 2,1 s, medido, sin amplificaci\xF3n"
       ],
-      awards: [
-        "Premio Flamenco de Reutilizaci\xF3n Adaptativa, 2021",
-        "Premio de Ac\xFAstica de Salas de Concierto, 2021"
-      ]
+      awards: ["Premio de Reutilizaci\xF3n Adaptativa, 2022", "Premio de Ac\xFAstica de Salas de Concierto, 2023"]
     },
     "sunroom-for-two": {
       title: "La habitaci\xF3n del sol",
-      subtitle: "Una sala de 34 m\xB2 que sigue al sol",
-      location: "Copenhague, Dinamarca",
+      subtitle: "Una estancia de 34 m\xB2 que sigue al sol",
+      location: "Auroville, Tamil Nadu",
       client: "Privado",
-      materials: ["Madera laminada encolada", "Aislamiento de lino", "Revoco de arcilla"],
-      summary: "Un estudio de jard\xEDn para dos ilustradores: una sala redonda, un escritorio curvo y una ventana que sigue la tarde.",
+      materials: ["Madera laminada encolada", "Aislamiento de fibra de coco", "Revoco de arcilla"],
+      summary: "Un estudio de jard\xEDn para dos ilustradoras: una estancia redonda, un escritorio curvo y una ventana que sigue la tarde.",
       story: [
-        "Una sola sala redonda en un jard\xEDn trasero, de 6,6 m de di\xE1metro, con un escritorio curvo que sigue el muro durante 4 m. La cubierta es un cono poco profundo de madera laminada que se eleva 30 cm en el centro, suficiente para arrastrar el aire caliente hacia arriba y fuera por un anillo de peque\xF1as aberturas.",
-        "La obra empez\xF3 en marzo y debe terminar antes del invierno. Los clientes han pedido, con raz\xF3n, que el escritorio se termine primero."
+        "Una sola estancia redonda en un jard\xEDn trasero, de 6,6 m de di\xE1metro, con un escritorio curvo que sigue el muro a lo largo de 4 m. La cubierta es un cono poco profundo de madera laminada que se eleva 30 cm en el centro, lo justo para arrastrar el aire caliente hacia arriba y sacarlo por un anillo de peque\xF1as aberturas.",
+        "La obra empez\xF3 en enero y debe terminar antes del monz\xF3n. Los clientes han pedido, con raz\xF3n, que se termine primero el escritorio."
       ],
       highlights: [
-        "Una sala de 6,6 m de di\xE1metro, sin esquinas",
+        "Una estancia de 6,6 m de di\xE1metro, sin esquinas",
         "Escritorio curvo de 4 m en una sola pieza de madera laminada",
-        "Muros de lino con revoco de arcilla, transpirables y reparables"
+        "Muros de fibra de coco con revoco de arcilla, transpirables y reparables"
       ],
       awards: []
     }
@@ -5867,33 +5891,33 @@ var esContent = {
       slug: "against-the-right-angle",
       title: "Contra el \xE1ngulo recto",
       body: [
-        "Un \xE1ngulo recto no es neutro. Es una decisi\xF3n sobre c\xF3mo se mover\xE1 una persona, d\xF3nde se detendr\xE1 y qu\xE9 podr\xE1 ver sin girar la cabeza. Construimos millones de ellos y luego nos preguntamos por qu\xE9 los edificios se sienten como papeleo.",
-        "Las curvas no son amables por defecto. Una curva sin motivo es solo un \xE1ngulo recto con mejores modales. La prueba que uso es sencilla: \xBFla curva le dice algo del lugar, de la luz o de c\xF3mo va a caminar alguien? Si no, dib\xFAjelo recto.",
-        "En el fondo, no estoy contra el \xE1ngulo, sino contra la suposici\xF3n. El \xE1ngulo deber\xEDa tener que argumentar, como lo hace una curva."
+        "Un \xE1ngulo recto no es neutro. Es una decisi\xF3n sobre c\xF3mo se mover\xE1 una persona, d\xF3nde se detendr\xE1 y qu\xE9 podr\xE1 ver sin girar la cabeza. Construimos millones de ellos y luego nos preguntamos por qu\xE9 los edificios parecen papeleo.",
+        "Aqu\xED la tierra roja y el monz\xF3n deciden mucho. Un muro recto recibe el sol del mediod\xEDa de lleno; un muro curvo lo deja resbalar. No es una preferencia est\xE9tica, es una cuesti\xF3n de temperatura a las cuatro de la tarde.",
+        "Contra lo que estoy, al final, no es contra el \xE1ngulo sino contra la suposici\xF3n. El \xE1ngulo deber\xEDa tener que defenderse, como lo hace una curva."
       ]
     },
     {
       slug: "nine-arcs-nine-depths",
       title: "Nueve arcos, nueve profundidades",
       body: [
-        "La casa de t\xE9 me ense\xF1\xF3 que una forma repetida solo es interesante si se repite de manera imperfecta. Nueve arcos id\xE9nticos habr\xEDan sido un diagrama. Nueve arcos a nueve profundidades se convirtieron en una sala.",
-        "Construimos tres maquetas a tama\xF1o real en el taller y pasamos una tarde sentados en cada una. Las diferencias entre ellas iban de 8 a 30 cm. Todo el mundo las distingu\xEDa de inmediato y nadie sab\xEDa decir por qu\xE9. Esa es la escala en la que de verdad se vive un edificio."
+        "El pabell\xF3n de t\xE9 me ense\xF1\xF3 que una forma repetida solo es interesante si se repite de manera imperfecta. Nueve arcos id\xE9nticos habr\xEDan sido un diagrama. Nueve arcos a nueve profundidades se convirtieron en una sala.",
+        "Construimos tres maquetas a tama\xF1o real en el taller y nos sentamos en cada una una tarde entera. Las diferencias entre ellas iban de 8 a 30 cm. Todo el mundo las distingu\xEDa de inmediato y nadie sab\xEDa decir por qu\xE9. Esa es la escala a la que de verdad se viven los edificios."
       ]
     },
     {
       slug: "what-the-silo-kept",
       title: "Lo que el silo conserv\xF3",
       body: [
-        "La reutilizaci\xF3n adaptativa se suele contar como un ahorro. Tambi\xE9n es una negociaci\xF3n con un edificio que tiene opiniones. Los silos ten\xEDan muros de 400 mm y ninguna ventana, y todos nuestros primeros esquemas intentaban suavizarlos.",
-        "La orquesta lo zanj\xF3. Se metieron en los cilindros vac\xEDos, cantaron un acorde y nos pidieron que dej\xE1ramos el hormig\xF3n en paz. La sala terminada conserva un 71 % de f\xE1brica original en volumen, y las partes que a\xF1adimos son lo m\xE1s silencioso del conjunto."
+        "La reutilizaci\xF3n adaptativa se describe normalmente como un ahorro. Tambi\xE9n es una negociaci\xF3n con un edificio que tiene opiniones. Los silos ten\xEDan muros de 400 mm y ninguna ventana, y todos nuestros primeros esquemas intentaban suavizarlos.",
+        "Los m\xFAsicos lo zanjaron. Se metieron en los cilindros vac\xEDos, cantaron un acorde y nos pidieron que dej\xE1ramos el hormig\xF3n en paz. La sala final conserva un 71 % del material original en volumen, y las partes que a\xF1adimos son lo m\xE1s silencioso de la sala."
       ]
     },
     {
       slug: "notes-on-a-round-house",
       title: "Notas sobre una casa redonda",
       body: [
-        "Todo el mundo te advierte por los muebles. S\xED, una sala redonda es inc\xF3moda para un aparador. Pero una sala redonda es generosa con una mesa, una cama, una silla y una persona leyendo, que es para lo que sirve casi toda una casa.",
-        "La dificultad real es la puerta. En una curva hay que convencer al marco de que sea recto, o engrosar todo el muro para recibirlo. En Casa Curva engrosamos el muro e hicimos de los derrames unos asientos."
+        "Todo el mundo te advierte por los muebles. S\xED, una estancia redonda es inc\xF3moda para un aparador. Pero una estancia redonda es generosa con una cama, una estera, una silla y alguien leyendo a la sombra, que es casi todo para lo que sirve una casa aqu\xED.",
+        "La dificultad real es la puerta. En una curva, hay que convencer al marco de que sea recto, o engrosar todo el muro para recibirlo. En Casa Curva engrosamos el muro e hicimos de las jambas asientos."
       ]
     }
   ]
@@ -6078,8 +6102,8 @@ ${body}
       <div>
         <h2 class="footer-heading">${s.footer.contactHeading}</h2>
         <ul class="footer-list">
-          <li><a href="mailto:studio@atelier-ronde.example">studio@atelier-ronde.example</a></li>
-          <li><a href="tel:+351210000000">+351 21 000 0000</a></li>
+          <li><a href="mailto:${s.site.email}">${s.site.email}</a></li>
+          <li><a href="tel:${s.site.phoneHref}">${s.site.phone}</a></li>
           <li>${s.footer.address}</li>
         </ul>
       </div>
@@ -6261,6 +6285,7 @@ function projectsPage(ctx, filters, results) {
     <p class="eyebrow">${s.projects.eyebrow}</p>
     <h1 class="page-title">${s.projects.title}</h1>
     <p class="page-lede">${s.projects.lede(total)}</p>
+    <p class="notice">${s.projects.disclaimer}</p>
   </div>
 </section>
 
@@ -6350,6 +6375,7 @@ function projectPage(ctx, project) {
     <div class="project-plan">
       ${raw(planSvg(project.planSeed, { label: s.project.planLabel(project.title) }))}
       <p class="plan-caption">${s.project.caption(project.title, project.year)}</p>
+      <p class="notice">${s.project.disclaimer}</p>
     </div>
     <dl class="facts">
       <div><dt>${s.project.facts.client}</dt><dd>${project.client}</dd></div>
@@ -6408,7 +6434,7 @@ function homePage(ctx) {
   const hero = projects.find((p) => p.slug === "casa-curva") ?? projects[0];
   const built = projects.filter((p) => p.status === "completed");
   const totalArea = projects.reduce((sum, p) => sum + p.areaM2, 0);
-  const countries = new Set(projects.map((p) => p.location.split(",").pop().trim()));
+  const sites = new Set(projects.map((p) => p.location.split(",")[0].trim()));
   const notes = journal.slice(0, 2);
   return html`
 <section class="hero">
@@ -6424,7 +6450,7 @@ function homePage(ctx) {
       <dl class="hero-stats">
         <div><dt>${s.home.stats.built}</dt><dd>${s.home.stats.builtValue(built.length)}</dd></div>
         <div><dt>${s.home.stats.boards}</dt><dd>${s.home.stats.boardsValue(projects.length - built.length)}</dd></div>
-        <div><dt>${s.home.stats.countries}</dt><dd>${countries.size}</dd></div>
+        <div><dt>${s.home.stats.sites}</dt><dd>${sites.size}</dd></div>
         <div><dt>${s.home.stats.drawn}</dt><dd>${s.home.stats.drawnValue(number(ctx, totalArea))}</dd></div>
       </dl>
     </div>
@@ -6524,9 +6550,8 @@ function homePage(ctx) {
 
 // src/views/about.ts
 function studioPage(ctx) {
-  const { s, links, projects } = ctx;
+  const { s, links } = ctx;
   const portrait = planSvg(2025, { label: s.studio.portraitLabel, annotations: false });
-  const completed = projects.filter((p) => p.status === "completed").length;
   return html`
 <section class="page-head">
   <div class="shell">
@@ -6562,15 +6587,15 @@ function studioPage(ctx) {
   </div>
 </section>
 
-<section class="section" aria-labelledby="people">
+<section class="section" aria-labelledby="transmission">
   <div class="shell">
-    ${sectionHeading({ eyebrow: s.studio.peopleEyebrow, title: s.studio.peopleTitle, id: "people" })}
-    <ul class="people">
-      ${each(s.studio.people, (person) => html`<li class="person">
-        <span class="person-avatar" aria-hidden="true">${initials(person.name)}</span>
-        <span class="person-name">${person.name}</span>
-        <span class="person-role">${person.role}</span>
-      </li>`)}
+    ${sectionHeading({
+    eyebrow: s.studio.transmissionEyebrow,
+    title: s.studio.transmissionTitle,
+    id: "transmission"
+  })}
+    <ul class="ticks transmission">
+      ${each(s.studio.transmission, (item) => html`<li>${item}</li>`)}
     </ul>
     <p class="section-more">
       <a class="link-arrow" href="${links.contact}">${s.studio.workWith}<span aria-hidden="true">→</span></a>
@@ -6580,20 +6605,14 @@ function studioPage(ctx) {
 
 <section class="section section-tint" aria-labelledby="numbers">
   <div class="shell">
-    ${sectionHeading({ eyebrow: s.studio.numbersEyebrow, title: s.studio.numbersTitle, id: "numbers" })}
+    ${sectionHeading({ eyebrow: s.studio.statsEyebrow, title: s.studio.statsTitle, id: "numbers" })}
     <dl class="stat-grid">
-      <div><dt>${s.studio.numbers.projects}</dt><dd>${projects.length}</dd></div>
-      <div><dt>${s.studio.numbers.completed}</dt><dd>${completed}</dd></div>
-      <div><dt>${s.studio.numbers.people}</dt><dd>${s.studio.people.length}</dd></div>
-      <div><dt>${s.studio.numbers.perYear}</dt><dd>4</dd></div>
+      ${each(s.studio.stats, (stat) => html`<div><dt>${stat.label}</dt><dd>${stat.value}</dd></div>`)}
     </dl>
     <p class="fineprint">${s.studio.fineprint}</p>
   </div>
 </section>
 `;
-}
-function initials(name) {
-  return name.split(" ").map((part) => part[0] ?? "").join("").slice(0, 2).toUpperCase();
 }
 function journalPage(ctx) {
   const { s, links, journal } = ctx;
@@ -6771,9 +6790,9 @@ function contactPage(ctx, state) {
 
     <aside class="contact-aside">
       <h2 class="aside-title">${s.contact.asideDirect}</h2>
-      <p><a class="link-arrow" href="mailto:studio@atelier-ronde.example">studio@atelier-ronde.example</a></p>
-      <p class="contact-line">+351 21 000 0000</p>
-      <p class="contact-line">Rua da Curva 14<br />1200-109 Lisboa<br />Portugal</p>
+      <p><a class="link-arrow" href="mailto:${s.site.email}">${s.site.email}</a></p>
+      <p class="contact-line">${s.site.phone}</p>
+      <p class="contact-line">${s.footer.address}</p>
       <h2 class="aside-title">${s.contact.asideHours}</h2>
       <p class="contact-line">${s.contact.asideHoursText}</p>
       <h2 class="aside-title">${s.contact.asideNext}</h2>
@@ -6866,7 +6885,7 @@ var PORT = Number(process.env.PORT ?? 4321);
 var HOST = process.env.HOST ?? "127.0.0.1";
 var MAX_BODY_BYTES = 32 * 1024;
 var IP_PEPPER = process.env.IP_PEPPER ?? (0, import_node_crypto3.randomBytes)(16).toString("hex");
-var ORIGIN = process.env.SITE_ORIGIN ?? "https://atelier-ronde.example";
+var ORIGIN = process.env.SITE_ORIGIN ?? "https://atmarati.example";
 var attemptLimiter = new RateLimiter(30, 10 * 60 * 1e3);
 var submitLimiter = new RateLimiter(3, 60 * 60 * 1e3);
 var MIME = {
@@ -7330,7 +7349,7 @@ function isEntryPoint() {
 if (isEntryPoint()) {
   const server = createApp();
   server.listen(PORT, HOST, () => {
-    console.log(`Atelier Ronde running at http://${HOST}:${PORT} (fr at /, en at /en, es at /es)`);
+    console.log(`Atmarati Architects running at http://${HOST}:${PORT} (fr at /, en at /en, es at /es)`);
   });
   const shutdown = () => {
     console.log("\nClosing\u2026");

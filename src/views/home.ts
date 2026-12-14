@@ -10,7 +10,7 @@ export function homePage(ctx: Ctx): SafeHtml {
   const hero = projects.find((p) => p.slug === 'casa-curva') ?? projects[0]!;
   const built = projects.filter((p) => p.status === 'completed');
   const totalArea = projects.reduce((sum, p) => sum + p.areaM2, 0);
-  const countries = new Set(projects.map((p) => p.location.split(',').pop()!.trim()));
+  const sites = new Set(projects.map((p) => p.location.split(',')[0]!.trim()));
   const notes = journal.slice(0, 2);
 
   return html`
@@ -27,7 +27,7 @@ export function homePage(ctx: Ctx): SafeHtml {
       <dl class="hero-stats">
         <div><dt>${s.home.stats.built}</dt><dd>${s.home.stats.builtValue(built.length)}</dd></div>
         <div><dt>${s.home.stats.boards}</dt><dd>${s.home.stats.boardsValue(projects.length - built.length)}</dd></div>
-        <div><dt>${s.home.stats.countries}</dt><dd>${countries.size}</dd></div>
+        <div><dt>${s.home.stats.sites}</dt><dd>${sites.size}</dd></div>
         <div><dt>${s.home.stats.drawn}</dt><dd>${s.home.stats.drawnValue(number(ctx, totalArea))}</dd></div>
       </dl>
     </div>

@@ -1,8 +1,8 @@
 {
-  "name": "atelier-ronde",
+  "name": "atmarati-architects",
   "version": "1.0.0",
   "private": true,
-  "description": "Atelier Ronde — portfolio site for an architect working in round, harmonious form.",
+  "description": "Atmarati Architects — Pierre Elouard, architect in Auroville since 1972.",
   "type": "module",
   "engines": {
     "node": "22.x"

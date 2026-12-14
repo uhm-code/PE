@@ -92,18 +92,18 @@ test('filterProjects filters by typology key', () => {
 });
 
 test('filterProjects searches the localised text', () => {
-  const byMaterial = filterProjects(frProjects, { q: 'pisé', typology: 'all', sort: 'year-desc' });
-  assert.deepEqual(byMaterial.map((p) => p.slug), ['the-clay-ring']);
+  const byMaterial = filterProjects(frProjects, { q: 'terre crue', typology: 'all', sort: 'year-desc' });
+  assert.ok(byMaterial.some((p) => p.slug === 'the-clay-ring'));
 
-  const byPlace = filterProjects(frProjects, { q: 'oaxaca', typology: 'all', sort: 'year-desc' });
-  assert.deepEqual(byPlace.map((p) => p.slug), ['casa-curva']);
+  const byPlace = filterProjects(frProjects, { q: 'kodaikanal', typology: 'all', sort: 'year-desc' });
+  assert.deepEqual(byPlace.map((p) => p.slug), ['teahouse-of-nine-arcs']);
 
   const english = filterProjects(enProjects, { q: 'timber', typology: 'all', sort: 'year-desc' });
-  assert.ok(english.some((p) => p.slug === 'paviljoen-rond'));
+  assert.ok(english.some((p) => p.slug === 'silo-sonata'));
 });
 
 test('filterProjects requires every search term to match', () => {
-  assert.equal(filterProjects(frProjects, { q: 'pisé kyoto', typology: 'all', sort: 'year-desc' }).length, 0);
+  assert.equal(filterProjects(frProjects, { q: 'terre kodaikanal', typology: 'all', sort: 'year-desc' }).length, 0);
 });
 
 test('filterProjects sorts as asked', () => {

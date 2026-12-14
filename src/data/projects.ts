@@ -24,14 +24,14 @@ export interface JournalBase {
 }
 
 export const PROJECT_BASE: readonly ProjectBase[] = [
-  { slug: 'casa-curva', year: 2023, typology: 'residential', status: 'completed', areaM2: 210, planSeed: 1187 },
-  { slug: 'paviljoen-rond', year: 2021, typology: 'cultural', status: 'completed', areaM2: 340, planSeed: 4021 },
-  { slug: 'teahouse-of-nine-arcs', year: 2019, typology: 'cultural', status: 'completed', areaM2: 62, planSeed: 7733 },
-  { slug: 'cupula-library', year: 2022, typology: 'civic', status: 'completed', areaM2: 1850, planSeed: 2560 },
-  { slug: 'the-clay-ring', year: 2024, typology: 'hospitality', status: 'completed', areaM2: 920, planSeed: 9184 },
-  { slug: 'rotunda-bathhouse', year: 2018, typology: 'civic', status: 'completed', areaM2: 1240, planSeed: 6312 },
-  { slug: 'silo-sonata', year: 2020, typology: 'reuse', status: 'completed', areaM2: 2600, planSeed: 3477 },
-  { slug: 'sunroom-for-two', year: 2025, typology: 'residential', status: 'inProgress', areaM2: 34, planSeed: 8815 },
+  { slug: 'casa-curva', year: 1979, typology: 'residential', status: 'completed', areaM2: 210, planSeed: 1187 },
+  { slug: 'paviljoen-rond', year: 1986, typology: 'cultural', status: 'completed', areaM2: 340, planSeed: 4021 },
+  { slug: 'teahouse-of-nine-arcs', year: 1993, typology: 'cultural', status: 'completed', areaM2: 62, planSeed: 7733 },
+  { slug: 'cupula-library', year: 2001, typology: 'civic', status: 'completed', areaM2: 1850, planSeed: 2560 },
+  { slug: 'the-clay-ring', year: 2009, typology: 'hospitality', status: 'completed', areaM2: 920, planSeed: 9184 },
+  { slug: 'rotunda-bathhouse', year: 2016, typology: 'civic', status: 'completed', areaM2: 1240, planSeed: 6312 },
+  { slug: 'silo-sonata', year: 2021, typology: 'reuse', status: 'completed', areaM2: 2600, planSeed: 3477 },
+  { slug: 'sunroom-for-two', year: 2024, typology: 'residential', status: 'inProgress', areaM2: 34, planSeed: 8815 },
 ];
 
 export const JOURNAL_BASE: readonly JournalBase[] = [

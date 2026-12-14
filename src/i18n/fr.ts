@@ -2,18 +2,26 @@
  * Chaînes d'interface et textes de page — français.
  * Le français est la langue d'origine du site ; ce fichier définit la forme
  * canonique que l'anglais et l'espagnol doivent reproduire.
+ *
+ * Identité : Pierre Elouard, architecte, installé à Auroville (Inde) depuis 1972.
  */
 
 import type { BudgetKey, ProjectTypeKey, SortKey, StatusKey, TypologyKey } from './types.ts';
 
 export const fr = {
-  site: { name: 'Atelier Ronde', tagline: 'Mirea Solano · architecte' },
+  site: {
+    name: 'Atmarati Architects',
+    tagline: 'Pierre Elouard · architecte',
+    email: 'contact@atmarati.example',
+    phone: '+91 413 000 0000',
+    phoneHref: '+914130000000',
+  },
 
   a11y: {
     skip: 'Aller au contenu',
     mainNav: 'Navigation principale',
     langNav: 'Langue',
-    brandHome: 'Atelier Ronde — accueil',
+    brandHome: 'Atmarati Architects — accueil',
     themeToDark: 'Passer au thème sombre',
     themeToLight: 'Passer au thème clair',
     breadcrumb: 'Fil d’Ariane',
@@ -26,25 +34,25 @@ export const fr = {
   nav: { work: 'Projets', studio: 'Agence', journal: 'Journal', contact: 'Contact' },
 
   footer: {
-    note: 'Un petit atelier pour des bâtiments qui s’incurvent. Fondé en 2011 à Lisbonne, actif en Europe, en Afrique du Nord et au Japon.',
+    note: 'L’agence de Pierre Elouard, à Auroville depuis 1972 : des bâtiments de terre, de chaux et de bois, dessinés en courbes pour le climat du Tamil Nadu.',
     studioHeading: 'Atelier',
     workLink: 'Projets',
     aboutLink: 'L’agence',
     journalLink: 'Journal',
     enquiries: 'Demandes',
     contactHeading: 'Contact',
-    address: 'Rua da Curva 14, 1200-109 Lisbonne',
+    address: 'Atmarati Architects, Auroville 605101, Tamil Nadu, Inde',
     legal: (year: number) =>
-      `© ${year} Atelier Ronde. Site de démonstration — projets, clients et distinctions sont fictifs.`,
+      `© ${year} Atmarati Architects. Site de démonstration — les projets, clients et distinctions présentés sont fictifs.`,
     backToTop: 'Retour en haut',
   },
 
   home: {
-    eyebrow: 'Lisbonne · en pratique depuis 2011',
-    titleBefore: 'Des bâtiments qui ',
+    eyebrow: 'Auroville, Inde · depuis 1972',
+    titleBefore: 'Cinquante ans de bâtiments qui ',
     titleEm: 's’incurvent',
-    titleAfter: ' vers ceux qui les habitent.',
-    lede: 'L’Atelier Ronde est le studio de l’architecte Mirea Solano. Nous dessinons des pièces en cercles, en arcs et en murs continus — non que l’angle droit soit fautif, mais parce qu’une courbe peut tenir une cour, un arbre ou une conversation comme un carré y parvient rarement.',
+    titleAfter: ' sous le soleil du Tamil Nadu.',
+    lede: 'Pierre Elouard est arrivé à Auroville en 1972 et n’en est pas reparti. Il dessine depuis des pièces en cercles, en arcs et en murs continus — non que l’angle droit soit fautif, mais parce qu’une courbe tient mieux l’ombre, la mousson et la conversation qu’un carré.',
     ctaWork: 'Voir les projets',
     ctaContact: 'Engager la conversation',
     stats: {
@@ -52,7 +60,7 @@ export const fr = {
       builtValue: (n: number) => `${n} projets`,
       boards: 'Sur la table à dessin',
       boardsValue: (n: number) => `${n} en cours`,
-      countries: 'Pays',
+      sites: 'Lieux',
       drawn: 'Dessinés',
       drawnValue: (total: string) => `${total} m²`,
     },
@@ -68,21 +76,21 @@ export const fr = {
       principles: [
         {
           title: 'Le terrain dessine d’abord',
-          body: 'Nous commençons par l’arbre, la pente, le vent dominant, la fenêtre du voisin. Le plan est une réponse, pas un gabarit — c’est pourquoi deux de nos bâtiments ne partagent jamais la même silhouette.',
+          body: 'Nous commençons par le banian, la pente, le vent de mousson, la fenêtre du voisin. Le plan est une réponse, pas un gabarit — c’est pourquoi deux de nos bâtiments ne partagent jamais la même silhouette.',
         },
         {
           title: 'Une courbe doit gagner sa place',
-          body: 'Une courbe qui n’explique rien est un carré mieux élevé. Chaque arc de notre travail se rattache à la lumière, au mouvement, à l’acoustique ou à la structure — et nous dessinons volontiers un mur droit quand c’est la réponse honnête.',
+          body: 'Une courbe qui n’explique rien est un carré mieux élevé. Chaque arc de notre travail se rattache à l’ombre, au mouvement de l’air, à l’acoustique ou à la structure — et nous dessinons volontiers un mur droit quand c’est la réponse honnête.',
         },
         {
           title: 'Bâtir avec ce qui est déjà là',
-          body: 'La terre crue du terrassement, la brique de l’aile démolie, huit silos laissés debout. Réemployer n’est pas une contrainte que l’on tolère ; c’est presque toujours la meilleure idée du bâtiment.',
+          body: 'La terre rouge du terrassement, la chaux du Tamil Nadu, la brique de l’aile démolie, les madriers d’un hangar qu’on ne démonte pas. Réemployer n’est pas une contrainte que l’on tolère ; c’est presque toujours la meilleure idée du bâtiment.',
         },
       ],
     },
     quote:
-      'Une pièce ronde est généreuse avec une table, un lit, une chaise et quelqu’un qui lit — c’est-à-dire l’essentiel de ce à quoi sert une maison.',
-    quoteFooter: 'Mirea Solano, extrait du journal',
+      'Une pièce ronde est généreuse avec un lit, une natte, une chaise et quelqu’un qui lit à l’ombre — c’est-à-dire l’essentiel de ce à quoi sert une maison sous ce climat.',
+    quoteFooter: 'Pierre Elouard, extrait du journal',
     journal: {
       eyebrow: 'Journal',
       title: 'Notes depuis la table à dessin',
@@ -101,9 +109,9 @@ export const fr = {
     eyebrow: 'Projets',
     title: 'Chaque bâtiment, et la forme qu’il a défendue',
     lede: (total: number) =>
-      `${total} projets depuis 2018. Filtrez par type de bâtiment, ou cherchez un lieu, un matériau, un mot qui vous intrigue.`,
+      `${total} projets, de 1979 à aujourd’hui, tous dans le Tamil Nadu et à Auroville. Filtrez par type de bâtiment, ou cherchez un lieu, un matériau, un mot qui vous intrigue.`,
     searchLabel: 'Rechercher un projet',
-    searchPlaceholder: 'Oaxaca, bois, cour…',
+    searchPlaceholder: 'Auroville, terre, cour…',
     searchButton: 'Rechercher',
     sortLabel: 'Trier par',
     apply: 'Appliquer',
@@ -118,6 +126,8 @@ export const fr = {
     emptyBody: 'Élargissez la recherche, ou effacez les filtres pour tout parcourir.',
     clearFilters: 'Effacer les filtres',
     cardLabel: (title: string) => `Plan de ${title}`,
+    disclaimer:
+      'Les projets présentés sur ce site sont des contenus de démonstration. L’œuvre réelle de Pierre Elouard comprend notamment Recueillement, Courage, l’auditorium de l’Alliance française et des bâtiments scolaires.',
   },
 
   project: {
@@ -138,57 +148,58 @@ export const fr = {
     caption: (title: string, year: number) =>
       `Plan généré — ${title}, ${year}. Hors échelle.`,
     planLabel: (title: string) => `Plan de ${title}`,
+    disclaimer:
+      'Contenu de démonstration : ce projet est fictif. L’œuvre réelle de Pierre Elouard comprend notamment Recueillement, Courage, l’auditorium de l’Alliance française et des bâtiments scolaires.',
   },
 
   studio: {
     eyebrow: 'Agence',
-    title: 'Un petit atelier, dessiné en cercles',
-    lede: 'Six personnes — cinq à Lisbonne, une à Kyoto — et une règle tenue depuis 2011 : ne jamais accepter plus de projets que nous ne pouvons en dessiner à la main.',
-    portraitCaption: 'Mirea Solano · fondatrice',
-    bioHeading: 'Mirea Solano',
+    title: 'Pierre Elouard',
+    lede: 'Architecte et bâtisseur autodidacte · Auroville, Inde',
+    portraitCaption: 'Pierre Elouard · Auroville',
+    bioHeading: 'Pierre Elouard',
     bio: [
-      'Je me suis formée comme architecte à Barcelone et comme ébéniste à Gérone, dans cet ordre, ce qui explique sans doute que je pense les bâtiments à l’échelle de la main. Pendant onze ans, j’ai travaillé sur des bâtiments rectangulaires pour des programmes rectangulaires, et j’en étais discrètement malheureuse.',
-      'L’Atelier Ronde a commencé par une petite commande que personne ne voulait : une pièce de jardin enroulée autour d’un citronnier. L’arbre a refusé de bouger, la pièce s’est donc courbée. Tout ce qui a suivi est parti d’un refus du même ordre — une pente, un silo, neuf vues, douze chambres qui ne peuvent pas être égales.',
-      'Ce qui m’intéresse, ce sont les bâtiments généreux plutôt qu’impressionnants : des pièces où l’on s’attarde, où l’acoustique pardonne une conversation forte, où la matière pourra être réparée à la main dans cinquante ans. L’essentiel de notre travail se décide en coupe et dans les dessins d’agencement, pas dans l’image de synthèse.',
+      'Depuis plus de cinquante ans, Pierre Elouard contribue à donner forme à Auroville, la cité internationale expérimentale du Tamil Nadu consacrée à l’unité humaine.',
+      'Venu de France dans les premières années d’Auroville, il découvre un plateau aride et érodé. Sans formation d’architecte, il apprend comme Auroville elle-même se construit : en faisant. Dans les années 1970, sur les premiers chantiers, il bâtit les premières maisons d’Auromodèle sous la direction de Roger Anger, l’architecte en chef d’Auroville. Avec Cristo et d’autres, il fonde l’un des premiers services de construction de la communauté, qui réalise des maisons, des écoles et des ateliers. Chaque projet lui apprend quelque chose de nouveau. À la fin des années 1980, il est devenu le principal constructeur d’Auroville : il dirige une équipe de 250 artisans et a réalisé presque tous les grands bâtiments de la cité. Il passe ensuite de la construction à la conception.',
+      'Ayant appris de ses mains, Pierre a toujours pensé qu’un bon bâtiment commence par une relation consciente avec la matière. Il a passé des décennies à transmettre ce savoir. Il a formé des maçons, des charpentiers et des électriciens de la région, et il a plaidé pour la création d’une école technique à Auroville. Beaucoup de jeunes architectes ont appris leur métier sur ses chantiers, comme lui avait appris le sien.',
+      'Son œuvre couvre Auroville et Pondichéry. On y trouve des maisons particulières comme Recueillement, des logements communautaires comme Courage, l’auditorium de l’Alliance française dans le parc de la Maison Bellocq et des bâtiments scolaires pour les enfants de la région. Avec son agence, Atmarati Architects, il continue de concevoir des bâtiments adaptés au climat de l’Inde du Sud, qui mettent en valeur le savoir-faire local et l’esprit des lieux.',
+      'Après un demi-siècle, la vie de Pierre se confond avec l’histoire bâtie d’Auroville. Peu de gens ont autant fait pour transformer une vision sur papier en une ville où l’on vit vraiment.',
     ],
-    signoff: '— Mirea, Lisbonne, 2025',
-    historyEyebrow: 'Histoire',
-    historyTitle: 'Quatorze années, en bref',
+    signoff: 'Atmarati Architects · Auroville',
+    historyEyebrow: 'Parcours',
+    historyTitle: 'Cinquante ans de chantiers',
     timeline: [
-      { year: '2011', text: 'L’atelier ouvre dans deux pièces au-dessus d’une boulangerie, à Alfama, Lisbonne.' },
-      { year: '2015', text: 'Première commande publique : une salle de lecture pour une bibliothèque paroissiale, dessinée d’une seule courbe.' },
-      { year: '2018', text: 'Les Bains Rotonde ouvrent à Budapest ; l’atelier passe à six personnes.' },
-      { year: '2021', text: 'Le Paviljoen Rond est assemblé en onze jours, sans grue à tour.' },
-      { year: '2023', text: 'Casa Curva est livrée ; l’atelier cesse d’accepter plus de quatre projets par an.' },
-      { year: '2025', text: 'La Chambre du soleil entre en chantier — le plus petit bâtiment que nous ayons dessiné.' },
+      { year: 'années 1970', text: 'Premières maisons d’Auromodèle, sous la direction de Roger Anger, architecte en chef d’Auroville.' },
+      { year: 'années 1970', text: 'Fonde avec Cristo et d’autres l’un des premiers services de construction de la communauté : maisons, écoles, ateliers.' },
+      { year: 'fin des années 1980', text: 'Principal constructeur d’Auroville : 250 artisans, et presque tous les grands bâtiments de la cité.' },
+      { year: 'années 1990', text: 'Passe de la construction à la conception ; forme maçons, charpentiers et électriciens de la région.' },
+      { year: 'aujourd’hui', text: 'Avec Atmarati Architects, conçoit des bâtiments adaptés au climat de l’Inde du Sud, attentifs au savoir-faire local.' },
     ],
-    peopleEyebrow: 'Équipe',
-    peopleTitle: 'Qui dessine quoi',
-    people: [
-      { name: 'Mirea Solano', role: 'Fondatrice, architecte · Lisbonne' },
-      { name: 'Tomás Beirão', role: 'Associé, structures · Lisbonne' },
-      { name: 'Ilse Vandenberg', role: 'Associée, réaffectation · Lisbonne' },
-      { name: 'Noor Haddad', role: 'Responsable des plans et des maquettes · Lisbonne' },
-      { name: 'Rui Palma', role: 'Direction de l’atelier · Lisbonne' },
-      { name: 'Kenji Aoki', role: 'Mise en œuvre et détails · Kyoto' },
+    transmissionEyebrow: 'Transmission',
+    transmissionTitle: 'Ce qui se transmet',
+    transmission: [
+      'Il a formé des maçons, des charpentiers et des électriciens de la région.',
+      'Il a plaidé pour la création d’une école technique à Auroville.',
+      'Beaucoup de jeunes architectes ont appris leur métier sur ses chantiers.',
     ],
-    workWith: 'Travailler avec l’atelier',
-    numbersEyebrow: 'L’atelier en chiffres',
-    numbersTitle: 'Ce que nous pouvons vraiment affirmer',
-    numbers: {
-      projects: 'Projets dans ce portfolio',
-      completed: 'Livrés et en usage',
-      people: 'Personnes à l’atelier',
-      perYear: 'Projets acceptés par an',
-    },
-    fineprint: 'Les chiffres ne comptent que le travail publié sur ce site ; rien n’est estimé.',
-    portraitLabel: 'Dessin circulaire abstrait utilisé comme portrait de l’atelier',
+    workWith: 'Travailler avec l’agence',
+    statsEyebrow: 'L’agence en chiffres',
+    statsTitle: 'Ce que l’on peut affirmer',
+    stats: [
+      { label: 'Années à Auroville', value: '53' },
+      { label: 'Artisans au plus fort', value: '250' },
+      { label: 'Villes', value: 'Auroville et Pondichéry' },
+      { label: 'Agence', value: 'Atmarati Architects' },
+    ],
+    fineprint: 'Chiffres issus du parcours de Pierre Elouard à Auroville ; aucune estimation.',
+    portraitLabel: 'Dessin circulaire abstrait utilisé comme portrait de l’agence',
   },
+
 
   journal: {
     eyebrow: 'Journal',
     title: 'Notes depuis la table à dessin',
-    lede: 'Courts essais sur les courbes, la main-d’œuvre et les arguments qu’un bâtiment avance pour lui-même.',
+    lede: 'Courts essais sur les courbes, la mousson et les arguments qu’un bâtiment avance pour lui-même.',
     readMinutes: (n: number) => `${n} min de lecture`,
     ctaTitle: 'Vous préférez en parler ?',
     ctaLede: 'Nous répondons aux lettres, et nous y répondons sérieusement.',
@@ -212,7 +223,7 @@ export const fr = {
     chooseOne: 'Choisir…',
     budgetUndefined: 'Je préfère ne pas le dire pour l’instant',
     consentLabel:
-      'J’accepte que l’Atelier Ronde me réponde par courriel au sujet de cette demande.',
+      'J’accepte qu’Atmarati Architects me réponde par courriel au sujet de cette demande.',
     messageCount: (n: number) => `${n} / 2000 caractères`,
     submit: 'Envoyer la demande',
     fineprint:
@@ -220,7 +231,7 @@ export const fr = {
     asideDirect: 'Ou écrire directement',
     asideHours: 'Horaires de l’atelier',
     asideHoursText:
-      'Du lundi au jeudi, 9 h – 18 h (WET). Visites sur rendez-vous ; l’étagère à maquettes vaut le déplacement.',
+      'Du lundi au jeudi, 9 h – 18 h (IST). Visites sur rendez-vous ; l’étagère à maquettes vaut le déplacement.',
     asideNext: 'La suite',
     steps: [
       'Nous lisons et répondons sous huit jours.',
@@ -268,7 +279,7 @@ export const fr = {
       tooMany: (minutes: number) =>
         `Trop de demandes depuis cette connexion. Réessayez dans ${minutes} minutes.`,
       rateLimited: (minutes: number) =>
-        `L’atelier a reçu plusieurs demandes depuis cette connexion. Réessayez dans ${minutes} minutes, ou écrivez à studio@atelier-ronde.example.`,
+        `L’atelier a reçu plusieurs demandes depuis cette connexion. Réessayez dans ${minutes} minutes, ou écrivez à contact@atmarati.example.`,
       bodyTooLarge:
         'Ce message était trop long. Restez sous 2000 caractères.',
       badBody: 'Le formulaire n’a pas pu être lu. Merci de réessayer.',
@@ -282,7 +293,7 @@ export const fr = {
     notFoundCta: 'Parcourir les projets',
     serverTitle: 'Quelque chose a échoué de notre côté',
     serverLede:
-      'La page n’a pas pu être dessinée à l’instant. Rien n’est perdu si vous envoyiez une demande — réessayez, ou écrivez à studio@atelier-ronde.example.',
+      'La page n’a pas pu être dessinée à l’instant. Rien n’est perdu si vous envoyiez une demande — réessayez, ou écrivez à contact@atmarati.example.',
     serverCta: 'Retour à l’atelier',
     serverSecondary: 'Nous écrire plutôt',
     backHome: 'Retour à l’atelier',
@@ -311,29 +322,29 @@ export const fr = {
 
   meta: {
     home: {
-      title: 'Atelier Ronde',
+      title: 'Atmarati Architects',
       description:
-        'L’Atelier Ronde est le studio lisboète de l’architecte Mirea Solano — des bâtiments dessinés en cercles, en arcs et en murs continus.',
+        'Pierre Elouard, architecte à Auroville depuis 1972 : des bâtiments de terre et de chaux, dessinés en cercles, en arcs et en murs continus.',
     },
     projects: {
       title: 'Projets',
-      description: 'Une sélection de projets de l’Atelier Ronde.',
+      description: 'Une sélection de projets d’Atmarati Architects, à Auroville et dans le Tamil Nadu.',
     },
     project: (title: string, summary: string) => ({ title, description: summary }),
     studio: {
       title: 'Agence',
       description:
-        'Mirea Solano et cinq collègues à Lisbonne : un petit atelier pour des bâtiments qui s’incurvent.',
+        'Pierre Elouard, architecte et bâtisseur autodidacte à Auroville depuis plus de cinquante ans.',
     },
     journal: {
       title: 'Journal',
       description:
-        'Courts essais sur les courbes, la main-d’œuvre et les arguments qu’un bâtiment avance pour lui-même.',
+        'Courts essais sur les courbes, la mousson et les arguments qu’un bâtiment avance pour lui-même.',
     },
     contact: {
       title: 'Demandes',
       description:
-        'Écrire à l’Atelier Ronde à propos d’un terrain, d’un programme ou d’une pièce qui n’a jamais fonctionné.',
+        'Écrire à Atmarati Architects à propos d’un terrain, d’un programme ou d’une pièce qui n’a jamais fonctionné.',
     },
     thankYou: { title: 'Merci', description: 'Votre demande est arrivée à l’atelier.' },
     notFound: { title: 'Page introuvable', description: 'Cette page n’existe pas.' },

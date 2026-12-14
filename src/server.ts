@@ -1,5 +1,5 @@
 /**
- * Atelier Ronde — HTTP server.
+ * Atmarati Architects — HTTP server.
  *
  * Plain Node http + native TypeScript execution: no build step, no framework.
  * French is the original language and lives at the root; English and Spanish
@@ -75,7 +75,7 @@ const PORT = Number(process.env.PORT ?? 4321);
 const HOST = process.env.HOST ?? '127.0.0.1';
 const MAX_BODY_BYTES = 32 * 1024;
 const IP_PEPPER = process.env.IP_PEPPER ?? randomBytes(16).toString('hex');
-const ORIGIN = process.env.SITE_ORIGIN ?? 'https://atelier-ronde.example';
+const ORIGIN = process.env.SITE_ORIGIN ?? 'https://atmarati.example';
 
 // Two limits: a loose one on attempts (typo-tolerant) and a tight one on
 // enquiries actually accepted, so fixing a typo five times is never blocked.
@@ -606,7 +606,7 @@ function isEntryPoint(): boolean {
 if (isEntryPoint()) {
   const server = createApp();
   server.listen(PORT, HOST, () => {
-    console.log(`Atelier Ronde running at http://${HOST}:${PORT} (fr at /, en at /en, es at /es)`);
+    console.log(`Atmarati Architects running at http://${HOST}:${PORT} (fr at /, en at /en, es at /es)`);
   });
   const shutdown = () => {
     console.log('\nClosing…');

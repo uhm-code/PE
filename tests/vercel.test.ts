@@ -64,7 +64,7 @@ test('the adapter rebuilds a nested localised path from req.query.path', async (
 
 test('query strings survive the rewrite', async () => {
   const res = await fetch(`${rewritten}/en/projects?q=timber`);
-  assert.match(await res.text(), /Showing <strong>1<\/strong> of 8 projects/);
+  assert.match(await res.text(), /Showing <strong>2<\/strong> of 8 projects/);
 });
 
 test('rewritten unknown paths still render the localised 404', async () => {

@@ -4,9 +4,8 @@ import { sectionHeading } from './layout.ts';
 import { date, type Ctx } from './context.ts';
 
 export function studioPage(ctx: Ctx): SafeHtml {
-  const { s, links, projects } = ctx;
+  const { s, links } = ctx;
   const portrait = planSvg(2025, { label: s.studio.portraitLabel, annotations: false });
-  const completed = projects.filter((p) => p.status === 'completed').length;
 
   return html`
 <section class="page-head">
@@ -43,15 +42,15 @@ export function studioPage(ctx: Ctx): SafeHtml {
   </div>
 </section>
 
-<section class="section" aria-labelledby="people">
+<section class="section" aria-labelledby="transmission">
   <div class="shell">
-    ${sectionHeading({ eyebrow: s.studio.peopleEyebrow, title: s.studio.peopleTitle, id: 'people' })}
-    <ul class="people">
-      ${each(s.studio.people, (person) => html`<li class="person">
-        <span class="person-avatar" aria-hidden="true">${initials(person.name)}</span>
-        <span class="person-name">${person.name}</span>
-        <span class="person-role">${person.role}</span>
-      </li>`)}
+    ${sectionHeading({
+      eyebrow: s.studio.transmissionEyebrow,
+      title: s.studio.transmissionTitle,
+      id: 'transmission',
+    })}
+    <ul class="ticks transmission">
+      ${each(s.studio.transmission, (item) => html`<li>${item}</li>`)}
     </ul>
     <p class="section-more">
       <a class="link-arrow" href="${links.contact}">${s.studio.workWith}<span aria-hidden="true">→</span></a>
@@ -61,26 +60,14 @@ export function studioPage(ctx: Ctx): SafeHtml {
 
 <section class="section section-tint" aria-labelledby="numbers">
   <div class="shell">
-    ${sectionHeading({ eyebrow: s.studio.numbersEyebrow, title: s.studio.numbersTitle, id: 'numbers' })}
+    ${sectionHeading({ eyebrow: s.studio.statsEyebrow, title: s.studio.statsTitle, id: 'numbers' })}
     <dl class="stat-grid">
-      <div><dt>${s.studio.numbers.projects}</dt><dd>${projects.length}</dd></div>
-      <div><dt>${s.studio.numbers.completed}</dt><dd>${completed}</dd></div>
-      <div><dt>${s.studio.numbers.people}</dt><dd>${s.studio.people.length}</dd></div>
-      <div><dt>${s.studio.numbers.perYear}</dt><dd>4</dd></div>
+      ${each(s.studio.stats, (stat) => html`<div><dt>${stat.label}</dt><dd>${stat.value}</dd></div>`)}
     </dl>
     <p class="fineprint">${s.studio.fineprint}</p>
   </div>
 </section>
 `;
-}
-
-function initials(name: string): string {
-  return name
-    .split(' ')
-    .map((part) => part[0] ?? '')
-    .join('')
-    .slice(0, 2)
-    .toUpperCase();
 }
 
 export function journalPage(ctx: Ctx): SafeHtml {

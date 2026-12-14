@@ -26,7 +26,7 @@ const IS_SERVERLESS = Boolean(process.env.VERCEL || process.env.AWS_LAMBDA_FUNCT
 
 const DATA_DIR =
   process.env.DATA_DIR ??
-  (IS_SERVERLESS ? join(tmpdir(), 'atelier-ronde') : join(process.cwd(), 'data'));
+  (IS_SERVERLESS ? join(tmpdir(), 'atmarati-architects') : join(process.cwd(), 'data'));
 export const ENQUIRY_FILE = join(DATA_DIR, 'enquiries.jsonl');
 
 export function makeReference(now: Date = new Date()): string {

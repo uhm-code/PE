@@ -1,12 +1,30 @@
-# Atelier Ronde
+# Atmarati Architects — Pierre Elouard
 
-A portfolio website for a fictional architect, **Mirea Solano**, whose practice is built on
-round and harmonious form rather than the right angle. Every project on the site carries a
-**procedurally generated plan drawing** in the studio's own visual language, so the content is
-real vector work rather than stock imagery.
+A multilingual portfolio site for **Atmarati Architects**, the practice of **Pierre Elouard**,
+self-taught architect and builder in **Auroville, Tamil Nadu**, where he has worked for more than
+fifty years. The interface is built on round and harmonious form rather than the right angle, and
+every project carries a **procedurally generated plan drawing** in the practice's own visual
+language.
 
-> All projects, clients, awards, addresses and contact details are **fictional placeholder
-> content** written for this build. Nothing here refers to a real practice.
+> **Important.** The studio page reproduces the biography supplied for Pierre Elouard (Auroville,
+> Roger Anger's sites, the construction services, 250 craftsmen, Recueillement, Courage, the
+> Alliance française auditorium, school buildings, Atmarati Architects). The **eight projects in
+> the portfolio are fictional demonstration content** — texts, clients, awards and drawings are
+> invented — and the interface says so on the project index and on every project page. Replace
+> those records with real project data before publishing.
+
+## The studio page
+
+`/agence`, `/en/studio`, `/es/estudio` carry the biography supplied for Pierre Elouard, in five
+paragraphs: his arrival from France in Auroville's first years, the Auromodèle houses built under
+Roger Anger, the construction service founded with Cristo, his years as Auroville's principal
+builder with 250 craftsmen, the move from construction to design, the training of local masons,
+carpenters and electricians, the technical school he argued for, and the work that includes
+Recueillement, Courage, the Alliance française auditorium and school buildings.
+
+The page also renders a five-entry timeline (decade labels, no invented precise years), a
+"Transmission" list and a figures block limited to what the biography supports (53 years, 250
+craftsmen, Auroville and Puducherry, Atmarati Architects). Nothing there is estimated.
 
 ## Languages
 
@@ -183,4 +201,4 @@ stored — only `sha256(pepper + ip)` — and the schema keeps that contract in 
 | `DATA_DIR` | `./data` | Where `enquiries.jsonl` is written |
 | `FORM_SECRET` | random per boot | HMAC key for form tokens; set it in production so tokens survive restarts |
 | `IP_PEPPER` | random per boot | Pepper for the IP hash |
-| `SITE_ORIGIN` | `https://atelier-ronde.example` | Absolute origin used in the sitemap and robots.txt |
+| `SITE_ORIGIN` | `https://atmarati.example` | Absolute origin used in the sitemap and robots.txt |

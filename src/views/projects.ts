@@ -40,6 +40,7 @@ export function projectsPage(ctx: Ctx, filters: Filters, results: readonly Proje
     <p class="eyebrow">${s.projects.eyebrow}</p>
     <h1 class="page-title">${s.projects.title}</h1>
     <p class="page-lede">${s.projects.lede(total)}</p>
+    <p class="notice">${s.projects.disclaimer}</p>
   </div>
 </section>
 
@@ -144,6 +145,7 @@ export function projectPage(ctx: Ctx, project: Project): SafeHtml {
     <div class="project-plan">
       ${raw(planSvg(project.planSeed, { label: s.project.planLabel(project.title) }))}
       <p class="plan-caption">${s.project.caption(project.title, project.year)}</p>
+      <p class="notice">${s.project.disclaimer}</p>
     </div>
     <dl class="facts">
       <div><dt>${s.project.facts.client}</dt><dd>${project.client}</dd></div>

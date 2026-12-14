@@ -59,7 +59,7 @@ test('the generated function serves every route in every language', async () => 
     const expectations: [string, number][] = [
       ['/', 200],
       ['/projets', 200],
-      ['/projets?q=pis%C3%A9', 200],
+      ['/projets?q=terre', 200],
       ['/projets/casa-curva', 200],
       ['/agence', 200],
       ['/journal', 200],

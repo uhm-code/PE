@@ -103,14 +103,14 @@ test('the project index filters and searches in each language', async () => {
   const french = await (await fetch(`${base}/projets`)).text();
   assert.match(french, /Affichage de <strong>8<\/strong> sur 8 projets/);
 
-  const pisé = await (await fetch(`${base}/projets?q=pis%C3%A9`)).text();
-  assert.match(pisé, /Affichage de <strong>1<\/strong> sur 8 projets/);
+  const terre = await (await fetch(`${base}/projets?q=terre`)).text();
+  assert.match(terre, /Affichage de <strong>3<\/strong> sur 8 projets/);
 
   const cultural = await (await fetch(`${base}/projets?type=cultural`)).text();
   assert.match(cultural, /Affichage de <strong>2<\/strong> sur 8 projets/);
 
   const english = await (await fetch(`${base}/en/projects?q=timber`)).text();
-  assert.match(english, /Showing <strong>1<\/strong> of 8 projects/);
+  assert.match(english, /Showing <strong>2<\/strong> of 8 projects/);
 
   const spanish = await (await fetch(`${base}/es/proyectos?type=cultural`)).text();
   assert.match(spanish, /Mostrando <strong>2<\/strong> de 8 proyectos/);

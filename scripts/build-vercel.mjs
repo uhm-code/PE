@@ -101,7 +101,7 @@ try {
     console.log(`  ok  ${res.status}  ${path}`);
   }
   const home = await (await fetch(`http://127.0.0.1:${port}/`)).text();
-  if (!home.includes('Atelier Ronde')) throw new Error('home page rendered no content');
+  if (!home.includes('Atmarati Architects')) throw new Error('home page rendered no content');
   console.log('build verified: the bundled function serves real requests');
 } finally {
   await new Promise((done) => server.close(() => done()));

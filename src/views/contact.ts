@@ -159,9 +159,9 @@ export function contactPage(ctx: Ctx, state: ContactState): SafeHtml {
 
     <aside class="contact-aside">
       <h2 class="aside-title">${s.contact.asideDirect}</h2>
-      <p><a class="link-arrow" href="mailto:studio@atelier-ronde.example">studio@atelier-ronde.example</a></p>
-      <p class="contact-line">+351 21 000 0000</p>
-      <p class="contact-line">Rua da Curva 14<br />1200-109 Lisboa<br />Portugal</p>
+      <p><a class="link-arrow" href="mailto:${s.site.email}">${s.site.email}</a></p>
+      <p class="contact-line">${s.site.phone}</p>
+      <p class="contact-line">${s.footer.address}</p>
       <h2 class="aside-title">${s.contact.asideHours}</h2>
       <p class="contact-line">${s.contact.asideHoursText}</p>
       <h2 class="aside-title">${s.contact.asideNext}</h2>

@@ -139,8 +139,8 @@ ${body}
       <div>
         <h2 class="footer-heading">${s.footer.contactHeading}</h2>
         <ul class="footer-list">
-          <li><a href="mailto:studio@atelier-ronde.example">studio@atelier-ronde.example</a></li>
-          <li><a href="tel:+351210000000">+351 21 000 0000</a></li>
+          <li><a href="mailto:${s.site.email}">${s.site.email}</a></li>
+          <li><a href="tel:${s.site.phoneHref}">${s.site.phone}</a></li>
           <li>${s.footer.address}</li>
         </ul>
       </div>
