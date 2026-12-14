@@ -404,9 +404,9 @@ var util;
 })(util || (util = {}));
 var objectUtil;
 (function(objectUtil2) {
-  objectUtil2.mergeShapes = (first, second) => {
+  objectUtil2.mergeShapes = (first2, second) => {
     return {
-      ...first,
+      ...first2,
       ...second
       // second overwrites first
     };
@@ -3328,10 +3328,10 @@ var ZodRecord = class _ZodRecord extends ZodType {
   get element() {
     return this._def.valueType;
   }
-  static create(first, second, third) {
+  static create(first2, second, third) {
     if (second instanceof ZodType) {
       return new _ZodRecord({
-        keyType: first,
+        keyType: first2,
         valueType: second,
         typeName: ZodFirstPartyTypeKind.ZodRecord,
         ...processCreateParams(third)
@@ -3339,7 +3339,7 @@ var ZodRecord = class _ZodRecord extends ZodType {
     }
     return new _ZodRecord({
       keyType: ZodString.create(),
-      valueType: first,
+      valueType: first2,
       typeName: ZodFirstPartyTypeKind.ZodRecord,
       ...processCreateParams(second)
     });
@@ -7361,17 +7361,34 @@ if (isEntryPoint()) {
 }
 
 // src/vercel.ts
+var INTERNAL_KEYS = /* @__PURE__ */ new Set(["path", "__p"]);
+function first(value) {
+  return Array.isArray(value) ? value[0] : value;
+}
 function originalUrl(req) {
   const raw2 = req.url ?? "/";
   const parsed = new URL(raw2, "http://localhost");
-  if (!parsed.pathname.startsWith("/api")) return raw2;
   const query = req.query ?? {};
+  const marked = first(query.__p) ?? parsed.searchParams.get("__p") ?? void 0;
+  if (marked) {
+    const path = marked.startsWith("/") ? marked : `/${marked}`;
+    const params2 = new URLSearchParams(parsed.search);
+    params2.delete("__p");
+    for (const [key, value] of Object.entries(query)) {
+      if (INTERNAL_KEYS.has(key) || params2.has(key)) continue;
+      if (Array.isArray(value)) value.forEach((item) => params2.append(key, item));
+      else if (value !== void 0) params2.append(key, String(value));
+    }
+    const search2 = params2.toString();
+    return search2 ? `${path}?${search2}` : path;
+  }
+  if (!parsed.pathname.startsWith("/api")) return raw2;
   const captured = query.path;
   const segments = Array.isArray(captured) ? captured : captured ? [captured] : [];
   const pathname = segments.length ? `/${segments.join("/")}` : "/";
   const params = new URLSearchParams();
   for (const [key, value] of Object.entries(query)) {
-    if (key === "path") continue;
+    if (INTERNAL_KEYS.has(key)) continue;
     if (Array.isArray(value)) value.forEach((item) => params.append(key, item));
     else if (value !== void 0) params.append(key, String(value));
   }
@@ -7381,6 +7398,9 @@ function originalUrl(req) {
 async function vercelHandler(req, res) {
   const target = originalUrl(req);
   if (target !== req.url) req.url = target;
+  if (!res.headersSent) {
+    res.setHeader("X-Ronde-Path", target.slice(0, 200));
+  }
   try {
     await handle(req, res);
   } catch (error) {
