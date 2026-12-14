@@ -14,9 +14,12 @@ The repo is Vercel-ready: `vercel.json` rewrites every non-asset request to a si
 function, and `public/assets/` is served by Vercel's static layer at `/assets/*` (the local server
 maps the same URL to the same files, so there is one code path, not two).
 
-- `api/index.ts` — the function. It normalises the rewritten URL back to the original path and
-  delegates to the same `handle()` the local server uses. Vercel picks it up automatically.
-- `vercel.json` — catch-all rewrite, 10 s function budget, cache headers for `/assets/*`.
+- `api/index.ts` — entry point for `/` (reached through the rewrite in `vercel.json`).
+- `api/[...path].ts` — catch-all entry point for every other path; Vercel's filesystem routing
+  passes the captured segments in `req.query.path`. Both files re-export one adapter
+  (`src/vercel.ts`) that normalises the URL back to the original request and delegates to the same
+  `handle()` the local server uses.
+- `vercel.json` — root rewrite, 10 s function budget, cache headers for `/assets/*`.
 - `engines.node` is pinned to `22.x` for the platform; locally Node 26 runs the TypeScript directly.
 
 Two things to check in the Vercel dashboard, because they are project settings and not code:
