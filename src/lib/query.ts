@@ -3,35 +3,31 @@
  * Pure functions so the same logic is used by the server and the tests.
  */
 
-import { PROJECTS, TYPOLOGIES, type Project, type Typology } from '../data/projects.ts';
+import type { TypologyKey } from '../i18n/types.ts';
+import type { Project } from '../data/projects.ts';
 
 export const SORT_KEYS = ['year-desc', 'year-asc', 'area-desc', 'area-asc', 'title-asc'] as const;
 export type SortKey = (typeof SORT_KEYS)[number];
 
-export const SORT_LABELS: Record<SortKey, string> = {
-  'year-desc': 'Newest first',
-  'year-asc': 'Oldest first',
-  'area-desc': 'Largest first',
-  'area-asc': 'Smallest first',
-  'title-asc': 'A–Z',
-};
-
 export interface Filters {
   q: string;
-  typology: Typology | 'all';
+  typology: TypologyKey | 'all';
   sort: SortKey;
 }
 
 export const DEFAULT_FILTERS: Filters = { q: '', typology: 'all', sort: 'year-desc' };
 
 /** Parse and validate filters from a query string; unknown values fall back. */
-export function parseFilters(params: URLSearchParams): Filters {
+export function parseFilters(
+  params: URLSearchParams,
+  typologies: readonly TypologyKey[],
+): Filters {
   const rawQ = (params.get('q') ?? '').trim().slice(0, 80);
   const rawType = params.get('type') ?? 'all';
   const rawSort = params.get('sort') ?? 'year-desc';
 
-  const typology: Typology | 'all' = (TYPOLOGIES as readonly string[]).includes(rawType)
-    ? (rawType as Typology)
+  const typology: TypologyKey | 'all' = (typologies as readonly string[]).includes(rawType)
+    ? (rawType as TypologyKey)
     : 'all';
   const sort: SortKey = (SORT_KEYS as readonly string[]).includes(rawSort)
     ? (rawSort as SortKey)
@@ -41,13 +37,13 @@ export function parseFilters(params: URLSearchParams): Filters {
 }
 
 function haystack(p: Project): string {
-  return [p.title, p.subtitle, p.location, p.summary, p.typology, ...p.materials]
+  return [p.title, p.subtitle, p.location, p.summary, p.client, ...p.materials, ...p.highlights]
     .join(' ')
     .toLowerCase();
 }
 
 export function filterProjects(
-  projects: readonly Project[] = PROJECTS,
+  projects: readonly Project[],
   filters: Filters = DEFAULT_FILTERS,
 ): Project[] {
   const terms = filters.q.toLowerCase().split(/\s+/).filter(Boolean);

@@ -286,6 +286,40 @@ a:hover { text-decoration-color: currentColor; }
   color: var(--paper);
 }
 
+.lang-list {
+  display: flex;
+  gap: 0.15rem;
+}
+
+.lang-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding-inline: 0.5rem;
+  border-radius: var(--pill);
+  border: 1px solid transparent;
+  text-decoration: none;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  transition: background 0.18s var(--ease), color 0.18s var(--ease), border-color 0.18s var(--ease);
+}
+
+.lang-link:hover {
+  background: var(--surface-2);
+  color: var(--ink);
+  border-color: var(--field-border);
+}
+
+.lang-link.is-active {
+  background: var(--accent);
+  color: var(--accent-ink);
+  border-color: var(--accent);
+}
+
 .theme-toggle {
   width: 44px;
   height: 44px;
@@ -1039,7 +1073,9 @@ a:hover { text-decoration-color: currentColor; }
 
 .facts > div {
   display: grid;
-  grid-template-columns: 8rem minmax(0, 1fr);
+  /* Wide enough for the longest label in any locale ("RECONOCIMIENTOS",
+     "MAÎTRE D’OUVRAGE") without colliding with the value. */
+  grid-template-columns: minmax(0, 11rem) minmax(0, 1fr);
   gap: 1rem;
   padding: 0.85rem 0;
   border-bottom: 1px solid var(--line);
@@ -1051,6 +1087,7 @@ a:hover { text-decoration-color: currentColor; }
   letter-spacing: 0.08em;
   color: var(--muted);
   padding-top: 0.15rem;
+  overflow-wrap: break-word;
 }
 
 .facts dd { margin: 0; }
@@ -1650,6 +1687,7 @@ a:hover { text-decoration-color: currentColor; }
   .header-tools { width: 100%; justify-content: center; }
   .brand { width: 100%; justify-content: center; }
   .nav-list { justify-content: center; }
+  .lang-list { justify-content: center; }
   .hero-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .facts > div { grid-template-columns: minmax(0, 1fr); gap: 0.15rem; }
   .timeline-item { grid-template-columns: 4rem minmax(0, 1fr); gap: 0.75rem; }

@@ -17,6 +17,8 @@ export interface StoredEnquiry extends EnquiryInput {
   receivedAt: string;
   userAgent: string;
   ipHash: string;
+  /** Locale the enquiry was written in. */
+  locale: string;
 }
 
 /** Serverless filesystems are read-only except for the OS temp directory. */
@@ -38,7 +40,7 @@ export function makeReference(now: Date = new Date()): string {
 
 export async function saveEnquiry(
   input: EnquiryInput,
-  meta: { userAgent: string; ipHash: string; now?: Date },
+  meta: { userAgent: string; ipHash: string; locale?: string; now?: Date },
 ): Promise<StoredEnquiry> {
   const record: StoredEnquiry = {
     ...input,
@@ -46,6 +48,7 @@ export async function saveEnquiry(
     receivedAt: (meta.now ?? new Date()).toISOString(),
     userAgent: meta.userAgent.slice(0, 300),
     ipHash: meta.ipHash,
+    locale: meta.locale ?? 'fr',
   };
 
   // Always emit the full record on stdout: on serverless hosts this is the

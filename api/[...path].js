@@ -33,284 +33,70 @@ var import_node_path2 = require("node:path");
 var import_node_url = require("node:url");
 
 // src/data/projects.ts
-var TYPOLOGIES = [
-  "Residential",
-  "Cultural",
-  "Civic",
-  "Hospitality",
-  "Adaptive reuse"
+var PROJECT_BASE = [
+  { slug: "casa-curva", year: 2023, typology: "residential", status: "completed", areaM2: 210, planSeed: 1187 },
+  { slug: "paviljoen-rond", year: 2021, typology: "cultural", status: "completed", areaM2: 340, planSeed: 4021 },
+  { slug: "teahouse-of-nine-arcs", year: 2019, typology: "cultural", status: "completed", areaM2: 62, planSeed: 7733 },
+  { slug: "cupula-library", year: 2022, typology: "civic", status: "completed", areaM2: 1850, planSeed: 2560 },
+  { slug: "the-clay-ring", year: 2024, typology: "hospitality", status: "completed", areaM2: 920, planSeed: 9184 },
+  { slug: "rotunda-bathhouse", year: 2018, typology: "civic", status: "completed", areaM2: 1240, planSeed: 6312 },
+  { slug: "silo-sonata", year: 2020, typology: "reuse", status: "completed", areaM2: 2600, planSeed: 3477 },
+  { slug: "sunroom-for-two", year: 2025, typology: "residential", status: "inProgress", areaM2: 34, planSeed: 8815 }
 ];
-var PROJECTS = [
-  {
-    slug: "casa-curva",
-    title: "Casa Curva",
-    subtitle: "A house that holds its garden like a cupped hand",
-    year: 2023,
-    location: "Oaxaca, Mexico",
-    typology: "Residential",
-    status: "Completed",
-    areaM2: 210,
-    materials: ["Rammed earth", "Lime plaster", "Reclaimed pine"],
-    summary: "A single-storey house drawn as one continuous curve around a courtyard, so that every room opens twice: to the shade and to the sun.",
-    story: [
-      "The brief was a familiar one \u2014 a house for two people and a great many books \u2014 but the site asked for something else. It sat on a slope with an old jacaranda at its centre, and a rectangular plan would have meant either cutting the tree down or building a corridor beside it. So the house became a crescent, and the tree became the middle of the plan.",
-      "Walls are rammed earth lifted from the excavation, mixed with a little lime and left unsealed, so the rooms change colour slightly with the season. Nothing in the house meets at a right angle except the bookshelves, which the clients insisted on and which, in the end, look pleasantly stubborn against all that curvature."
-    ],
-    highlights: [
-      "One continuous wall of rammed earth, 41 m long, cast in nine lifts",
-      "Every room opens onto the courtyard and to an outer garden",
-      "No corridor: circulation is the widest part of the curve"
-    ],
-    awards: ["Regional Earth Building Prize, 2024"],
-    client: "Private",
-    planSeed: 1187
-  },
-  {
-    slug: "paviljoen-rond",
-    title: "Paviljoen Rond",
-    subtitle: "A reading pavilion with no corners to sit in",
-    year: 2021,
-    location: "Rotterdam, Netherlands",
-    typology: "Cultural",
-    status: "Completed",
-    areaM2: 340,
-    materials: ["Cross-laminated timber", "Cast glass", "Cork"],
-    summary: "A circular public reading room in a former dockyard, built as a single ring of timber ribs with a glazed oculus at its centre.",
-    story: [
-      "The pavilion is a ring, 22 m across, with a 6 m opening at the top. On a grey day the light arrives as a soft cylinder; on a bright one it moves across the floor like a slow clock. The timber ribs were cut from a single spruce felled in the city forest and assembled in eleven days without a crane large enough to need a permit.",
-      "Seating follows the wall in a long, unbroken bench. There is no obvious place to sit alone, and that was deliberate: the librarians wanted a room where reading in public felt companionable rather than exposed."
-    ],
-    highlights: [
-      "38 timber ribs, each a different length, cut from one tree",
-      "Acoustics tuned with a cork ceiling that absorbs the middle register",
-      "Disassembles into 6 lorry loads \u2014 the lease is only 20 years"
-    ],
-    awards: ["Dutch Timber Award, 2022 \u2014 commendation"],
-    client: "Dockyard Reading Rooms Foundation",
-    planSeed: 4021
-  },
-  {
-    slug: "teahouse-of-nine-arcs",
-    title: "Teahouse of Nine Arcs",
-    subtitle: "Nine openings, one room, four seasons",
-    year: 2019,
-    location: "Kyoto, Japan",
-    typology: "Cultural",
-    status: "Completed",
-    areaM2: 62,
-    materials: ["Hinoki cypress", "Washi", "River stone"],
-    summary: "A tea room whose walls are nine shallow arcs, each framing a different part of the garden and each closing with a paper screen.",
-    story: [
-      "Nine arcs, nine views. The room is small enough that the arcs read as a single scalloped enclosure rather than as nine separate windows, but each one is set at a different depth, so the garden arrives in nine slightly different shades of green.",
-      "The floor is a single slab of river stone, worn where people step. We spent a season deciding the height of the sill \u2014 42 cm in the end \u2014 because it is the height at which a seated guest sees the moss but not the fence."
-    ],
-    highlights: [
-      "Nine arcs at nine depths, from 12 cm to 40 cm",
-      "Paper screens close the room without sealing it",
-      "Built by three carpenters over one winter"
-    ],
-    awards: ["Kansai Craft in Architecture Prize, 2020"],
-    client: "Private tea school",
-    planSeed: 7733
-  },
-  {
-    slug: "cupula-library",
-    title: "C\xFApula Library",
-    subtitle: "A civic room with a dome you can hear",
-    year: 2022,
-    location: "Lisbon, Portugal",
-    typology: "Civic",
-    status: "Completed",
-    areaM2: 1850,
-    materials: ["Limecrete", "Azulejo", "Oak"],
-    summary: "A neighbourhood library organised around a shallow dome, with reading terraces spiralling up its inner surface.",
-    story: [
-      "The dome is 31 m across and only 4 m deep \u2014 shallow enough that it reads as a lifted ceiling rather than a monument. Its underside carries a limecrete acoustic lining pressed with a pattern taken from the tiles of the building next door, which is 200 years older and considerably more famous.",
-      "Terraces climb the inside of the dome in a single spiral. You can hear a page turn three terraces above you, which the librarians warned us about and then, after a month, asked us not to change."
-    ],
-    highlights: [
-      "31 m limecrete dome, 4 m deep, cast in place on a temporary earth former",
-      "Reading terraces spiral 3.5 turns to the lantern",
-      "Passive cooling: the dome draws air through ground pipes"
-    ],
-    awards: ["Iberian Civic Architecture Prize, 2023"],
-    client: "C\xE2mara Municipal de Lisboa",
-    planSeed: 2560
-  },
-  {
-    slug: "the-clay-ring",
-    title: "The Clay Ring",
-    subtitle: "Twelve rooms around a water court",
-    year: 2024,
-    location: "Marrakech, Morocco",
-    typology: "Hospitality",
-    status: "Completed",
-    areaM2: 920,
-    materials: ["Pis\xE9", "Tadelakt", "Zellige"],
-    summary: "A small guesthouse built as a ring of twelve curved rooms around a shallow water court, cooled by evaporation and shade.",
-    story: [
-      "Twelve rooms, no corridors, no doors facing each other. Each room is a segment of a ring and each is a slightly different shape, because a ring divided into twelve equal parts still produces twelve unequal rooms \u2014 a fact we chose to enjoy rather than correct.",
-      "The court holds 20 cm of water. Between April and October it drops the temperature of the surrounding rooms by four degrees without a single mechanical part. In winter it is drained and becomes the quietest place in the building."
-    ],
-    highlights: [
-      "Twelve rooms, twelve different plans, one ring",
-      "Evaporative court cools the ring by ~4 \xB0C in summer",
-      "Pis\xE9 walls, 60 cm thick, made from the site soil"
-    ],
-    awards: ["North Africa Hospitality Design Award, 2025"],
-    client: "Riad N\u016Br (private operator)",
-    planSeed: 9184
-  },
-  {
-    slug: "rotunda-bathhouse",
-    title: "Rotunda Bathhouse",
-    subtitle: "A public bath built from three circles",
-    year: 2018,
-    location: "Budapest, Hungary",
-    typology: "Civic",
-    status: "Completed",
-    areaM2: 1240,
-    materials: ["Brick", "Terrazzo", "Cast iron"],
-    summary: "Three interlocking rotundas \u2014 hot, warm, cold \u2014 restoring a public bathing tradition on a site that had held a bath since 1889.",
-    story: [
-      "Three circles of different sizes, tangent to one another, each with its own temperature and its own acoustic character. The hot room is small and loud with water; the cold room is large and quiet; the warm room in between is where people talk.",
-      "The brick was salvaged from the demolished wing of the original bath, cleaned by hand, and laid in the same bond. Roughly a third of the building is, materially, the building that stood there before."
-    ],
-    highlights: [
-      "Three tangent rotundas of 9 m, 14 m and 21 m",
-      "31 % of the brickwork is reclaimed from the 1889 building",
-      "All pools are step-free and reachable by wheelchair"
-    ],
-    awards: ["European Heritage Intervention Award, 2019"],
-    client: "City of Budapest",
-    planSeed: 6312
-  },
-  {
-    slug: "silo-sonata",
-    title: "Silo Sonata",
-    subtitle: "Eight grain silos, one concert hall",
-    year: 2020,
-    location: "Antwerp, Belgium",
-    typology: "Adaptive reuse",
-    status: "Completed",
-    areaM2: 2600,
-    materials: ["Reinforced concrete", "Weathering steel", "Ash"],
-    summary: "A disused grain terminal hollowed into a 900-seat concert hall, keeping the eight silo drums as the room itself.",
-    story: [
-      "The eight drums were emptied rather than demolished. Their walls became the walls of the hall; the gaps between them became foyers, bars and stairwells. Only two new structural elements were added, both circular.",
-      "The acoustic brief asked for a shoebox. We gave them eight cylinders and a great deal of persuasion, and after the first rehearsal the orchestra asked whether the drums could be left unpainted. They were."
-    ],
-    highlights: [
-      "8 silo drums retained; 0 demolished",
-      "New structure limited to two circular cores",
-      "Reverberation time 2.1 s, measured, unamplified"
-    ],
-    awards: ["Flemish Adaptive Reuse Prize, 2021", "Concert Hall Acoustics Award, 2021"],
-    client: "Port of Antwerp Cultural Trust",
-    planSeed: 3477
-  },
-  {
-    slug: "sunroom-for-two",
-    title: "Sunroom for Two",
-    subtitle: "A 34 m\xB2 room that follows the sun",
-    year: 2025,
-    location: "Copenhagen, Denmark",
-    typology: "Residential",
-    status: "In construction",
-    areaM2: 34,
-    materials: ["Glulam", "Flax insulation", "Clay render"],
-    summary: "A garden studio for a pair of illustrators: one round room, one curved desk, and a window that tracks the afternoon.",
-    story: [
-      "A single round room in a back garden, 6.6 m across, with a curved desk that follows the wall for 4 m. The roof is a shallow cone of glulam that lifts 30 cm at its centre, which is enough to pull warm air up and out through a ring of small openings.",
-      "Construction began in March and is due to finish before the winter. The clients have asked, reasonably, for the desk to be finished first."
-    ],
-    highlights: [
-      "One room, 6.6 m across, no corners",
-      "4 m curved desk in a single glue-laminated piece",
-      "Clay-rendered flax walls, breathable and repairable"
-    ],
-    awards: [],
-    client: "Private",
-    planSeed: 8815
-  }
+var JOURNAL_BASE = [
+  { slug: "against-the-right-angle", date: "2025-11-04", readingMinutes: 5 },
+  { slug: "nine-arcs-nine-depths", date: "2025-08-19", readingMinutes: 4 },
+  { slug: "what-the-silo-kept", date: "2025-05-02", readingMinutes: 6 },
+  { slug: "notes-on-a-round-house", date: "2024-02-27", readingMinutes: 7 }
 ];
-function getProject(slug) {
-  return PROJECTS.find((p) => p.slug === slug);
+var TYPOLOGY_KEYS = [
+  "residential",
+  "cultural",
+  "civic",
+  "hospitality",
+  "reuse"
+];
+function projectsFor(content) {
+  return PROJECT_BASE.map((base) => {
+    const text = content.projects[base.slug];
+    if (!text) throw new Error(`missing project text for ${base.slug}`);
+    return { ...base, ...text };
+  });
 }
-function neighbours(slug) {
-  const i = PROJECTS.findIndex((p) => p.slug === slug);
-  const n = PROJECTS.length;
+function journalFor(content) {
+  return JOURNAL_BASE.map((base) => {
+    const text = content.journal.find((entry) => entry.slug === base.slug);
+    if (!text) throw new Error(`missing journal text for ${base.slug}`);
+    return { ...base, ...text };
+  });
+}
+function getProject(projects, slug) {
+  return projects.find((project) => project.slug === slug);
+}
+function neighbours(projects, slug) {
+  const index = projects.findIndex((project) => project.slug === slug);
+  const count = projects.length;
   return {
-    prev: PROJECTS[(i - 1 + n) % n],
-    next: PROJECTS[(i + 1) % n]
+    prev: projects[(index - 1 + count) % count],
+    next: projects[(index + 1) % count]
   };
 }
-var JOURNAL = [
-  {
-    slug: "against-the-right-angle",
-    title: "Against the right angle",
-    date: "2025-11-04",
-    readingMinutes: 5,
-    body: [
-      "A right angle is not neutral. It is a decision about how a person will move, where they will stop, and what they will be able to see without turning their head. We build millions of them and then wonder why buildings feel like paperwork.",
-      "Curves are not automatically kinder. A curve that has no reason is just a right angle with better manners. The test I use is simple: does the curve tell you something about the site, the light, or the way someone will walk? If not, straighten it.",
-      "What I am against, in the end, is not the angle but the assumption. The angle should have to argue for itself, the way a curve does."
-    ]
-  },
-  {
-    slug: "nine-arcs-nine-depths",
-    title: "Nine arcs, nine depths",
-    date: "2025-08-19",
-    readingMinutes: 4,
-    body: [
-      "The teahouse taught me that a repeated shape is only interesting if it is repeated imperfectly. Nine identical arcs would have been a diagram. Nine arcs at nine depths became a room.",
-      "We built three full-size mock-ups in the workshop and sat in each one for an afternoon. The differences between them were between 8 and 30 cm. Everyone could tell them apart immediately, and nobody could say why. That is the scale at which buildings are actually experienced."
-    ]
-  },
-  {
-    slug: "what-the-silo-kept",
-    title: "What the silo kept",
-    date: "2025-05-02",
-    readingMinutes: 6,
-    body: [
-      "Adaptive reuse is usually described as a saving. It is also a negotiation with a building that has opinions. The silos had walls 400 mm thick and no windows, and every one of our early schemes tried to soften them.",
-      "The orchestra settled it. They stood in the empty drums, sang a chord, and asked us to leave the concrete alone. The final hall is 71 % original fabric by volume, and the parts we added are the quietest things in the room."
-    ]
-  },
-  {
-    slug: "notes-on-a-round-house",
-    title: "Notes on a round house",
-    date: "2024-02-27",
-    readingMinutes: 7,
-    body: [
-      "Everyone warns you about furniture. Yes, a round room is awkward for a sideboard. But a round room is generous with a table, a bed, a chair and a person reading, which is most of what a house is for.",
-      "The real difficulty is the door. In a curve, a door frame has to be persuaded to be straight, or the whole wall has to thicken to receive it. At Casa Curva we thickened the wall and made the reveals into seats."
-    ]
-  }
-];
 
 // src/lib/query.ts
 var SORT_KEYS = ["year-desc", "year-asc", "area-desc", "area-asc", "title-asc"];
-var SORT_LABELS = {
-  "year-desc": "Newest first",
-  "year-asc": "Oldest first",
-  "area-desc": "Largest first",
-  "area-asc": "Smallest first",
-  "title-asc": "A\u2013Z"
-};
 var DEFAULT_FILTERS = { q: "", typology: "all", sort: "year-desc" };
-function parseFilters(params) {
+function parseFilters(params, typologies) {
   const rawQ = (params.get("q") ?? "").trim().slice(0, 80);
   const rawType = params.get("type") ?? "all";
   const rawSort = params.get("sort") ?? "year-desc";
-  const typology = TYPOLOGIES.includes(rawType) ? rawType : "all";
+  const typology = typologies.includes(rawType) ? rawType : "all";
   const sort = SORT_KEYS.includes(rawSort) ? rawSort : "year-desc";
   return { q: rawQ, typology, sort };
 }
 function haystack(p) {
-  return [p.title, p.subtitle, p.location, p.summary, p.typology, ...p.materials].join(" ").toLowerCase();
+  return [p.title, p.subtitle, p.location, p.summary, p.client, ...p.materials, ...p.highlights].join(" ").toLowerCase();
 }
-function filterProjects(projects = PROJECTS, filters = DEFAULT_FILTERS) {
+function filterProjects(projects, filters = DEFAULT_FILTERS) {
   const terms = filters.q.toLowerCase().split(/\s+/).filter(Boolean);
   const matched = projects.filter((p) => {
     if (filters.typology !== "all" && p.typology !== filters.typology) return false;
@@ -373,7 +159,8 @@ async function saveEnquiry(input, meta) {
     reference: makeReference(meta.now ?? /* @__PURE__ */ new Date()),
     receivedAt: (meta.now ?? /* @__PURE__ */ new Date()).toISOString(),
     userAgent: meta.userAgent.slice(0, 300),
-    ipHash: meta.ipHash
+    ipHash: meta.ipHash,
+    locale: meta.locale ?? "fr"
   };
   console.log(`[enquiry-json] ${JSON.stringify(record)}`);
   try {
@@ -4485,35 +4272,22 @@ var coerce = {
 var NEVER = INVALID;
 
 // src/lib/validation.ts
-var PROJECT_TYPES = [
-  "New house",
-  "Renovation",
-  "Adaptive reuse",
-  "Civic or cultural",
-  "Hospitality",
-  "Competition or research"
+var PROJECT_TYPE_KEYS = [
+  "house",
+  "renovation",
+  "reuse",
+  "civic",
+  "hospitality",
+  "competition"
 ];
-var BUDGETS = [
-  "Under \u20AC100k",
-  "\u20AC100k \u2013 \u20AC250k",
-  "\u20AC250k \u2013 \u20AC750k",
-  "\u20AC750k and above",
-  "Not yet defined"
+var BUDGET_KEYS = [
+  "under100",
+  "100to250",
+  "250to750",
+  "over750",
+  "undefined"
 ];
 var HONEYPOT_FIELD = "website";
-var enquirySchema = external_exports.object({
-  name: external_exports.string({ required_error: "Please tell us your name." }).trim().min(2, "Please give your name \u2014 at least 2 characters.").max(80, "That name is longer than 80 characters."),
-  email: external_exports.string({ required_error: "Please give an email address." }).trim().max(160, "That email address is longer than 160 characters.").email("That email address does not look right."),
-  organisation: external_exports.string().trim().max(120, "Please keep the organisation name under 120 characters.").optional().default(""),
-  projectType: external_exports.enum(PROJECT_TYPES, {
-    errorMap: () => ({ message: "Please choose the kind of project." })
-  }),
-  budget: external_exports.enum(BUDGETS).optional(),
-  message: external_exports.string({ required_error: "Please tell us about the project." }).trim().min(20, "A few more words, please \u2014 at least 20 characters.").max(2e3, "Please keep the message under 2000 characters."),
-  consent: external_exports.literal("on", {
-    errorMap: () => ({ message: "Please confirm we may reply to you." })
-  })
-});
 function toFieldMap(body) {
   const out = {};
   for (const key of Object.keys(body)) {
@@ -4525,8 +4299,23 @@ function toFieldMap(body) {
   }
   return out;
 }
-function validateEnquiry(fields) {
-  const parsed = enquirySchema.safeParse({
+function schemaFor(messages) {
+  return external_exports.object({
+    name: external_exports.string({ required_error: messages.name }).trim().min(2, messages.name).max(80, messages.nameLong),
+    email: external_exports.string({ required_error: messages.emailMissing }).trim().max(160, messages.email).email(messages.email),
+    organisation: external_exports.string().trim().max(120, messages.organisation).optional().default(""),
+    projectType: external_exports.enum(PROJECT_TYPE_KEYS, {
+      errorMap: () => ({ message: messages.projectType })
+    }),
+    budget: external_exports.enum(BUDGET_KEYS).optional(),
+    message: external_exports.string({ required_error: messages.message }).trim().min(20, messages.message).max(2e3, messages.messageLong),
+    consent: external_exports.literal("on", {
+      errorMap: () => ({ message: messages.consent })
+    })
+  });
+}
+function validateEnquiry(fields, messages) {
+  const parsed = schemaFor(messages).safeParse({
     name: fields.name ?? "",
     email: fields.email ?? "",
     organisation: fields.organisation ?? "",
@@ -4550,6 +4339,1586 @@ function safeEcho(fields) {
   const out = {};
   for (const key of allowed) out[key] = fields[key] ?? "";
   return out;
+}
+
+// src/i18n/locales.ts
+var LOCALES = ["fr", "en", "es"];
+var DEFAULT_LOCALE = "fr";
+var LOCALE_LABEL = {
+  fr: "Fran\xE7ais",
+  en: "English",
+  es: "Espa\xF1ol"
+};
+var LOCALE_TAG = { fr: "fr", en: "en", es: "es" };
+var DATE_LOCALE = { fr: "fr-FR", en: "en-GB", es: "es-ES" };
+var ROUTES = {
+  fr: {
+    home: "/",
+    projects: "/projets",
+    projectBase: "/projets/",
+    studio: "/agence",
+    journal: "/journal",
+    contact: "/contact",
+    thankYou: "/contact/merci"
+  },
+  en: {
+    home: "/en",
+    projects: "/en/projects",
+    projectBase: "/en/projects/",
+    studio: "/en/studio",
+    journal: "/en/journal",
+    contact: "/en/contact",
+    thankYou: "/en/contact/thank-you"
+  },
+  es: {
+    home: "/es",
+    projects: "/es/proyectos",
+    projectBase: "/es/proyectos/",
+    studio: "/es/estudio",
+    journal: "/es/diario",
+    contact: "/es/contacto",
+    thankYou: "/es/contacto/gracias"
+  }
+};
+var SLUG = /^[a-z0-9-]{1,60}$/;
+function matchRoute(pathname) {
+  const path = pathname.length > 1 ? pathname.replace(/\/+$/, "") : pathname;
+  for (const locale of LOCALES) {
+    const routes = ROUTES[locale];
+    if (path === routes.home) return { locale, page: "home", path };
+    if (path === routes.projects) return { locale, page: "projects", path };
+    if (path === routes.studio) return { locale, page: "studio", path };
+    if (path === routes.journal) return { locale, page: "journal", path };
+    if (path === routes.contact) return { locale, page: "contact", path };
+    if (path === routes.thankYou) return { locale, page: "thankYou", path };
+    if (path.startsWith(routes.projectBase)) {
+      const slug = path.slice(routes.projectBase.length);
+      if (SLUG.test(slug)) return { locale, page: "project", slug, path };
+    }
+  }
+  return null;
+}
+function pathFor(locale, page, slug) {
+  const routes = ROUTES[locale];
+  if (page === "project") return `${routes.projectBase}${slug ?? ""}`;
+  return routes[page];
+}
+function alternatePaths(match) {
+  const out = {};
+  for (const locale of LOCALES) {
+    out[locale] = pathFor(locale, match.page, match.slug);
+  }
+  return out;
+}
+var LEGACY_REDIRECTS = {
+  "/projects": "/projets",
+  "/studio": "/agence",
+  "/contact/thank-you": "/contact/merci",
+  "/en/projects/": "/en/projects"
+};
+
+// src/i18n/fr.ts
+var fr = {
+  site: { name: "Atelier Ronde", tagline: "Mirea Solano \xB7 architecte" },
+  a11y: {
+    skip: "Aller au contenu",
+    mainNav: "Navigation principale",
+    langNav: "Langue",
+    brandHome: "Atelier Ronde \u2014 accueil",
+    themeToDark: "Passer au th\xE8me sombre",
+    themeToLight: "Passer au th\xE8me clair",
+    breadcrumb: "Fil d\u2019Ariane",
+    moreProjects: "Autres projets",
+    filterGroup: "Filtrer par type de b\xE2timent",
+    filterForm: "Filtrer les projets",
+    currentLanguage: "Langue actuelle"
+  },
+  nav: { work: "Projets", studio: "Agence", journal: "Journal", contact: "Contact" },
+  footer: {
+    note: "Un petit atelier pour des b\xE2timents qui s\u2019incurvent. Fond\xE9 en 2011 \xE0 Lisbonne, actif en Europe, en Afrique du Nord et au Japon.",
+    studioHeading: "Atelier",
+    workLink: "Projets",
+    aboutLink: "L\u2019agence",
+    journalLink: "Journal",
+    enquiries: "Demandes",
+    contactHeading: "Contact",
+    address: "Rua da Curva 14, 1200-109 Lisbonne",
+    legal: (year) => `\xA9 ${year} Atelier Ronde. Site de d\xE9monstration \u2014 projets, clients et distinctions sont fictifs.`,
+    backToTop: "Retour en haut"
+  },
+  home: {
+    eyebrow: "Lisbonne \xB7 en pratique depuis 2011",
+    titleBefore: "Des b\xE2timents qui ",
+    titleEm: "s\u2019incurvent",
+    titleAfter: " vers ceux qui les habitent.",
+    lede: "L\u2019Atelier Ronde est le studio de l\u2019architecte Mirea Solano. Nous dessinons des pi\xE8ces en cercles, en arcs et en murs continus \u2014 non que l\u2019angle droit soit fautif, mais parce qu\u2019une courbe peut tenir une cour, un arbre ou une conversation comme un carr\xE9 y parvient rarement.",
+    ctaWork: "Voir les projets",
+    ctaContact: "Engager la conversation",
+    stats: {
+      built: "Livr\xE9s",
+      builtValue: (n) => `${n} projets`,
+      boards: "Sur la table \xE0 dessin",
+      boardsValue: (n) => `${n} en cours`,
+      countries: "Pays",
+      drawn: "Dessin\xE9s",
+      drawnValue: (total) => `${total} m\xB2`
+    },
+    selected: {
+      eyebrow: "S\xE9lection",
+      title: "Trois pi\xE8ces qui valent le d\xE9tour",
+      lede: "Chaque projet ci-dessous part de la m\xEAme question : quelle forme ce terrain, cette lumi\xE8re et ces gens r\xE9clament-ils vraiment ?",
+      all: (n) => `Les ${n} projets`
+    },
+    approach: {
+      eyebrow: "D\xE9marche",
+      title: "Trois habitudes de l\u2019atelier",
+      principles: [
+        {
+          title: "Le terrain dessine d\u2019abord",
+          body: "Nous commen\xE7ons par l\u2019arbre, la pente, le vent dominant, la fen\xEAtre du voisin. Le plan est une r\xE9ponse, pas un gabarit \u2014 c\u2019est pourquoi deux de nos b\xE2timents ne partagent jamais la m\xEAme silhouette."
+        },
+        {
+          title: "Une courbe doit gagner sa place",
+          body: "Une courbe qui n\u2019explique rien est un carr\xE9 mieux \xE9lev\xE9. Chaque arc de notre travail se rattache \xE0 la lumi\xE8re, au mouvement, \xE0 l\u2019acoustique ou \xE0 la structure \u2014 et nous dessinons volontiers un mur droit quand c\u2019est la r\xE9ponse honn\xEAte."
+        },
+        {
+          title: "B\xE2tir avec ce qui est d\xE9j\xE0 l\xE0",
+          body: "La terre crue du terrassement, la brique de l\u2019aile d\xE9molie, huit silos laiss\xE9s debout. R\xE9employer n\u2019est pas une contrainte que l\u2019on tol\xE8re ; c\u2019est presque toujours la meilleure id\xE9e du b\xE2timent."
+        }
+      ]
+    },
+    quote: "Une pi\xE8ce ronde est g\xE9n\xE9reuse avec une table, un lit, une chaise et quelqu\u2019un qui lit \u2014 c\u2019est-\xE0-dire l\u2019essentiel de ce \xE0 quoi sert une maison.",
+    quoteFooter: "Mirea Solano, extrait du journal",
+    journal: {
+      eyebrow: "Journal",
+      title: "Notes depuis la table \xE0 dessin",
+      readMinutes: (n) => `${n} min de lecture`,
+      readAll: "Lire le journal"
+    },
+    cta: {
+      title: "Un terrain avec un angle ingrat ?",
+      lede: "C\u2019est souvent l\xE0 que se trouve la meilleure pi\xE8ce. Parlez-nous-en \u2014 nous r\xE9pondons \xE0 chaque demande sous huit jours.",
+      button: "\xC9crire \xE0 l\u2019atelier"
+    },
+    planLabel: (title) => `Plan g\xE9n\xE9r\xE9 de ${title}`
+  },
+  projects: {
+    eyebrow: "Projets",
+    title: "Chaque b\xE2timent, et la forme qu\u2019il a d\xE9fendue",
+    lede: (total) => `${total} projets depuis 2018. Filtrez par type de b\xE2timent, ou cherchez un lieu, un mat\xE9riau, un mot qui vous intrigue.`,
+    searchLabel: "Rechercher un projet",
+    searchPlaceholder: "Oaxaca, bois, cour\u2026",
+    searchButton: "Rechercher",
+    sortLabel: "Trier par",
+    apply: "Appliquer",
+    allTypes: "Tous les types",
+    showingPrefix: "Affichage de ",
+    showingMiddle: (total) => ` sur ${total} projets`,
+    showingFor: (q) => ` pour \xAB ${q} \xBB`,
+    showingIn: (type) => ` en ${type}`,
+    noneFor: (q) => `Aucun projet ne correspond \xE0 \xAB ${q} \xBB.`,
+    noneFilters: "Aucun projet ne correspond \xE0 ces filtres.",
+    emptyTitle: "Rien ne s\u2019est encore courb\xE9 ainsi.",
+    emptyBody: "\xC9largissez la recherche, ou effacez les filtres pour tout parcourir.",
+    clearFilters: "Effacer les filtres",
+    cardLabel: (title) => `Plan de ${title}`
+  },
+  project: {
+    facts: {
+      client: "Ma\xEEtre d\u2019ouvrage",
+      location: "Lieu",
+      year: "Ann\xE9e",
+      status: "Statut",
+      area: "Surface",
+      materials: "Mat\xE9riaux",
+      awards: "Distinctions"
+    },
+    asideTitle: "Ce que les plans devaient r\xE9soudre",
+    previous: "Pr\xE9c\xE9dent",
+    next: "Suivant",
+    moreEyebrow: "Dans la m\xEAme veine",
+    moreTitle: (type) => `Autres projets \u2014 ${type.toLowerCase()}`,
+    caption: (title, year) => `Plan g\xE9n\xE9r\xE9 \u2014 ${title}, ${year}. Hors \xE9chelle.`,
+    planLabel: (title) => `Plan de ${title}`
+  },
+  studio: {
+    eyebrow: "Agence",
+    title: "Un petit atelier, dessin\xE9 en cercles",
+    lede: "Six personnes \u2014 cinq \xE0 Lisbonne, une \xE0 Kyoto \u2014 et une r\xE8gle tenue depuis 2011 : ne jamais accepter plus de projets que nous ne pouvons en dessiner \xE0 la main.",
+    portraitCaption: "Mirea Solano \xB7 fondatrice",
+    bioHeading: "Mirea Solano",
+    bio: [
+      "Je me suis form\xE9e comme architecte \xE0 Barcelone et comme \xE9b\xE9niste \xE0 G\xE9rone, dans cet ordre, ce qui explique sans doute que je pense les b\xE2timents \xE0 l\u2019\xE9chelle de la main. Pendant onze ans, j\u2019ai travaill\xE9 sur des b\xE2timents rectangulaires pour des programmes rectangulaires, et j\u2019en \xE9tais discr\xE8tement malheureuse.",
+      "L\u2019Atelier Ronde a commenc\xE9 par une petite commande que personne ne voulait : une pi\xE8ce de jardin enroul\xE9e autour d\u2019un citronnier. L\u2019arbre a refus\xE9 de bouger, la pi\xE8ce s\u2019est donc courb\xE9e. Tout ce qui a suivi est parti d\u2019un refus du m\xEAme ordre \u2014 une pente, un silo, neuf vues, douze chambres qui ne peuvent pas \xEAtre \xE9gales.",
+      "Ce qui m\u2019int\xE9resse, ce sont les b\xE2timents g\xE9n\xE9reux plut\xF4t qu\u2019impressionnants : des pi\xE8ces o\xF9 l\u2019on s\u2019attarde, o\xF9 l\u2019acoustique pardonne une conversation forte, o\xF9 la mati\xE8re pourra \xEAtre r\xE9par\xE9e \xE0 la main dans cinquante ans. L\u2019essentiel de notre travail se d\xE9cide en coupe et dans les dessins d\u2019agencement, pas dans l\u2019image de synth\xE8se."
+    ],
+    signoff: "\u2014 Mirea, Lisbonne, 2025",
+    historyEyebrow: "Histoire",
+    historyTitle: "Quatorze ann\xE9es, en bref",
+    timeline: [
+      { year: "2011", text: "L\u2019atelier ouvre dans deux pi\xE8ces au-dessus d\u2019une boulangerie, \xE0 Alfama, Lisbonne." },
+      { year: "2015", text: "Premi\xE8re commande publique : une salle de lecture pour une biblioth\xE8que paroissiale, dessin\xE9e d\u2019une seule courbe." },
+      { year: "2018", text: "Les Bains Rotonde ouvrent \xE0 Budapest ; l\u2019atelier passe \xE0 six personnes." },
+      { year: "2021", text: "Le Paviljoen Rond est assembl\xE9 en onze jours, sans grue \xE0 tour." },
+      { year: "2023", text: "Casa Curva est livr\xE9e ; l\u2019atelier cesse d\u2019accepter plus de quatre projets par an." },
+      { year: "2025", text: "La Chambre du soleil entre en chantier \u2014 le plus petit b\xE2timent que nous ayons dessin\xE9." }
+    ],
+    peopleEyebrow: "\xC9quipe",
+    peopleTitle: "Qui dessine quoi",
+    people: [
+      { name: "Mirea Solano", role: "Fondatrice, architecte \xB7 Lisbonne" },
+      { name: "Tom\xE1s Beir\xE3o", role: "Associ\xE9, structures \xB7 Lisbonne" },
+      { name: "Ilse Vandenberg", role: "Associ\xE9e, r\xE9affectation \xB7 Lisbonne" },
+      { name: "Noor Haddad", role: "Responsable des plans et des maquettes \xB7 Lisbonne" },
+      { name: "Rui Palma", role: "Direction de l\u2019atelier \xB7 Lisbonne" },
+      { name: "Kenji Aoki", role: "Mise en \u0153uvre et d\xE9tails \xB7 Kyoto" }
+    ],
+    workWith: "Travailler avec l\u2019atelier",
+    numbersEyebrow: "L\u2019atelier en chiffres",
+    numbersTitle: "Ce que nous pouvons vraiment affirmer",
+    numbers: {
+      projects: "Projets dans ce portfolio",
+      completed: "Livr\xE9s et en usage",
+      people: "Personnes \xE0 l\u2019atelier",
+      perYear: "Projets accept\xE9s par an"
+    },
+    fineprint: "Les chiffres ne comptent que le travail publi\xE9 sur ce site ; rien n\u2019est estim\xE9.",
+    portraitLabel: "Dessin circulaire abstrait utilis\xE9 comme portrait de l\u2019atelier"
+  },
+  journal: {
+    eyebrow: "Journal",
+    title: "Notes depuis la table \xE0 dessin",
+    lede: "Courts essais sur les courbes, la main-d\u2019\u0153uvre et les arguments qu\u2019un b\xE2timent avance pour lui-m\xEAme.",
+    readMinutes: (n) => `${n} min de lecture`,
+    ctaTitle: "Vous pr\xE9f\xE9rez en parler ?",
+    ctaLede: "Nous r\xE9pondons aux lettres, et nous y r\xE9pondons s\xE9rieusement.",
+    ctaButton: "\xC9crire \xE0 l\u2019atelier"
+  },
+  contact: {
+    eyebrow: "Demandes",
+    title: "Parlez-nous du terrain",
+    lede: "Plus vous \xEAtes pr\xE9cis \u2014 une pente, un arbre, une pi\xE8ce qui n\u2019a jamais fonctionn\xE9 \u2014 mieux nous pourrons r\xE9pondre. Nous r\xE9pondons \xE0 chaque demande sous huit jours, y compris celles que nous ne pouvons pas prendre.",
+    fields: {
+      name: "Nom",
+      email: "Courriel",
+      organisation: "Organisation",
+      projectType: "Type de projet",
+      budget: "Budget",
+      message: "\xC0 propos du projet",
+      consent: "Autorisation de r\xE9ponse"
+    },
+    optional: "(facultatif)",
+    chooseOne: "Choisir\u2026",
+    budgetUndefined: "Je pr\xE9f\xE8re ne pas le dire pour l\u2019instant",
+    consentLabel: "J\u2019accepte que l\u2019Atelier Ronde me r\xE9ponde par courriel au sujet de cette demande.",
+    messageCount: (n) => `${n} / 2000 caract\xE8res`,
+    submit: "Envoyer la demande",
+    fineprint: "Nous conservons votre demande pour y r\xE9pondre, rien d\u2019autre. Pas de lettre d\u2019information, pas de pistage.",
+    asideDirect: "Ou \xE9crire directement",
+    asideHours: "Horaires de l\u2019atelier",
+    asideHoursText: "Du lundi au jeudi, 9 h \u2013 18 h (WET). Visites sur rendez-vous ; l\u2019\xE9tag\xE8re \xE0 maquettes vaut le d\xE9placement.",
+    asideNext: "La suite",
+    steps: [
+      "Nous lisons et r\xE9pondons sous huit jours.",
+      "Si cela nous convient : un appel et une visite du terrain, sans honoraires.",
+      "Sinon, nous le disons et indiquons quelqu\u2019un de mieux plac\xE9."
+    ],
+    errorSummaryForm: "Votre demande n\u2019a pas \xE9t\xE9 envoy\xE9e",
+    errorSummaryFields: (n) => `Veuillez v\xE9rifier ${n} champ${n > 1 ? "s" : ""}`,
+    thankYouTitle: "Merci \u2014 votre demande nous est parvenue",
+    thankYouLede: (reference) => `R\xE9f\xE9rence ${reference}. Nous r\xE9pondons \xE0 chaque demande sous huit jours, souvent moins. Pour ajouter une pr\xE9cision, r\xE9pondez au courriel de confirmation ou citez la r\xE9f\xE9rence ci-dessus.`,
+    thankYouCta: "Voir les projets en attendant",
+    thankYouBack: "Retour \xE0 l\u2019atelier",
+    projectTypes: {
+      house: "Maison individuelle",
+      renovation: "R\xE9novation",
+      reuse: "R\xE9affectation",
+      civic: "\xC9quipement public ou culturel",
+      hospitality: "H\xF4tellerie",
+      competition: "Concours ou recherche"
+    },
+    budgets: {
+      under100: "Moins de 100 k\u20AC",
+      "100to250": "100 k\u20AC \u2013 250 k\u20AC",
+      "250to750": "250 k\u20AC \u2013 750 k\u20AC",
+      over750: "750 k\u20AC et plus",
+      undefined: "Pas encore d\xE9fini"
+    },
+    honeypotLabel: "Laissez ce champ vide"
+  },
+  form: {
+    errors: {
+      name: "Indiquez votre nom \u2014 au moins 2 caract\xE8res.",
+      nameLong: "Ce nom d\xE9passe 80 caract\xE8res.",
+      email: "Cette adresse ne semble pas valide.",
+      emailMissing: "Indiquez une adresse de courriel.",
+      organisation: "Gardez le nom de l\u2019organisation sous 120 caract\xE8res.",
+      projectType: "Choisissez le type de projet.",
+      message: "Encore quelques mots, s\u2019il vous pla\xEEt \u2014 au moins 20 caract\xE8res.",
+      messageLong: "Gardez le message sous 2000 caract\xE8res.",
+      consent: "Merci de confirmer que nous pouvons vous r\xE9pondre.",
+      expired: "Ce formulaire a expir\xE9. Renvoyez votre demande \u2014 le texte ci-dessous est conserv\xE9.",
+      tooMany: (minutes) => `Trop de demandes depuis cette connexion. R\xE9essayez dans ${minutes} minutes.`,
+      rateLimited: (minutes) => `L\u2019atelier a re\xE7u plusieurs demandes depuis cette connexion. R\xE9essayez dans ${minutes} minutes, ou \xE9crivez \xE0 studio@atelier-ronde.example.`,
+      bodyTooLarge: "Ce message \xE9tait trop long. Restez sous 2000 caract\xE8res.",
+      badBody: "Le formulaire n\u2019a pas pu \xEAtre lu. Merci de r\xE9essayer."
+    }
+  },
+  errors: {
+    notFoundTitle: "Cette page n\u2019a pas de plan",
+    notFoundLede: "L\u2019adresse demand\xE9e ne fait pas partie du b\xE2timent. Elle a peut-\xEAtre \xE9t\xE9 renomm\xE9e, ou le dessin n\u2019a jamais exist\xE9.",
+    notFoundCta: "Parcourir les projets",
+    serverTitle: "Quelque chose a \xE9chou\xE9 de notre c\xF4t\xE9",
+    serverLede: "La page n\u2019a pas pu \xEAtre dessin\xE9e \xE0 l\u2019instant. Rien n\u2019est perdu si vous envoyiez une demande \u2014 r\xE9essayez, ou \xE9crivez \xE0 studio@atelier-ronde.example.",
+    serverCta: "Retour \xE0 l\u2019atelier",
+    serverSecondary: "Nous \xE9crire plut\xF4t",
+    backHome: "Retour \xE0 l\u2019atelier"
+  },
+  typologies: {
+    residential: "R\xE9sidentiel",
+    cultural: "Culturel",
+    civic: "\xC9quipement public",
+    hospitality: "H\xF4tellerie",
+    reuse: "R\xE9affectation"
+  },
+  statuses: {
+    completed: "Livr\xE9",
+    inProgress: "En chantier"
+  },
+  sorts: {
+    "year-desc": "Plus r\xE9cents",
+    "year-asc": "Plus anciens",
+    "area-desc": "Plus grands",
+    "area-asc": "Plus petits",
+    "title-asc": "A \u2192 Z"
+  },
+  meta: {
+    home: {
+      title: "Atelier Ronde",
+      description: "L\u2019Atelier Ronde est le studio lisbo\xE8te de l\u2019architecte Mirea Solano \u2014 des b\xE2timents dessin\xE9s en cercles, en arcs et en murs continus."
+    },
+    projects: {
+      title: "Projets",
+      description: "Une s\xE9lection de projets de l\u2019Atelier Ronde."
+    },
+    project: (title, summary) => ({ title, description: summary }),
+    studio: {
+      title: "Agence",
+      description: "Mirea Solano et cinq coll\xE8gues \xE0 Lisbonne : un petit atelier pour des b\xE2timents qui s\u2019incurvent."
+    },
+    journal: {
+      title: "Journal",
+      description: "Courts essais sur les courbes, la main-d\u2019\u0153uvre et les arguments qu\u2019un b\xE2timent avance pour lui-m\xEAme."
+    },
+    contact: {
+      title: "Demandes",
+      description: "\xC9crire \xE0 l\u2019Atelier Ronde \xE0 propos d\u2019un terrain, d\u2019un programme ou d\u2019une pi\xE8ce qui n\u2019a jamais fonctionn\xE9."
+    },
+    thankYou: { title: "Merci", description: "Votre demande est arriv\xE9e \xE0 l\u2019atelier." },
+    notFound: { title: "Page introuvable", description: "Cette page n\u2019existe pas." },
+    serverError: { title: "Erreur serveur", description: "Quelque chose a \xE9chou\xE9." },
+    expired: { title: "Formulaire expir\xE9", description: "Merci de renvoyer votre demande." },
+    invalid: {
+      title: "V\xE9rifiez le formulaire",
+      description: "Quelques d\xE9tails demandent votre attention."
+    },
+    notSent: { title: "Demande non envoy\xE9e", description: "V\xE9rifiez le formulaire." },
+    tooMany: {
+      title: "Trop de demandes",
+      description: "Merci de patienter avant de r\xE9essayer."
+    }
+  }
+};
+
+// src/i18n/fr-content.ts
+var frContent = {
+  projects: {
+    "casa-curva": {
+      title: "Casa Curva",
+      subtitle: "Une maison qui tient son jardin comme une main en creux",
+      location: "Oaxaca, Mexique",
+      client: "Priv\xE9",
+      materials: ["Terre crue", "Enduit de chaux", "Pin r\xE9cup\xE9r\xE9"],
+      summary: "Une maison de plain-pied dessin\xE9e d\u2019un seul trait courbe autour d\u2019une cour, pour que chaque pi\xE8ce s\u2019ouvre deux fois : \xE0 l\u2019ombre et au soleil.",
+      story: [
+        "Le programme \xE9tait banal \u2014 une maison pour deux personnes et beaucoup de livres \u2014 mais le terrain demandait autre chose. Il \xE9tait en pente, avec un jacaranda au centre : un plan rectangulaire aurait signifi\xE9 abattre l\u2019arbre ou construire un couloir \xE0 c\xF4t\xE9. La maison est donc devenue un croissant, et l\u2019arbre le milieu du plan.",
+        "Les murs sont en terre crue issue du terrassement, m\xEAl\xE9e d\u2019un peu de chaux et laiss\xE9e non scell\xE9e, si bien que les pi\xE8ces changent l\xE9g\xE8rement de couleur avec la saison. Rien dans la maison ne se rencontre \xE0 angle droit, sauf les biblioth\xE8ques, que les clients ont exig\xE9es et qui, \xE0 l\u2019usage, opposent une belle obstination \xE0 toute cette courbure."
+      ],
+      highlights: [
+        "Un seul mur continu de terre crue, 41 m, coul\xE9 en neuf lev\xE9es",
+        "Chaque pi\xE8ce s\u2019ouvre sur la cour et sur un jardin ext\xE9rieur",
+        "Aucun couloir : la circulation est la partie la plus large de la courbe"
+      ],
+      awards: ["Prix r\xE9gional de la construction en terre, 2024"]
+    },
+    "paviljoen-rond": {
+      title: "Paviljoen Rond",
+      subtitle: "Un pavillon de lecture o\xF9 il n\u2019y a aucun angle o\xF9 s\u2019asseoir",
+      location: "Rotterdam, Pays-Bas",
+      client: "Fondation Dockyard Reading Rooms",
+      materials: ["Bois lamell\xE9-crois\xE9", "Verre coul\xE9", "Li\xE8ge"],
+      summary: "Une salle de lecture publique circulaire dans un ancien chantier naval, construite comme un anneau de nervures de bois avec un \u0153il vitr\xE9 en son centre.",
+      story: [
+        "Le pavillon est un anneau de 22 m de diam\xE8tre, ouvert de 6 m au sommet. Par temps gris, la lumi\xE8re arrive comme un cylindre doux ; par temps clair, elle traverse le sol comme une horloge lente. Les nervures ont \xE9t\xE9 taill\xE9es dans un seul \xE9pic\xE9a abattu dans la for\xEAt municipale, puis assembl\xE9es en onze jours, sans grue assez grande pour exiger un permis.",
+        "Les assises suivent le mur en un long banc continu. Il n\u2019y a pas d\u2019endroit \xE9vident pour s\u2019isoler, et c\u2019\xE9tait voulu : les biblioth\xE9caires voulaient une salle o\xF9 lire en public soit convivial plut\xF4t qu\u2019expos\xE9."
+      ],
+      highlights: [
+        "38 nervures de bois, toutes de longueur diff\xE9rente, issues d\u2019un seul arbre",
+        "Acoustique r\xE9gl\xE9e par un plafond de li\xE8ge qui absorbe le m\xE9dium",
+        "Se d\xE9monte en 6 camions \u2014 le bail n\u2019est que de 20 ans"
+      ],
+      awards: ["Prix n\xE9erlandais du bois, 2022 \u2014 mention"]
+    },
+    "teahouse-of-nine-arcs": {
+      title: "Maison de th\xE9 des neuf arcs",
+      subtitle: "Neuf ouvertures, une pi\xE8ce, quatre saisons",
+      location: "Kyoto, Japon",
+      client: "\xC9cole de th\xE9 priv\xE9e",
+      materials: ["Cypr\xE8s hinoki", "Papier washi", "Galet de rivi\xE8re"],
+      summary: "Une salle de th\xE9 dont les murs sont neuf arcs peu profonds, chacun cadrant une partie diff\xE9rente du jardin et se fermant d\u2019un panneau de papier.",
+      story: [
+        "Neuf arcs, neuf vues. La pi\xE8ce est assez petite pour que les arcs se lisent comme une seule enceinte festonn\xE9e plut\xF4t que comme neuf fen\xEAtres ; mais chacun est pos\xE9 \xE0 une profondeur diff\xE9rente, et le jardin arrive en neuf nuances de vert l\xE9g\xE8rement distinctes.",
+        "Le sol est une dalle unique de pierre de rivi\xE8re, us\xE9e l\xE0 o\xF9 l\u2019on marche. Nous avons pass\xE9 une saison \xE0 d\xE9cider la hauteur de l\u2019appui \u2014 42 cm \u2014 parce que c\u2019est la hauteur \xE0 laquelle un invit\xE9 assis voit la mousse mais pas la cl\xF4ture."
+      ],
+      highlights: [
+        "Neuf arcs \xE0 neuf profondeurs, de 12 \xE0 40 cm",
+        "Les panneaux de papier ferment la pi\xE8ce sans l\u2019\xE9touffer",
+        "Construite par trois charpentiers en un hiver"
+      ],
+      awards: ["Prix Kansai de l\u2019artisanat en architecture, 2020"]
+    },
+    "cupula-library": {
+      title: "Biblioth\xE8que C\xFApula",
+      subtitle: "Une salle civique avec un d\xF4me qui s\u2019entend",
+      location: "Lisbonne, Portugal",
+      client: "C\xE2mara Municipal de Lisboa",
+      materials: ["B\xE9ton de chaux", "Azulejo", "Ch\xEAne"],
+      summary: "Une biblioth\xE8que de quartier organis\xE9e autour d\u2019un d\xF4me peu profond, avec des terrasses de lecture qui montent en spirale sur sa face int\xE9rieure.",
+      story: [
+        "Le d\xF4me fait 31 m de diam\xE8tre pour 4 m de profondeur seulement \u2014 assez plat pour se lire comme un plafond soulev\xE9 plut\xF4t qu\u2019un monument. Sa face int\xE9rieure porte un habillage acoustique en b\xE9ton de chaux, press\xE9 d\u2019un motif repris des carreaux du b\xE2timent voisin, plus vieux de 200 ans et nettement plus c\xE9l\xE8bre.",
+        "Les terrasses montent \xE0 l\u2019int\xE9rieur du d\xF4me en une seule spirale. On entend tourner une page trois terrasses au-dessus de soi ; les biblioth\xE9caires nous avaient pr\xE9venus, puis, au bout d\u2019un mois, nous ont demand\xE9 de ne rien changer."
+      ],
+      highlights: [
+        "D\xF4me de 31 m en b\xE9ton de chaux, 4 m de profondeur, coul\xE9 sur un cintre de terre",
+        "Les terrasses montent en 3,5 tours jusqu\u2019au lanterneau",
+        "Rafra\xEEchissement passif : le d\xF4me aspire l\u2019air par des conduits enterr\xE9s"
+      ],
+      awards: ["Prix ib\xE9rique d\u2019architecture civique, 2023"]
+    },
+    "the-clay-ring": {
+      title: "L\u2019Anneau de terre",
+      subtitle: "Douze chambres autour d\u2019une cour d\u2019eau",
+      location: "Marrakech, Maroc",
+      client: "Riad N\u016Br (exploitant priv\xE9)",
+      materials: ["Pis\xE9", "Tadelakt", "Zellige"],
+      summary: "Une petite maison d\u2019h\xF4tes construite en anneau : douze chambres courbes autour d\u2019une cour d\u2019eau peu profonde, rafra\xEEchie par l\u2019\xE9vaporation et l\u2019ombre.",
+      story: [
+        "Douze chambres, aucun couloir, aucune porte qui se fait face. Chaque chambre est un segment d\u2019anneau et chacune a une forme l\xE9g\xE8rement diff\xE9rente, car un anneau divis\xE9 en douze parties \xE9gales produit malgr\xE9 tout douze pi\xE8ces in\xE9gales \u2014 un fait que nous avons choisi de savourer plut\xF4t que de corriger.",
+        "La cour retient 20 cm d\u2019eau. D\u2019avril \xE0 octobre, elle abaisse la temp\xE9rature des chambres de quatre degr\xE9s sans le moindre \xE9l\xE9ment m\xE9canique. En hiver, elle est vid\xE9e et devient l\u2019endroit le plus silencieux du b\xE2timent."
+      ],
+      highlights: [
+        "Douze chambres, douze plans diff\xE9rents, un seul anneau",
+        "La cour \xE9vaporative rafra\xEEchit l\u2019anneau d\u2019environ 4 \xB0C en \xE9t\xE9",
+        "Murs en pis\xE9 de 60 cm, faits de la terre du terrain"
+      ],
+      awards: ["Prix nord-africain du design h\xF4telier, 2025"]
+    },
+    "rotunda-bathhouse": {
+      title: "Bains Rotonde",
+      subtitle: "Des bains publics construits \xE0 partir de trois cercles",
+      location: "Budapest, Hongrie",
+      client: "Ville de Budapest",
+      materials: ["Brique", "Terrazzo", "Fonte"],
+      summary: "Trois rotondes imbriqu\xE9es \u2014 chaude, ti\xE8de, froide \u2014 qui r\xE9tablissent une tradition de bain public sur un terrain qui accueille des bains depuis 1889.",
+      story: [
+        "Trois cercles de tailles diff\xE9rentes, tangents l\u2019un \xE0 l\u2019autre, chacun avec sa temp\xE9rature et son caract\xE8re acoustique. La salle chaude est petite et bruyante d\u2019eau ; la froide est vaste et silencieuse ; la ti\xE8de, entre les deux, est celle o\xF9 l\u2019on parle.",
+        "La brique vient de l\u2019aile d\xE9molie des bains d\u2019origine, nettoy\xE9e \xE0 la main et pos\xE9e dans le m\xEAme appareil. Environ un tiers du b\xE2timent est, mat\xE9riellement, le b\xE2timent qui se trouvait l\xE0 avant."
+      ],
+      highlights: [
+        "Trois rotondes tangentes de 9, 14 et 21 m",
+        "31 % de la brique provient du b\xE2timent de 1889",
+        "Tous les bassins sont de plain-pied et accessibles en fauteuil"
+      ],
+      awards: ["Prix europ\xE9en de l\u2019intervention patrimoniale, 2019"]
+    },
+    "silo-sonata": {
+      title: "Sonate des silos",
+      subtitle: "Huit silos \xE0 grain, une salle de concert",
+      location: "Anvers, Belgique",
+      client: "Port of Antwerp Cultural Trust",
+      materials: ["B\xE9ton arm\xE9", "Acier Corten", "Fr\xEAne"],
+      summary: "Un terminal c\xE9r\xE9alier d\xE9saffect\xE9 creus\xE9 en salle de concert de 900 places, qui conserve les huit cylindres des silos comme la salle elle-m\xEAme.",
+      story: [
+        "Les huit cylindres ont \xE9t\xE9 vid\xE9s plut\xF4t que d\xE9molis. Leurs parois sont devenues les murs de la salle ; les vides entre eux, des foyers, des bars et des cages d\u2019escalier. Seuls deux \xE9l\xE9ments structurels neufs ont \xE9t\xE9 ajout\xE9s, tous deux circulaires.",
+        "Le programme acoustique demandait une bo\xEEte \xE0 chaussures. Nous avons livr\xE9 huit cylindres et beaucoup d\u2019argumentation ; apr\xE8s la premi\xE8re r\xE9p\xE9tition, l\u2019orchestre a demand\xE9 qu\u2019on laisse le b\xE9ton non peint. Il l\u2019est rest\xE9."
+      ],
+      highlights: [
+        "8 cylindres conserv\xE9s ; 0 d\xE9moli",
+        "Structure neuve limit\xE9e \xE0 deux noyaux circulaires",
+        "Temps de r\xE9verb\xE9ration de 2,1 s, mesur\xE9, sans amplification"
+      ],
+      awards: [
+        "Prix flamand de la r\xE9affectation, 2021",
+        "Prix de l\u2019acoustique des salles de concert, 2021"
+      ]
+    },
+    "sunroom-for-two": {
+      title: "La Chambre du soleil",
+      subtitle: "Une pi\xE8ce de 34 m\xB2 qui suit le soleil",
+      location: "Copenhague, Danemark",
+      client: "Priv\xE9",
+      materials: ["Bois lamell\xE9-coll\xE9", "Isolation de lin", "Enduit d\u2019argile"],
+      summary: "Un atelier de jardin pour deux illustrateurs : une pi\xE8ce ronde, un bureau courbe et une fen\xEAtre qui suit l\u2019apr\xE8s-midi.",
+      story: [
+        "Une seule pi\xE8ce ronde au fond d\u2019un jardin, 6,6 m de diam\xE8tre, avec un bureau courbe qui longe le mur sur 4 m. La toiture est un c\xF4ne de lamell\xE9-coll\xE9 qui se soul\xE8ve de 30 cm en son centre \u2014 assez pour tirer l\u2019air chaud vers une couronne de petites ouvertures.",
+        "Le chantier a commenc\xE9 en mars et doit s\u2019achever avant l\u2019hiver. Les clients ont demand\xE9, raisonnablement, que le bureau soit termin\xE9 en premier."
+      ],
+      highlights: [
+        "Une pi\xE8ce de 6,6 m de diam\xE8tre, sans angle",
+        "Bureau courbe de 4 m en une seule pi\xE8ce lamell\xE9e-coll\xE9e",
+        "Murs en lin enduit d\u2019argile, respirants et r\xE9parables"
+      ],
+      awards: []
+    }
+  },
+  journal: [
+    {
+      slug: "against-the-right-angle",
+      title: "Contre l\u2019angle droit",
+      body: [
+        "Un angle droit n\u2019est pas neutre. C\u2019est une d\xE9cision sur la fa\xE7on dont quelqu\u2019un va se d\xE9placer, sur l\u2019endroit o\xF9 il s\u2019arr\xEAtera, sur ce qu\u2019il pourra voir sans tourner la t\xEAte. Nous en construisons des millions, puis nous nous demandons pourquoi les b\xE2timents ressemblent \xE0 de la paperasse.",
+        "Les courbes ne sont pas automatiquement plus douces. Une courbe sans raison n\u2019est qu\u2019un angle droit mieux \xE9lev\xE9. Le test que j\u2019utilise est simple : la courbe dit-elle quelque chose du terrain, de la lumi\xE8re, ou de la mani\xE8re dont on marchera ? Sinon, redressez-la.",
+        "Ce contre quoi je suis, au fond, ce n\u2019est pas l\u2019angle, c\u2019est l\u2019\xE9vidence. L\u2019angle devrait avoir \xE0 se d\xE9fendre, comme une courbe."
+      ]
+    },
+    {
+      slug: "nine-arcs-nine-depths",
+      title: "Neuf arcs, neuf profondeurs",
+      body: [
+        "La maison de th\xE9 m\u2019a appris qu\u2019une forme r\xE9p\xE9t\xE9e n\u2019est int\xE9ressante que r\xE9p\xE9t\xE9e imparfaitement. Neuf arcs identiques auraient \xE9t\xE9 un diagramme. Neuf arcs \xE0 neuf profondeurs sont devenus une pi\xE8ce.",
+        "Nous avons construit trois maquettes grandeur r\xE9elle \xE0 l\u2019atelier et nous nous sommes assis dans chacune un apr\xE8s-midi. Les \xE9carts allaient de 8 \xE0 30 cm. Tout le monde les distinguait imm\xE9diatement, et personne ne savait dire pourquoi. C\u2019est \xE0 cette \xE9chelle qu\u2019on habite vraiment un b\xE2timent."
+      ]
+    },
+    {
+      slug: "what-the-silo-kept",
+      title: "Ce que le silo a gard\xE9",
+      body: [
+        "La r\xE9affectation se raconte d\u2019ordinaire comme une \xE9conomie. C\u2019est aussi une n\xE9gociation avec un b\xE2timent qui a des opinions. Les silos avaient des parois de 400 mm et aucune fen\xEAtre, et toutes nos premi\xE8res esquisses cherchaient \xE0 les adoucir.",
+        "L\u2019orchestre a tranch\xE9. Ils sont entr\xE9s dans les cylindres vides, ont chant\xE9 un accord, et nous ont demand\xE9 de laisser le b\xE9ton tranquille. La salle finale est \xE0 71 % de mati\xE8re d\u2019origine en volume, et les parties que nous avons ajout\xE9es sont les choses les plus discr\xE8tes de la pi\xE8ce."
+      ]
+    },
+    {
+      slug: "notes-on-a-round-house",
+      title: "Notes sur une maison ronde",
+      body: [
+        "Tout le monde vous pr\xE9vient au sujet des meubles. Oui, une pi\xE8ce ronde est ingrate pour un buffet. Mais une pi\xE8ce ronde est g\xE9n\xE9reuse avec une table, un lit, une chaise et quelqu\u2019un qui lit, c\u2019est-\xE0-dire l\u2019essentiel de ce \xE0 quoi sert une maison.",
+        "La vraie difficult\xE9, c\u2019est la porte. Dans une courbe, il faut convaincre un chambranle d\u2019\xEAtre droit, ou \xE9paissir tout le mur pour le recevoir. \xC0 Casa Curva, nous avons \xE9paissi le mur et transform\xE9 les tableaux en bancs."
+      ]
+    }
+  ]
+};
+
+// src/i18n/en.ts
+var en = {
+  site: { name: "Atelier Ronde", tagline: "Mirea Solano \xB7 architect" },
+  a11y: {
+    skip: "Skip to content",
+    mainNav: "Main",
+    langNav: "Language",
+    brandHome: "Atelier Ronde \u2014 home",
+    themeToDark: "Switch to dark theme",
+    themeToLight: "Switch to light theme",
+    breadcrumb: "Breadcrumb",
+    moreProjects: "More projects",
+    filterGroup: "Filter by building type",
+    filterForm: "Filter projects",
+    currentLanguage: "Current language"
+  },
+  nav: { work: "Work", studio: "Studio", journal: "Journal", contact: "Contact" },
+  footer: {
+    note: "A small studio for buildings that curve. Founded 2011 in Lisbon, working across Europe, North Africa and Japan.",
+    studioHeading: "Studio",
+    workLink: "Work",
+    aboutLink: "About the studio",
+    journalLink: "Journal",
+    enquiries: "Enquiries",
+    contactHeading: "Contact",
+    address: "Rua da Curva 14, 1200-109 Lisboa",
+    legal: (year) => `\xA9 ${year} Atelier Ronde. Demonstration site \u2014 projects, clients and awards are fictional.`,
+    backToTop: "Back to top"
+  },
+  home: {
+    eyebrow: "Lisbon \xB7 practising since 2011",
+    titleBefore: "Buildings that ",
+    titleEm: "curve",
+    titleAfter: " toward the people in them.",
+    lede: "Atelier Ronde is the studio of architect Mirea Solano. We draw rooms as circles, arcs and continuous walls \u2014 not because corners are wrong, but because a curve can hold a courtyard, a tree, or a conversation in a way a square rarely does.",
+    ctaWork: "See the work",
+    ctaContact: "Start a conversation",
+    stats: {
+      built: "Built",
+      builtValue: (n) => `${n} projects`,
+      boards: "On the boards",
+      boardsValue: (n) => `${n} in progress`,
+      countries: "Countries",
+      drawn: "Drawn",
+      drawnValue: (total) => `${total} m\xB2`
+    },
+    selected: {
+      eyebrow: "Selected work",
+      title: "Three rooms worth the walk",
+      lede: "Each project below is drawn from the same starting question: what shape does this site, this light, and these people actually want?",
+      all: (n) => `All ${n} projects`
+    },
+    approach: {
+      eyebrow: "Approach",
+      title: "Three habits of the studio",
+      principles: [
+        {
+          title: "The site draws first",
+          body: "We begin with the tree, the slope, the prevailing wind, the neighbour's window. The plan is a response, not a template \u2014 which is why no two of our buildings share an outline."
+        },
+        {
+          title: "Curves must earn themselves",
+          body: "A curve that explains nothing is a square with better manners. Every arc in our work can be traced to light, movement, acoustics or structure \u2014 and we will happily draw a straight wall when it is the honest answer."
+        },
+        {
+          title: "Build with what is already there",
+          body: "Rammed earth from the excavation, brick from the demolished wing, eight silos left standing. Reuse is not a constraint we tolerate; it is usually the best idea in the building."
+        }
+      ]
+    },
+    quote: "A round room is generous with a table, a bed, a chair and a person reading \u2014 which is most of what a house is for.",
+    quoteFooter: "Mirea Solano, from the journal",
+    journal: {
+      eyebrow: "Journal",
+      title: "Notes from the drawing board",
+      readMinutes: (n) => `${n} min read`,
+      readAll: "Read the journal"
+    },
+    cta: {
+      title: "Have a site with an awkward corner?",
+      lede: "That is usually where the best room is. Tell us about it \u2014 we reply to every enquiry within a week.",
+      button: "Write to the studio"
+    },
+    planLabel: (title) => `Generated plan drawing of ${title}`
+  },
+  projects: {
+    eyebrow: "Work",
+    title: "Every building, and the shape it argued for",
+    lede: (total) => `${total} projects from 2018 to now. Filter by kind of building, or search for a place, a material or a word you are curious about.`,
+    searchLabel: "Search projects",
+    searchPlaceholder: "Oaxaca, timber, courtyard\u2026",
+    searchButton: "Search",
+    sortLabel: "Sort by",
+    apply: "Apply",
+    allTypes: "All types",
+    showingPrefix: "Showing ",
+    showingMiddle: (total) => ` of ${total} projects`,
+    showingFor: (q) => ` for \u201C${q}\u201D`,
+    showingIn: (type) => ` in ${type}`,
+    noneFor: (q) => `No projects match \u201C${q}\u201D.`,
+    noneFilters: "No projects match these filters.",
+    emptyTitle: "Nothing curved quite like that \u2014 yet.",
+    emptyBody: "Try a broader search, or clear the filters and browse everything.",
+    clearFilters: "Clear filters",
+    cardLabel: (title) => `Plan of ${title}`
+  },
+  project: {
+    facts: {
+      client: "Client",
+      location: "Location",
+      year: "Year",
+      status: "Status",
+      area: "Area",
+      materials: "Materials",
+      awards: "Recognition"
+    },
+    asideTitle: "What the drawings had to solve",
+    previous: "Previous",
+    next: "Next",
+    moreEyebrow: "More in this vein",
+    moreTitle: (type) => `Other ${type.toLowerCase()} work`,
+    caption: (title, year) => `Generated plan drawing \u2014 ${title}, ${year}. Not to scale.`,
+    planLabel: (title) => `Plan drawing of ${title}`
+  },
+  studio: {
+    eyebrow: "Studio",
+    title: "A small studio, drawn in circles",
+    lede: "Six people \u2014 five in Lisbon, one in Kyoto \u2014 and a rule we have kept since 2011: never take on more projects than we can draw by hand first.",
+    portraitCaption: "Mirea Solano \xB7 founder",
+    bioHeading: "Mirea Solano",
+    bio: [
+      "I trained as an architect in Barcelona and as a cabinetmaker in Girona, in that order, which is probably why I think about buildings at the scale of a hand. For eleven years I worked on rectangular buildings for rectangular briefs and was quietly unhappy about it.",
+      "Atelier Ronde began with a small commission nobody else wanted: a garden room wrapped around a lemon tree. The tree refused to move, so the room curved. Everything since has started from a similar refusal \u2014 a slope, a silo, nine views, twelve rooms that cannot be equal.",
+      "I am interested in buildings that are generous rather than impressive: rooms where people linger, where the acoustics forgive a loud conversation, where the material can be repaired by hand in fifty years. Most of our work is decided in section and in the joinery drawings, not in the render."
+    ],
+    signoff: "\u2014 Mirea, Lisbon, 2025",
+    historyEyebrow: "History",
+    historyTitle: "Fourteen years, briefly",
+    timeline: [
+      { year: "2011", text: "Studio founded in a two-room office above a bakery in Alfama, Lisbon." },
+      { year: "2015", text: "First civic commission: a reading room for a parish library, drawn as a single curve." },
+      { year: "2018", text: "Rotunda Bathhouse opens in Budapest; the studio grows to six people." },
+      { year: "2021", text: "Paviljoen Rond is assembled in eleven days without a tower crane." },
+      { year: "2023", text: "Casa Curva completes; the studio stops accepting more than four projects a year." },
+      { year: "2025", text: "Sunroom for Two enters construction \u2014 the smallest building we have drawn." }
+    ],
+    peopleEyebrow: "People",
+    peopleTitle: "Who draws what",
+    people: [
+      { name: "Mirea Solano", role: "Founder, architect \xB7 Lisbon" },
+      { name: "Tom\xE1s Beir\xE3o", role: "Associate, structures \xB7 Lisbon" },
+      { name: "Ilse Vandenberg", role: "Associate, adaptive reuse \xB7 Lisbon" },
+      { name: "Noor Haddad", role: "Studio lead, drawings and models \xB7 Lisbon" },
+      { name: "Rui Palma", role: "Studio manager \xB7 Lisbon" },
+      { name: "Kenji Aoki", role: "Craft and detailing \xB7 Kyoto" }
+    ],
+    workWith: "Work with the studio",
+    numbersEyebrow: "The studio in numbers",
+    numbersTitle: "What we can actually claim",
+    numbers: {
+      projects: "Projects in this portfolio",
+      completed: "Completed and in use",
+      people: "People in the studio",
+      perYear: "Projects taken per year"
+    },
+    fineprint: "Figures count the work published on this site only; nothing is estimated.",
+    portraitLabel: "Abstract circular drawing used as the studio portrait"
+  },
+  journal: {
+    eyebrow: "Journal",
+    title: "Notes from the drawing board",
+    lede: "Short essays on curves, craft and the arguments a building makes for itself.",
+    readMinutes: (n) => `${n} min read`,
+    ctaTitle: "Prefer to talk it through?",
+    ctaLede: "We answer letters, and we answer them properly.",
+    ctaButton: "Write to the studio"
+  },
+  contact: {
+    eyebrow: "Enquiries",
+    title: "Tell us about the site",
+    lede: "The more specific you are \u2014 a slope, a tree, a room that has never worked \u2014 the better we can answer. We reply to every enquiry within a week, including the ones we cannot take on.",
+    fields: {
+      name: "Name",
+      email: "Email",
+      organisation: "Organisation",
+      projectType: "Kind of project",
+      budget: "Budget",
+      message: "About the project",
+      consent: "Permission to reply"
+    },
+    optional: "(optional)",
+    chooseOne: "Choose one\u2026",
+    budgetUndefined: "Rather not say yet",
+    consentLabel: "I agree that Atelier Ronde may reply to me by email about this enquiry.",
+    messageCount: (n) => `${n} / 2000 characters`,
+    submit: "Send enquiry",
+    fineprint: "We store your enquiry to answer it, and nothing else. No newsletter, no tracking.",
+    asideDirect: "Or write directly",
+    asideHours: "Studio hours",
+    asideHoursText: "Monday to Thursday, 09:00 \u2013 18:00 WET. Visits by appointment; the model shelf is worth it.",
+    asideNext: "What happens next",
+    steps: [
+      "We read it and reply within a week.",
+      "If it fits, a call and a site visit \u2014 no fee.",
+      "If it does not, we say so and suggest someone better placed."
+    ],
+    errorSummaryForm: "Your enquiry was not sent",
+    errorSummaryFields: (n) => `Please check ${n} ${n === 1 ? "field" : "fields"}`,
+    thankYouTitle: "Thank you \u2014 your enquiry is with us",
+    thankYouLede: (reference) => `Reference ${reference}. We reply to every enquiry within a week, usually sooner. If you need to add anything, reply to the confirmation email or quote the reference above.`,
+    thankYouCta: "Look at the work meanwhile",
+    thankYouBack: "Back to the studio",
+    projectTypes: {
+      house: "New house",
+      renovation: "Renovation",
+      reuse: "Adaptive reuse",
+      civic: "Civic or cultural",
+      hospitality: "Hospitality",
+      competition: "Competition or research"
+    },
+    budgets: {
+      under100: "Under \u20AC100k",
+      "100to250": "\u20AC100k \u2013 \u20AC250k",
+      "250to750": "\u20AC250k \u2013 \u20AC750k",
+      over750: "\u20AC750k and above",
+      undefined: "Not yet defined"
+    },
+    honeypotLabel: "Leave this field empty"
+  },
+  form: {
+    errors: {
+      name: "Please give your name \u2014 at least 2 characters.",
+      nameLong: "That name is longer than 80 characters.",
+      email: "That email address does not look right.",
+      emailMissing: "Please give an email address.",
+      organisation: "Please keep the organisation name under 120 characters.",
+      projectType: "Please choose the kind of project.",
+      message: "A few more words, please \u2014 at least 20 characters.",
+      messageLong: "Please keep the message under 2000 characters.",
+      consent: "Please confirm we may reply to you.",
+      expired: "This form has expired. Please send your enquiry again \u2014 the text below is kept.",
+      tooMany: (minutes) => `Too many enquiries from this connection. Please try again in ${minutes} minutes.`,
+      rateLimited: (minutes) => `The studio has received several enquiries from this connection. Please try again in ${minutes} minutes, or email studio@atelier-ronde.example directly.`,
+      bodyTooLarge: "That message was too long to send. Please keep it under 2000 characters.",
+      badBody: "The form could not be read. Please try again."
+    }
+  },
+  errors: {
+    notFoundTitle: "This page has no floor plan",
+    notFoundLede: "The address you asked for is not part of the building. It may have been renamed, or the drawing may never have existed.",
+    notFoundCta: "Browse the projects",
+    serverTitle: "Something went wrong at our end",
+    serverLede: "The page could not be drawn just now. Nothing you sent has been lost if you were submitting the enquiry form \u2014 please try again, or write to studio@atelier-ronde.example.",
+    serverCta: "Back to the studio",
+    serverSecondary: "Write to us instead",
+    backHome: "Back to the studio"
+  },
+  typologies: {
+    residential: "Residential",
+    cultural: "Cultural",
+    civic: "Civic",
+    hospitality: "Hospitality",
+    reuse: "Adaptive reuse"
+  },
+  statuses: {
+    completed: "Completed",
+    inProgress: "In construction"
+  },
+  sorts: {
+    "year-desc": "Newest first",
+    "year-asc": "Oldest first",
+    "area-desc": "Largest first",
+    "area-asc": "Smallest first",
+    "title-asc": "A\u2013Z"
+  },
+  meta: {
+    home: {
+      title: "Atelier Ronde",
+      description: "Atelier Ronde is the Lisbon studio of architect Mirea Solano \u2014 buildings drawn as circles, arcs and continuous walls."
+    },
+    projects: { title: "Work", description: "Selected projects by Atelier Ronde." },
+    project: (title, summary) => ({ title, description: summary }),
+    studio: {
+      title: "Studio",
+      description: "Mirea Solano and five colleagues in Lisbon: a small studio for buildings that curve."
+    },
+    journal: {
+      title: "Journal",
+      description: "Short essays on curves, craft and the arguments a building makes for itself."
+    },
+    contact: {
+      title: "Enquiries",
+      description: "Write to Atelier Ronde about a site, a brief or a room that has never worked."
+    },
+    thankYou: { title: "Thank you", description: "Your enquiry is with the studio." },
+    notFound: { title: "Page not found", description: "That page does not exist." },
+    serverError: { title: "Server error", description: "Something went wrong." },
+    expired: { title: "Form expired", description: "Please resend your enquiry." },
+    invalid: { title: "Please check the form", description: "Some details need attention." },
+    notSent: { title: "Enquiry not sent", description: "Please check the form." },
+    tooMany: { title: "Too many enquiries", description: "Please wait before trying again." }
+  }
+};
+
+// src/i18n/en-content.ts
+var enContent = {
+  projects: {
+    "casa-curva": {
+      title: "Casa Curva",
+      subtitle: "A house that holds its garden like a cupped hand",
+      location: "Oaxaca, Mexico",
+      client: "Private",
+      materials: ["Rammed earth", "Lime plaster", "Reclaimed pine"],
+      summary: "A single-storey house drawn as one continuous curve around a courtyard, so that every room opens twice: to the shade and to the sun.",
+      story: [
+        "The brief was a familiar one \u2014 a house for two people and a great many books \u2014 but the site asked for something else. It sat on a slope with an old jacaranda at its centre, and a rectangular plan would have meant either cutting the tree down or building a corridor beside it. So the house became a crescent, and the tree became the middle of the plan.",
+        "Walls are rammed earth lifted from the excavation, mixed with a little lime and left unsealed, so the rooms change colour slightly with the season. Nothing in the house meets at a right angle except the bookshelves, which the clients insisted on and which, in the end, look pleasantly stubborn against all that curvature."
+      ],
+      highlights: [
+        "One continuous wall of rammed earth, 41 m long, cast in nine lifts",
+        "Every room opens onto the courtyard and to an outer garden",
+        "No corridor: circulation is the widest part of the curve"
+      ],
+      awards: ["Regional Earth Building Prize, 2024"]
+    },
+    "paviljoen-rond": {
+      title: "Paviljoen Rond",
+      subtitle: "A reading pavilion with no corners to sit in",
+      location: "Rotterdam, Netherlands",
+      client: "Dockyard Reading Rooms Foundation",
+      materials: ["Cross-laminated timber", "Cast glass", "Cork"],
+      summary: "A circular public reading room in a former dockyard, built as a single ring of timber ribs with a glazed oculus at its centre.",
+      story: [
+        "The pavilion is a ring, 22 m across, with a 6 m opening at the top. On a grey day the light arrives as a soft cylinder; on a bright one it moves across the floor like a slow clock. The timber ribs were cut from a single spruce felled in the city forest and assembled in eleven days without a crane large enough to need a permit.",
+        "Seating follows the wall in a long, unbroken bench. There is no obvious place to sit alone, and that was deliberate: the librarians wanted a room where reading in public felt companionable rather than exposed."
+      ],
+      highlights: [
+        "38 timber ribs, each a different length, cut from one tree",
+        "Acoustics tuned with a cork ceiling that absorbs the middle register",
+        "Disassembles into 6 lorry loads \u2014 the lease is only 20 years"
+      ],
+      awards: ["Dutch Timber Award, 2022 \u2014 commendation"]
+    },
+    "teahouse-of-nine-arcs": {
+      title: "Teahouse of Nine Arcs",
+      subtitle: "Nine openings, one room, four seasons",
+      location: "Kyoto, Japan",
+      client: "Private tea school",
+      materials: ["Hinoki cypress", "Washi", "River stone"],
+      summary: "A tea room whose walls are nine shallow arcs, each framing a different part of the garden and each closing with a paper screen.",
+      story: [
+        "Nine arcs, nine views. The room is small enough that the arcs read as a single scalloped enclosure rather than as nine separate windows, but each one is set at a different depth, so the garden arrives in nine slightly different shades of green.",
+        "The floor is a single slab of river stone, worn where people step. We spent a season deciding the height of the sill \u2014 42 cm in the end \u2014 because it is the height at which a seated guest sees the moss but not the fence."
+      ],
+      highlights: [
+        "Nine arcs at nine depths, from 12 cm to 40 cm",
+        "Paper screens close the room without sealing it",
+        "Built by three carpenters over one winter"
+      ],
+      awards: ["Kansai Craft in Architecture Prize, 2020"]
+    },
+    "cupula-library": {
+      title: "C\xFApula Library",
+      subtitle: "A civic room with a dome you can hear",
+      location: "Lisbon, Portugal",
+      client: "C\xE2mara Municipal de Lisboa",
+      materials: ["Limecrete", "Azulejo", "Oak"],
+      summary: "A neighbourhood library organised around a shallow dome, with reading terraces spiralling up its inner surface.",
+      story: [
+        "The dome is 31 m across and only 4 m deep \u2014 shallow enough that it reads as a lifted ceiling rather than a monument. Its underside carries a limecrete acoustic lining pressed with a pattern taken from the tiles of the building next door, which is 200 years older and considerably more famous.",
+        "Terraces climb the inside of the dome in a single spiral. You can hear a page turn three terraces above you, which the librarians warned us about and then, after a month, asked us not to change."
+      ],
+      highlights: [
+        "31 m limecrete dome, 4 m deep, cast in place on a temporary earth former",
+        "Reading terraces spiral 3.5 turns to the lantern",
+        "Passive cooling: the dome draws air through ground pipes"
+      ],
+      awards: ["Iberian Civic Architecture Prize, 2023"]
+    },
+    "the-clay-ring": {
+      title: "The Clay Ring",
+      subtitle: "Twelve rooms around a water court",
+      location: "Marrakech, Morocco",
+      client: "Riad N\u016Br (private operator)",
+      materials: ["Pis\xE9", "Tadelakt", "Zellige"],
+      summary: "A small guesthouse built as a ring of twelve curved rooms around a shallow water court, cooled by evaporation and shade.",
+      story: [
+        "Twelve rooms, no corridors, no doors facing each other. Each room is a segment of a ring and each is a slightly different shape, because a ring divided into twelve equal parts still produces twelve unequal rooms \u2014 a fact we chose to enjoy rather than correct.",
+        "The court holds 20 cm of water. Between April and October it drops the temperature of the surrounding rooms by four degrees without a single mechanical part. In winter it is drained and becomes the quietest place in the building."
+      ],
+      highlights: [
+        "Twelve rooms, twelve different plans, one ring",
+        "Evaporative court cools the ring by ~4 \xB0C in summer",
+        "Pis\xE9 walls, 60 cm thick, made from the site soil"
+      ],
+      awards: ["North Africa Hospitality Design Award, 2025"]
+    },
+    "rotunda-bathhouse": {
+      title: "Rotunda Bathhouse",
+      subtitle: "A public bath built from three circles",
+      location: "Budapest, Hungary",
+      client: "City of Budapest",
+      materials: ["Brick", "Terrazzo", "Cast iron"],
+      summary: "Three interlocking rotundas \u2014 hot, warm, cold \u2014 restoring a public bathing tradition on a site that had held a bath since 1889.",
+      story: [
+        "Three circles of different sizes, tangent to one another, each with its own temperature and its own acoustic character. The hot room is small and loud with water; the cold room is large and quiet; the warm room in between is where people talk.",
+        "The brick was salvaged from the demolished wing of the original bath, cleaned by hand, and laid in the same bond. Roughly a third of the building is, materially, the building that stood there before."
+      ],
+      highlights: [
+        "Three tangent rotundas of 9 m, 14 m and 21 m",
+        "31 % of the brickwork is reclaimed from the 1889 building",
+        "All pools are step-free and reachable by wheelchair"
+      ],
+      awards: ["European Heritage Intervention Award, 2019"]
+    },
+    "silo-sonata": {
+      title: "Silo Sonata",
+      subtitle: "Eight grain silos, one concert hall",
+      location: "Antwerp, Belgium",
+      client: "Port of Antwerp Cultural Trust",
+      materials: ["Reinforced concrete", "Weathering steel", "Ash"],
+      summary: "A disused grain terminal hollowed into a 900-seat concert hall, keeping the eight silo drums as the room itself.",
+      story: [
+        "The eight drums were emptied rather than demolished. Their walls became the walls of the hall; the gaps between them became foyers, bars and stairwells. Only two new structural elements were added, both circular.",
+        "The acoustic brief asked for a shoebox. We gave them eight cylinders and a great deal of persuasion, and after the first rehearsal the orchestra asked whether the drums could be left unpainted. They were."
+      ],
+      highlights: [
+        "8 silo drums retained; 0 demolished",
+        "New structure limited to two circular cores",
+        "Reverberation time 2.1 s, measured, unamplified"
+      ],
+      awards: ["Flemish Adaptive Reuse Prize, 2021", "Concert Hall Acoustics Award, 2021"]
+    },
+    "sunroom-for-two": {
+      title: "Sunroom for Two",
+      subtitle: "A 34 m\xB2 room that follows the sun",
+      location: "Copenhagen, Denmark",
+      client: "Private",
+      materials: ["Glulam", "Flax insulation", "Clay render"],
+      summary: "A garden studio for a pair of illustrators: one round room, one curved desk, and a window that tracks the afternoon.",
+      story: [
+        "A single round room in a back garden, 6.6 m across, with a curved desk that follows the wall for 4 m. The roof is a shallow cone of glulam that lifts 30 cm at its centre, which is enough to pull warm air up and out through a ring of small openings.",
+        "Construction began in March and is due to finish before the winter. The clients have asked, reasonably, for the desk to be finished first."
+      ],
+      highlights: [
+        "One room, 6.6 m across, no corners",
+        "4 m curved desk in a single glue-laminated piece",
+        "Clay-rendered flax walls, breathable and repairable"
+      ],
+      awards: []
+    }
+  },
+  journal: [
+    {
+      slug: "against-the-right-angle",
+      title: "Against the right angle",
+      body: [
+        "A right angle is not neutral. It is a decision about how a person will move, where they will stop, and what they will be able to see without turning their head. We build millions of them and then wonder why buildings feel like paperwork.",
+        "Curves are not automatically kinder. A curve that has no reason is just a right angle with better manners. The test I use is simple: does the curve tell you something about the site, the light, or the way someone will walk? If not, straighten it.",
+        "What I am against, in the end, is not the angle but the assumption. The angle should have to argue for itself, the way a curve does."
+      ]
+    },
+    {
+      slug: "nine-arcs-nine-depths",
+      title: "Nine arcs, nine depths",
+      body: [
+        "The teahouse taught me that a repeated shape is only interesting if it is repeated imperfectly. Nine identical arcs would have been a diagram. Nine arcs at nine depths became a room.",
+        "We built three full-size mock-ups in the workshop and sat in each one for an afternoon. The differences between them were between 8 and 30 cm. Everyone could tell them apart immediately, and nobody could say why. That is the scale at which buildings are actually experienced."
+      ]
+    },
+    {
+      slug: "what-the-silo-kept",
+      title: "What the silo kept",
+      body: [
+        "Adaptive reuse is usually described as a saving. It is also a negotiation with a building that has opinions. The silos had walls 400 mm thick and no windows, and every one of our early schemes tried to soften them.",
+        "The orchestra settled it. They stood in the empty drums, sang a chord, and asked us to leave the concrete alone. The final hall is 71 % original fabric by volume, and the parts we added are the quietest things in the room."
+      ]
+    },
+    {
+      slug: "notes-on-a-round-house",
+      title: "Notes on a round house",
+      body: [
+        "Everyone warns you about furniture. Yes, a round room is awkward for a sideboard. But a round room is generous with a table, a bed, a chair and a person reading, which is most of what a house is for.",
+        "The real difficulty is the door. In a curve, a door frame has to be persuaded to be straight, or the whole wall has to thicken to receive it. At Casa Curva we thickened the wall and made the reveals into seats."
+      ]
+    }
+  ]
+};
+
+// src/i18n/es.ts
+var es = {
+  site: { name: "Atelier Ronde", tagline: "Mirea Solano \xB7 arquitecta" },
+  a11y: {
+    skip: "Saltar al contenido",
+    mainNav: "Principal",
+    langNav: "Idioma",
+    brandHome: "Atelier Ronde \u2014 inicio",
+    themeToDark: "Cambiar al tema oscuro",
+    themeToLight: "Cambiar al tema claro",
+    breadcrumb: "Migas de pan",
+    moreProjects: "M\xE1s proyectos",
+    filterGroup: "Filtrar por tipo de edificio",
+    filterForm: "Filtrar proyectos",
+    currentLanguage: "Idioma actual"
+  },
+  nav: { work: "Proyectos", studio: "Estudio", journal: "Diario", contact: "Contacto" },
+  footer: {
+    note: "Un estudio peque\xF1o para edificios que se curvan. Fundado en 2011 en Lisboa, trabaja en Europa, el norte de \xC1frica y Jap\xF3n.",
+    studioHeading: "Estudio",
+    workLink: "Proyectos",
+    aboutLink: "Sobre el estudio",
+    journalLink: "Diario",
+    enquiries: "Consultas",
+    contactHeading: "Contacto",
+    address: "Rua da Curva 14, 1200-109 Lisboa",
+    legal: (year) => `\xA9 ${year} Atelier Ronde. Sitio de demostraci\xF3n: los proyectos, los clientes y los premios son ficticios.`,
+    backToTop: "Volver arriba"
+  },
+  home: {
+    eyebrow: "Lisboa \xB7 en activo desde 2011",
+    titleBefore: "Edificios que se ",
+    titleEm: "curvan",
+    titleAfter: " hacia quienes los habitan.",
+    lede: "Atelier Ronde es el estudio de la arquitecta Mirea Solano. Dibujamos las salas como c\xEDrculos, arcos y muros continuos: no porque las esquinas est\xE9n mal, sino porque una curva puede acoger un patio, un \xE1rbol o una conversaci\xF3n como rara vez lo hace un cuadrado.",
+    ctaWork: "Ver la obra",
+    ctaContact: "Empezar una conversaci\xF3n",
+    stats: {
+      built: "Construidos",
+      builtValue: (n) => `${n} proyectos`,
+      boards: "En la mesa de dibujo",
+      boardsValue: (n) => `${n} en curso`,
+      countries: "Pa\xEDses",
+      drawn: "Dibujados",
+      drawnValue: (total) => `${total} m\xB2`
+    },
+    selected: {
+      eyebrow: "Obra seleccionada",
+      title: "Tres salas que merecen el paseo",
+      lede: "Cada proyecto de esta selecci\xF3n parte de la misma pregunta inicial: \xBFqu\xE9 forma piden de verdad este lugar, esta luz y esta gente?",
+      all: (n) => `Los ${n} proyectos`
+    },
+    approach: {
+      eyebrow: "M\xE9todo",
+      title: "Tres costumbres del estudio",
+      principles: [
+        {
+          title: "El lugar dibuja primero",
+          body: "Empezamos por el \xE1rbol, la pendiente, el viento dominante, la ventana del vecino. El plano es una respuesta, no una plantilla: por eso ninguno de nuestros edificios comparte contorno."
+        },
+        {
+          title: "Una curva tiene que ganarse el sitio",
+          body: "Una curva que no explica nada es un cuadrado con mejores modales. Cada arco de nuestro trabajo se puede remontar a la luz, al movimiento, a la ac\xFAstica o a la estructura, y dibujamos encantados un muro recto cuando es la respuesta honesta."
+        },
+        {
+          title: "Construir con lo que ya est\xE1",
+          body: "Tierra apisonada de la excavaci\xF3n, ladrillo del ala demolida, ocho silos que se quedaron en pie. Reutilizar no es una limitaci\xF3n que toleramos: casi siempre es la mejor idea del edificio."
+        }
+      ]
+    },
+    quote: "Una sala redonda es generosa con una mesa, una cama, una silla y una persona leyendo, que es para lo que sirve casi toda una casa.",
+    quoteFooter: "Mirea Solano, en el diario",
+    journal: {
+      eyebrow: "Diario",
+      title: "Notas desde la mesa de dibujo",
+      readMinutes: (n) => `${n} min de lectura`,
+      readAll: "Leer el diario"
+    },
+    cta: {
+      title: "\xBFTiene un solar con una esquina inc\xF3moda?",
+      lede: "Ah\xED suele estar la mejor sala. Cu\xE9ntenoslo: respondemos a todas las consultas en una semana.",
+      button: "Escribir al estudio"
+    },
+    planLabel: (title) => `Plano generado de ${title}`
+  },
+  projects: {
+    eyebrow: "Obra",
+    title: "Cada edificio y la forma que defendi\xF3",
+    lede: (total) => `${total} proyectos desde 2018 hasta hoy. Filtre por tipo de edificio o busque un lugar, un material o una palabra que le intrigue.`,
+    searchLabel: "Buscar proyectos",
+    searchPlaceholder: "Oaxaca, madera, patio\u2026",
+    searchButton: "Buscar",
+    sortLabel: "Ordenar por",
+    apply: "Aplicar",
+    allTypes: "Todos los tipos",
+    showingPrefix: "Mostrando ",
+    showingMiddle: (total) => ` de ${total} proyectos`,
+    showingFor: (q) => ` para \xAB${q}\xBB`,
+    showingIn: (type) => ` en ${type}`,
+    noneFor: (q) => `Ning\xFAn proyecto coincide con \xAB${q}\xBB.`,
+    noneFilters: "Ning\xFAn proyecto coincide con estos filtros.",
+    emptyTitle: "Nada se ha curvado as\xED todav\xEDa.",
+    emptyBody: "Pruebe una b\xFAsqueda m\xE1s amplia o borre los filtros y v\xE9alo todo.",
+    clearFilters: "Borrar filtros",
+    cardLabel: (title) => `Plano de ${title}`
+  },
+  project: {
+    facts: {
+      client: "Cliente",
+      location: "Lugar",
+      year: "A\xF1o",
+      status: "Estado",
+      area: "Superficie",
+      materials: "Materiales",
+      awards: "Reconocimientos"
+    },
+    asideTitle: "Lo que los planos tuvieron que resolver",
+    previous: "Anterior",
+    next: "Siguiente",
+    moreEyebrow: "M\xE1s en esta l\xEDnea",
+    moreTitle: (type) => `Otros proyectos de ${type.toLowerCase()}`,
+    caption: (title, year) => `Plano generado: ${title}, ${year}. Sin escala.`,
+    planLabel: (title) => `Plano de ${title}`
+  },
+  studio: {
+    eyebrow: "Estudio",
+    title: "Un estudio peque\xF1o, dibujado en c\xEDrculos",
+    lede: "Seis personas \u2014cinco en Lisboa, una en Kioto\u2014 y una regla que mantenemos desde 2011: no aceptar m\xE1s proyectos de los que podamos dibujar a mano primero.",
+    portraitCaption: "Mirea Solano \xB7 fundadora",
+    bioHeading: "Mirea Solano",
+    bio: [
+      "Me form\xE9 como arquitecta en Barcelona y como ebanista en Girona, en ese orden, que es probablemente la raz\xF3n por la que pienso los edificios a la escala de una mano. Durante once a\xF1os trabaj\xE9 en edificios rectangulares para encargos rectangulares y no era feliz con ello, aunque apenas lo dijera.",
+      "Atelier Ronde empez\xF3 con un encargo peque\xF1o que nadie quer\xEDa: una sala de jard\xEDn enrollada alrededor de un limonero. El \xE1rbol se neg\xF3 a moverse, as\xED que la sala se curv\xF3. Todo lo que vino despu\xE9s ha partido de una negativa parecida: una pendiente, un silo, nueve vistas, doce habitaciones que no pueden ser iguales.",
+      "Me interesan los edificios generosos m\xE1s que los impresionantes: salas donde la gente se queda, donde la ac\xFAstica perdona una conversaci\xF3n alta, donde el material se puede reparar a mano dentro de cincuenta a\xF1os. Casi todo nuestro trabajo se decide en la secci\xF3n y en los planos de carpinter\xEDa, no en el render."
+    ],
+    signoff: "\u2014 Mirea, Lisboa, 2025",
+    historyEyebrow: "Historia",
+    historyTitle: "Catorce a\xF1os, en breve",
+    timeline: [
+      { year: "2011", text: "El estudio se funda en un despacho de dos salas sobre una panader\xEDa, en el Alfama de Lisboa." },
+      { year: "2015", text: "Primer encargo p\xFAblico: una sala de lectura para una biblioteca parroquial, dibujada como una sola curva." },
+      { year: "2018", text: "Abre los Ba\xF1os Rotonda en Budapest; el estudio crece hasta seis personas." },
+      { year: "2021", text: "El Paviljoen Rond se monta en once d\xEDas sin gr\xFAa torre." },
+      { year: "2023", text: "Termina Casa Curva; el estudio deja de aceptar m\xE1s de cuatro proyectos al a\xF1o." },
+      { year: "2025", text: "La habitaci\xF3n del sol entra en obra: el edificio m\xE1s peque\xF1o que hemos dibujado." }
+    ],
+    peopleEyebrow: "Equipo",
+    peopleTitle: "Qui\xE9n dibuja qu\xE9",
+    people: [
+      { name: "Mirea Solano", role: "Fundadora, arquitecta \xB7 Lisboa" },
+      { name: "Tom\xE1s Beir\xE3o", role: "Socio, estructuras \xB7 Lisboa" },
+      { name: "Ilse Vandenberg", role: "Socia, reutilizaci\xF3n \xB7 Lisboa" },
+      { name: "Noor Haddad", role: "Jefa de estudio, planos y maquetas \xB7 Lisboa" },
+      { name: "Rui Palma", role: "Director de estudio \xB7 Lisboa" },
+      { name: "Kenji Aoki", role: "Oficio y detalle \xB7 Kioto" }
+    ],
+    workWith: "Trabajar con el estudio",
+    numbersEyebrow: "El estudio en cifras",
+    numbersTitle: "Lo que podemos afirmar de verdad",
+    numbers: {
+      projects: "Proyectos en esta selecci\xF3n",
+      completed: "Terminados y en uso",
+      people: "Personas en el estudio",
+      perYear: "Proyectos aceptados al a\xF1o"
+    },
+    fineprint: "Las cifras cuentan solo la obra publicada en este sitio; nada est\xE1 estimado.",
+    portraitLabel: "Dibujo circular abstracto usado como retrato del estudio"
+  },
+  journal: {
+    eyebrow: "Diario",
+    title: "Notas desde la mesa de dibujo",
+    lede: "Ensayos breves sobre curvas, oficio y los argumentos que un edificio da a su favor.",
+    readMinutes: (n) => `${n} min de lectura`,
+    ctaTitle: "\xBFPrefiere hablarlo?",
+    ctaLede: "Contestamos las cartas, y las contestamos bien.",
+    ctaButton: "Escribir al estudio"
+  },
+  contact: {
+    eyebrow: "Consultas",
+    title: "Cu\xE9ntenos c\xF3mo es el lugar",
+    lede: "Cuanto m\xE1s concreto sea \u2014una pendiente, un \xE1rbol, una sala que nunca ha funcionado\u2014 mejor podremos responder. Respondemos a todas las consultas en una semana, tambi\xE9n a las que no podemos aceptar.",
+    fields: {
+      name: "Nombre",
+      email: "Correo electr\xF3nico",
+      organisation: "Organizaci\xF3n",
+      projectType: "Tipo de proyecto",
+      budget: "Presupuesto",
+      message: "Sobre el proyecto",
+      consent: "Permiso para responder"
+    },
+    optional: "(opcional)",
+    chooseOne: "Elija una opci\xF3n\u2026",
+    budgetUndefined: "Prefiero no decirlo todav\xEDa",
+    consentLabel: "Acepto que Atelier Ronde me responda por correo electr\xF3nico sobre esta consulta.",
+    messageCount: (n) => `${n} / 2000 caracteres`,
+    submit: "Enviar consulta",
+    fineprint: "Guardamos su consulta para responderla y nada m\xE1s. Sin bolet\xEDn, sin seguimiento.",
+    asideDirect: "O escriba directamente",
+    asideHours: "Horario del estudio",
+    asideHoursText: "De lunes a jueves, 09:00 \u2013 18:00 WET. Visitas con cita previa; la estanter\xEDa de maquetas merece la pena.",
+    asideNext: "Qu\xE9 ocurre despu\xE9s",
+    steps: [
+      "La leemos y respondemos en una semana.",
+      "Si encaja, una llamada y una visita al solar, sin honorarios.",
+      "Si no encaja, se lo decimos y le sugerimos a alguien mejor situado."
+    ],
+    errorSummaryForm: "Su consulta no se ha enviado",
+    errorSummaryFields: (n) => `Revise ${n} ${n === 1 ? "campo" : "campos"}`,
+    thankYouTitle: "Gracias: su consulta ya est\xE1 con nosotros",
+    thankYouLede: (reference) => `Referencia ${reference}. Respondemos a todas las consultas en una semana, normalmente antes. Si necesita a\xF1adir algo, responda al correo de confirmaci\xF3n o cite la referencia de arriba.`,
+    thankYouCta: "Mientras tanto, vea la obra",
+    thankYouBack: "Volver al estudio",
+    projectTypes: {
+      house: "Casa nueva",
+      renovation: "Reforma",
+      reuse: "Reutilizaci\xF3n adaptativa",
+      civic: "Equipamiento c\xEDvico o cultural",
+      hospitality: "Hotelero y restauraci\xF3n",
+      competition: "Concurso o investigaci\xF3n"
+    },
+    budgets: {
+      under100: "Menos de 100 k\u20AC",
+      "100to250": "100 k\u20AC \u2013 250 k\u20AC",
+      "250to750": "250 k\u20AC \u2013 750 k\u20AC",
+      over750: "750 k\u20AC o m\xE1s",
+      undefined: "Todav\xEDa no definido"
+    },
+    honeypotLabel: "Deje este campo vac\xEDo"
+  },
+  form: {
+    errors: {
+      name: "Escriba su nombre: al menos 2 caracteres.",
+      nameLong: "Ese nombre supera los 80 caracteres.",
+      email: "Esa direcci\xF3n de correo electr\xF3nico no parece correcta.",
+      emailMissing: "Escriba una direcci\xF3n de correo electr\xF3nico.",
+      organisation: "El nombre de la organizaci\xF3n no debe superar los 120 caracteres.",
+      projectType: "Elija el tipo de proyecto.",
+      message: "Unas palabras m\xE1s, por favor: al menos 20 caracteres.",
+      messageLong: "El mensaje no debe superar los 2000 caracteres.",
+      consent: "Confirme que podemos responderle.",
+      expired: "Este formulario ha caducado. Vuelva a enviar su consulta: el texto de abajo se conserva.",
+      tooMany: (minutes) => `Demasiadas consultas desde esta conexi\xF3n. Int\xE9ntelo de nuevo en ${minutes} minutos.`,
+      rateLimited: (minutes) => `El estudio ha recibido varias consultas desde esta conexi\xF3n. Int\xE9ntelo de nuevo en ${minutes} minutos o escriba directamente a studio@atelier-ronde.example.`,
+      bodyTooLarge: "El mensaje era demasiado largo para enviarlo. No supere los 2000 caracteres.",
+      badBody: "No se ha podido leer el formulario. Int\xE9ntelo de nuevo."
+    }
+  },
+  errors: {
+    notFoundTitle: "Esta p\xE1gina no tiene planta",
+    notFoundLede: "La direcci\xF3n que pide no forma parte del edificio. Puede que haya cambiado de nombre, o que el plano no existiera nunca.",
+    notFoundCta: "Ver los proyectos",
+    serverTitle: "Algo ha fallado en nuestro lado",
+    serverLede: "La p\xE1gina no se ha podido dibujar ahora mismo. Si estaba enviando el formulario, no se ha perdido nada: int\xE9ntelo otra vez o escriba a studio@atelier-ronde.example.",
+    serverCta: "Volver al estudio",
+    serverSecondary: "Escr\xEDbanos",
+    backHome: "Volver al estudio"
+  },
+  typologies: {
+    residential: "Residencial",
+    cultural: "Cultural",
+    civic: "C\xEDvico",
+    hospitality: "Hoteler\xEDa",
+    reuse: "Reutilizaci\xF3n adaptativa"
+  },
+  statuses: {
+    completed: "Terminado",
+    inProgress: "En obra"
+  },
+  sorts: {
+    "year-desc": "M\xE1s recientes primero",
+    "year-asc": "M\xE1s antiguos primero",
+    "area-desc": "Mayor superficie primero",
+    "area-asc": "Menor superficie primero",
+    "title-asc": "De la A a la Z"
+  },
+  meta: {
+    home: {
+      title: "Atelier Ronde",
+      description: "Atelier Ronde es el estudio lisboeta de la arquitecta Mirea Solano: edificios dibujados como c\xEDrculos, arcos y muros continuos."
+    },
+    projects: { title: "Proyectos", description: "Proyectos seleccionados de Atelier Ronde." },
+    project: (title, summary) => ({ title, description: summary }),
+    studio: {
+      title: "Estudio",
+      description: "Mirea Solano y cinco colegas en Lisboa: un estudio peque\xF1o para edificios que se curvan."
+    },
+    journal: {
+      title: "Diario",
+      description: "Ensayos breves sobre curvas, oficio y los argumentos que un edificio da a su favor."
+    },
+    contact: {
+      title: "Consultas",
+      description: "Escriba a Atelier Ronde sobre un solar, un encargo o una sala que nunca ha funcionado."
+    },
+    thankYou: { title: "Gracias", description: "Su consulta ya est\xE1 con el estudio." },
+    notFound: { title: "P\xE1gina no encontrada", description: "Esa p\xE1gina no existe." },
+    serverError: { title: "Error del servidor", description: "Algo ha fallado." },
+    expired: { title: "Formulario caducado", description: "Vuelva a enviar su consulta." },
+    invalid: { title: "Revise el formulario", description: "Algunos datos necesitan atenci\xF3n." },
+    notSent: { title: "Consulta no enviada", description: "Revise el formulario." },
+    tooMany: { title: "Demasiadas consultas", description: "Espere antes de intentarlo de nuevo." }
+  }
+};
+
+// src/i18n/es-content.ts
+var esContent = {
+  projects: {
+    "casa-curva": {
+      title: "Casa Curva",
+      subtitle: "Una casa que sostiene su jard\xEDn como una mano ahuecada",
+      location: "Oaxaca, M\xE9xico",
+      client: "Privado",
+      materials: ["Tierra apisonada", "Revoco de cal", "Pino recuperado"],
+      summary: "Una casa de una sola planta dibujada como una curva continua alrededor de un patio, de modo que cada sala se abre dos veces: a la sombra y al sol.",
+      story: [
+        "El encargo era de los habituales \u2014una casa para dos personas y muchos libros\u2014, pero el solar ped\xEDa otra cosa. Estaba en una pendiente con una jacaranda vieja en el centro, y un plano rectangular habr\xEDa obligado a talar el \xE1rbol o a construir un pasillo a su lado. As\xED que la casa se hizo media luna y el \xE1rbol pas\xF3 a ser el centro del plano.",
+        "Los muros son de tierra apisonada sacada de la excavaci\xF3n, mezclada con un poco de cal y dejada sin sellar, de modo que las salas cambian ligeramente de color con la estaci\xF3n. Nada en la casa se encuentra en \xE1ngulo recto salvo las estanter\xEDas, que los clientes exigieron y que, al final, quedan tercamente agradables contra tanta curva."
+      ],
+      highlights: [
+        "Un solo muro continuo de tierra apisonada, de 41 m, ejecutado en nueve tongadas",
+        "Todas las salas dan al patio y a un jard\xEDn exterior",
+        "Sin pasillo: la circulaci\xF3n es la parte m\xE1s ancha de la curva"
+      ],
+      awards: ["Premio Regional de Construcci\xF3n en Tierra, 2024"]
+    },
+    "paviljoen-rond": {
+      title: "Paviljoen Rond",
+      subtitle: "Un pabell\xF3n de lectura sin esquinas donde sentarse",
+      location: "R\xF3terdam, Pa\xEDses Bajos",
+      client: "Fundaci\xF3n Salas de Lectura del Astillero",
+      materials: ["Madera contralaminada", "Vidrio colado", "Corcho"],
+      summary: "Una sala p\xFAblica de lectura circular en un antiguo astillero, construida como un solo anillo de costillas de madera con un \xF3culo acristalado en el centro.",
+      story: [
+        "El pabell\xF3n es un anillo de 22 m de di\xE1metro con una abertura de 6 m en lo alto. En un d\xEDa gris la luz llega como un cilindro suave; en uno luminoso se desplaza por el suelo como un reloj lento. Las costillas de madera se cortaron de un \xFAnico abeto talado en el bosque municipal y se montaron en once d\xEDas sin necesidad de una gr\xFAa grande que exigiera licencia.",
+        "Los asientos siguen el muro en un banco largo y sin interrupciones. No hay un sitio evidente para sentarse a solas, y era deliberado: los bibliotecarios quer\xEDan una sala donde leer en p\xFAblico se sintiera acompa\xF1ado y no expuesto."
+      ],
+      highlights: [
+        "38 costillas de madera, cada una de una longitud distinta, cortadas de un solo \xE1rbol",
+        "Ac\xFAstica ajustada con un techo de corcho que absorbe el registro medio",
+        "Se desmonta en 6 cargas de cami\xF3n: el alquiler es de solo 20 a\xF1os"
+      ],
+      awards: ["Premio Holand\xE9s de la Madera, 2022 \u2014 menci\xF3n"]
+    },
+    "teahouse-of-nine-arcs": {
+      title: "Casa de t\xE9 de los nueve arcos",
+      subtitle: "Nueve aberturas, una sala, cuatro estaciones",
+      location: "Kioto, Jap\xF3n",
+      client: "Escuela de t\xE9 privada",
+      materials: ["Cipr\xE9s hinoki", "Papel washi", "Piedra de r\xEDo"],
+      summary: "Una sala de t\xE9 cuyos muros son nueve arcos poco profundos, cada uno enmarcando una parte distinta del jard\xEDn y cada uno cerrado con una pantalla de papel.",
+      story: [
+        "Nueve arcos, nueve vistas. La sala es lo bastante peque\xF1a para que los arcos se lean como un \xFAnico recinto festoneado y no como nueve ventanas separadas, pero cada uno est\xE1 a una profundidad distinta, as\xED que el jard\xEDn llega en nueve tonos de verde ligeramente diferentes.",
+        "El suelo es una sola losa de piedra de r\xEDo, gastada donde la gente pisa. Pasamos una estaci\xF3n entera decidiendo la altura del antepecho \u201442 cm al final\u2014 porque es la altura a la que un invitado sentado ve el musgo pero no la valla."
+      ],
+      highlights: [
+        "Nueve arcos a nueve profundidades, de 12 cm a 40 cm",
+        "Las pantallas de papel cierran la sala sin sellarla",
+        "Construida por tres carpinteros a lo largo de un invierno"
+      ],
+      awards: ["Premio Kansai de Artesan\xEDa en la Arquitectura, 2020"]
+    },
+    "cupula-library": {
+      title: "Biblioteca C\xFApula",
+      subtitle: "Una sala c\xEDvica con una c\xFApula que se oye",
+      location: "Lisboa, Portugal",
+      client: "Ayuntamiento de Lisboa",
+      materials: ["Hormig\xF3n de cal", "Azulejer\xEDa", "Roble"],
+      summary: "Una biblioteca de barrio organizada en torno a una c\xFApula poco profunda, con terrazas de lectura que suben en espiral por su cara interior.",
+      story: [
+        "La c\xFApula tiene 31 m de di\xE1metro y solo 4 m de flecha: lo bastante plana para leerse como un techo elevado y no como un monumento. Su cara inferior lleva un revestimiento ac\xFAstico de hormig\xF3n de cal prensado con un dibujo tomado de los azulejos del edificio vecino, que es 200 a\xF1os m\xE1s antiguo y bastante m\xE1s famoso.",
+        "Las terrazas suben por el interior de la c\xFApula en una sola espiral. Se oye pasar una p\xE1gina tres terrazas m\xE1s arriba, algo que los bibliotecarios nos advirtieron y que, un mes despu\xE9s, nos pidieron no cambiar."
+      ],
+      highlights: [
+        "C\xFApula de hormig\xF3n de cal de 31 m y 4 m de flecha, hormigonada in situ sobre un molde de tierra",
+        "Las terrazas de lectura suben 3,5 vueltas hasta el lucernario",
+        "Refrigeraci\xF3n pasiva: la c\xFApula aspira aire por conductos enterrados"
+      ],
+      awards: ["Premio Ib\xE9rico de Arquitectura C\xEDvica, 2023"]
+    },
+    "the-clay-ring": {
+      title: "El anillo de barro",
+      subtitle: "Doce habitaciones alrededor de un patio de agua",
+      location: "Marrakech, Marruecos",
+      client: "Riad N\u016Br (operador privado)",
+      materials: ["Tapia", "Estuco tadelakt", "Mosaico zellige"],
+      summary: "Una peque\xF1a casa de hu\xE9spedes construida como un anillo de doce habitaciones curvas en torno a un patio de agua poco profundo, refrigerado por evaporaci\xF3n y sombra.",
+      story: [
+        "Doce habitaciones, ning\xFAn pasillo, ninguna puerta enfrentada a otra. Cada habitaci\xF3n es un segmento de anillo y cada una tiene una forma ligeramente distinta, porque un anillo dividido en doce partes iguales sigue produciendo doce habitaciones desiguales: un hecho que decidimos disfrutar en lugar de corregir.",
+        "El patio contiene 20 cm de agua. Entre abril y octubre baja la temperatura de las habitaciones que lo rodean cuatro grados sin una sola pieza mec\xE1nica. En invierno se vac\xEDa y se convierte en el lugar m\xE1s silencioso del edificio."
+      ],
+      highlights: [
+        "Doce habitaciones, doce plantas distintas, un solo anillo",
+        "El patio evaporativo refresca el anillo unos 4 \xB0C en verano",
+        "Muros de tapia de 60 cm, hechos con la tierra del solar"
+      ],
+      awards: ["Premio Norteafricano de Dise\xF1o Hotelero, 2025"]
+    },
+    "rotunda-bathhouse": {
+      title: "Ba\xF1os Rotonda",
+      subtitle: "Un ba\xF1o p\xFAblico construido con tres c\xEDrculos",
+      location: "Budapest, Hungr\xEDa",
+      client: "Ayuntamiento de Budapest",
+      materials: ["Ladrillo", "Terrazo", "Fundici\xF3n"],
+      summary: "Tres rotondas entrelazadas \u2014caliente, templada, fr\xEDa\u2014 que recuperan una tradici\xF3n de ba\xF1o p\xFAblico en un solar que albergaba unos ba\xF1os desde 1889.",
+      story: [
+        "Tres c\xEDrculos de tama\xF1os distintos, tangentes entre s\xED, cada uno con su temperatura y su car\xE1cter ac\xFAstico. La sala caliente es peque\xF1a y ruidosa de agua; la fr\xEDa es grande y silenciosa; la templada, entre ambas, es donde la gente habla.",
+        "El ladrillo se recuper\xF3 del ala demolida de los ba\xF1os originales, se limpi\xF3 a mano y se coloc\xF3 con la misma trabaz\xF3n. Aproximadamente un tercio del edificio es, en materiales, el edificio que estaba antes ah\xED."
+      ],
+      highlights: [
+        "Tres rotondas tangentes de 9 m, 14 m y 21 m",
+        "El 31 % de la f\xE1brica de ladrillo procede del edificio de 1889",
+        "Todas las piscinas son sin escalones y accesibles en silla de ruedas"
+      ],
+      awards: ["Premio Europeo de Intervenci\xF3n en el Patrimonio, 2019"]
+    },
+    "silo-sonata": {
+      title: "Sonata de silos",
+      subtitle: "Ocho silos de grano, una sala de conciertos",
+      location: "Amberes, B\xE9lgica",
+      client: "Fundaci\xF3n Cultural Puerto de Amberes",
+      materials: ["Hormig\xF3n armado", "Acero corten", "Fresno"],
+      summary: "Una terminal de grano en desuso vaciada hasta convertirse en una sala de conciertos de 900 plazas, que conserva los ocho cilindros de los silos como sala.",
+      story: [
+        "Los ocho cilindros se vaciaron en lugar de demolerse. Sus muros pasaron a ser los muros de la sala; los huecos entre ellos, vest\xEDbulos, bares y escaleras. Solo se a\xF1adieron dos elementos estructurales nuevos, ambos circulares.",
+        "El pliego ac\xFAstico ped\xEDa una caja de zapatos. Les dimos ocho cilindros y bastante persuasi\xF3n, y tras el primer ensayo la orquesta pregunt\xF3 si los cilindros pod\xEDan quedarse sin pintar. Se quedaron."
+      ],
+      highlights: [
+        "8 cilindros de silo conservados; 0 demolidos",
+        "Estructura nueva limitada a dos n\xFAcleos circulares",
+        "Tiempo de reverberaci\xF3n de 2,1 s, medido, sin amplificaci\xF3n"
+      ],
+      awards: [
+        "Premio Flamenco de Reutilizaci\xF3n Adaptativa, 2021",
+        "Premio de Ac\xFAstica de Salas de Concierto, 2021"
+      ]
+    },
+    "sunroom-for-two": {
+      title: "La habitaci\xF3n del sol",
+      subtitle: "Una sala de 34 m\xB2 que sigue al sol",
+      location: "Copenhague, Dinamarca",
+      client: "Privado",
+      materials: ["Madera laminada encolada", "Aislamiento de lino", "Revoco de arcilla"],
+      summary: "Un estudio de jard\xEDn para dos ilustradores: una sala redonda, un escritorio curvo y una ventana que sigue la tarde.",
+      story: [
+        "Una sola sala redonda en un jard\xEDn trasero, de 6,6 m de di\xE1metro, con un escritorio curvo que sigue el muro durante 4 m. La cubierta es un cono poco profundo de madera laminada que se eleva 30 cm en el centro, suficiente para arrastrar el aire caliente hacia arriba y fuera por un anillo de peque\xF1as aberturas.",
+        "La obra empez\xF3 en marzo y debe terminar antes del invierno. Los clientes han pedido, con raz\xF3n, que el escritorio se termine primero."
+      ],
+      highlights: [
+        "Una sala de 6,6 m de di\xE1metro, sin esquinas",
+        "Escritorio curvo de 4 m en una sola pieza de madera laminada",
+        "Muros de lino con revoco de arcilla, transpirables y reparables"
+      ],
+      awards: []
+    }
+  },
+  journal: [
+    {
+      slug: "against-the-right-angle",
+      title: "Contra el \xE1ngulo recto",
+      body: [
+        "Un \xE1ngulo recto no es neutro. Es una decisi\xF3n sobre c\xF3mo se mover\xE1 una persona, d\xF3nde se detendr\xE1 y qu\xE9 podr\xE1 ver sin girar la cabeza. Construimos millones de ellos y luego nos preguntamos por qu\xE9 los edificios se sienten como papeleo.",
+        "Las curvas no son amables por defecto. Una curva sin motivo es solo un \xE1ngulo recto con mejores modales. La prueba que uso es sencilla: \xBFla curva le dice algo del lugar, de la luz o de c\xF3mo va a caminar alguien? Si no, dib\xFAjelo recto.",
+        "En el fondo, no estoy contra el \xE1ngulo, sino contra la suposici\xF3n. El \xE1ngulo deber\xEDa tener que argumentar, como lo hace una curva."
+      ]
+    },
+    {
+      slug: "nine-arcs-nine-depths",
+      title: "Nueve arcos, nueve profundidades",
+      body: [
+        "La casa de t\xE9 me ense\xF1\xF3 que una forma repetida solo es interesante si se repite de manera imperfecta. Nueve arcos id\xE9nticos habr\xEDan sido un diagrama. Nueve arcos a nueve profundidades se convirtieron en una sala.",
+        "Construimos tres maquetas a tama\xF1o real en el taller y pasamos una tarde sentados en cada una. Las diferencias entre ellas iban de 8 a 30 cm. Todo el mundo las distingu\xEDa de inmediato y nadie sab\xEDa decir por qu\xE9. Esa es la escala en la que de verdad se vive un edificio."
+      ]
+    },
+    {
+      slug: "what-the-silo-kept",
+      title: "Lo que el silo conserv\xF3",
+      body: [
+        "La reutilizaci\xF3n adaptativa se suele contar como un ahorro. Tambi\xE9n es una negociaci\xF3n con un edificio que tiene opiniones. Los silos ten\xEDan muros de 400 mm y ninguna ventana, y todos nuestros primeros esquemas intentaban suavizarlos.",
+        "La orquesta lo zanj\xF3. Se metieron en los cilindros vac\xEDos, cantaron un acorde y nos pidieron que dej\xE1ramos el hormig\xF3n en paz. La sala terminada conserva un 71 % de f\xE1brica original en volumen, y las partes que a\xF1adimos son lo m\xE1s silencioso del conjunto."
+      ]
+    },
+    {
+      slug: "notes-on-a-round-house",
+      title: "Notas sobre una casa redonda",
+      body: [
+        "Todo el mundo te advierte por los muebles. S\xED, una sala redonda es inc\xF3moda para un aparador. Pero una sala redonda es generosa con una mesa, una cama, una silla y una persona leyendo, que es para lo que sirve casi toda una casa.",
+        "La dificultad real es la puerta. En una curva hay que convencer al marco de que sea recto, o engrosar todo el muro para recibirlo. En Casa Curva engrosamos el muro e hicimos de los derrames unos asientos."
+      ]
+    }
+  ]
+};
+
+// src/i18n/index.ts
+var PACKS = {
+  fr: { strings: fr, content: frContent },
+  en: { strings: en, content: enContent },
+  es: { strings: es, content: esContent }
+};
+function packFor(locale) {
+  return PACKS[locale] ?? PACKS.fr;
+}
+function formatDate(iso, locale) {
+  const date2 = /* @__PURE__ */ new Date(`${iso}T00:00:00Z`);
+  return date2.toLocaleDateString(DATE_LOCALE[locale], {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    timeZone: "UTC"
+  });
+}
+function formatNumber(value, locale) {
+  return value.toLocaleString(DATE_LOCALE[locale]);
 }
 
 // src/lib/html.ts
@@ -4600,38 +5969,44 @@ function each(items, fn) {
 }
 
 // src/views/layout.ts
-var SITE = "Atelier Ronde";
-var NAV = [
-  { href: "/projects", label: "Work" },
-  { href: "/studio", label: "Studio" },
-  { href: "/journal", label: "Journal" },
-  { href: "/contact", label: "Contact" }
-];
-function isCurrent(path, href) {
-  if (href === "/projects") return path === "/projects" || path.startsWith("/projects/");
-  return path === href;
-}
 var iconSun = `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.6M12 18.8v2.6M2.6 12h2.6M18.8 12h2.6M5.4 5.4l1.9 1.9M16.7 16.7l1.9 1.9M18.6 5.4l-1.9 1.9M7.3 16.7l-1.9 1.9"/></svg>`;
 var iconMoon = `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 14.4A8.4 8.4 0 0 1 9.6 4a8.6 8.6 0 1 0 10.4 10.4Z"/></svg>`;
-function layout({ meta, nonce, body }) {
-  const title = meta.path === "/" ? `${SITE} \u2014 architecture in round and harmonious form` : `${meta.title} \u2014 ${SITE}`;
+function layout({ ctx, meta, nonce, body, page }) {
+  const { s, links, alternates, locale } = ctx;
+  const title = page === "home" ? `${s.site.name} \u2014 ${s.site.tagline}` : `${meta.title} \u2014 ${s.site.name}`;
+  const nav = [
+    { href: links.projects, label: s.nav.work, key: "projects" },
+    { href: links.studio, label: s.nav.studio, key: "studio" },
+    { href: links.journal, label: s.nav.journal, key: "journal" },
+    { href: links.contact, label: s.nav.contact, key: "contact" }
+  ];
+  const isCurrent = (key) => {
+    if (key === "projects") return page === "projects" || page === "project";
+    return page === key;
+  };
   return html`<!doctype html>
-<html lang="en" data-theme="auto">
+<html lang="${LOCALE_TAG[locale]}" data-theme="auto">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>${title}</title>
 <meta name="description" content="${meta.description}" />
-<link rel="canonical" href="${meta.path}" />
+<link rel="canonical" href="${alternates[locale]}" />
+${LOCALES.map(
+    (alt) => html`<link rel="alternate" hreflang="${LOCALE_TAG[alt]}" href="${alternates[alt]}" />
+`
+  )}
+<link rel="alternate" hreflang="x-default" href="${alternates.fr}" />
 <meta name="color-scheme" content="light dark" />
 <meta name="theme-color" content="#f7f1e8" media="(prefers-color-scheme: light)" />
 <meta name="theme-color" content="#141210" media="(prefers-color-scheme: dark)" />
 ${meta.noindex ? raw('<meta name="robots" content="noindex" />') : ""}
 <meta property="og:type" content="website" />
-<meta property="og:site_name" content="${SITE}" />
+<meta property="og:site_name" content="${s.site.name}" />
 <meta property="og:title" content="${meta.title}" />
 <meta property="og:description" content="${meta.description}" />
 <meta property="og:image" content="/assets/og.svg" />
+<meta property="og:locale" content="${LOCALE_TAG[locale]}" />
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
 <link rel="stylesheet" href="/assets/styles.css" />
 <script nonce="${nonce}">
@@ -4648,28 +6023,35 @@ ${meta.noindex ? raw('<meta name="robots" content="noindex" />') : ""}
 ${meta.head ?? ""}
 </head>
 <body>
-<a class="skip-link" href="#main">Skip to content</a>
+<a class="skip-link" href="#main">${s.a11y.skip}</a>
 <header class="site-header">
   <div class="shell header-inner">
-    <a class="brand" href="/" aria-label="Atelier Ronde — home">
+    <a class="brand" href="${links.home}" aria-label="${s.a11y.brandHome}">
       <span class="brand-mark" aria-hidden="true"><span></span></span>
       <span class="brand-text">
-        <span class="brand-name">Atelier Ronde</span>
-        <span class="brand-sub">Mirea Solano · architect</span>
+        <span class="brand-name">${s.site.name}</span>
+        <span class="brand-sub">${s.site.tagline}</span>
       </span>
     </a>
     <div class="header-tools">
-      <nav class="nav" id="site-nav" aria-label="Main">
+      <nav class="nav" id="site-nav" aria-label="${s.a11y.mainNav}">
         <ul class="nav-list">
-          ${NAV.map(
-    (item) => html`<li><a class="nav-link" href="${item.href}"${isCurrent(meta.path, item.href) ? raw(' aria-current="page"') : ""}>${item.label}</a></li>`
+          ${nav.map(
+    (item) => html`<li><a class="nav-link" href="${item.href}"${isCurrent(item.key) ? raw(' aria-current="page"') : ""}>${item.label}</a></li>`
   )}
         </ul>
       </nav>
-      <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false">
+      <nav class="lang" aria-label="${s.a11y.langNav}">
+        <ul class="lang-list">
+          ${LOCALES.map(
+    (alt) => html`<li><a class="lang-link${alt === locale ? " is-active" : ""}" href="${alternates[alt]}" hreflang="${LOCALE_TAG[alt]}" lang="${LOCALE_TAG[alt]}"${alt === locale ? raw(' aria-current="true"') : ""}><span aria-hidden="true">${LOCALE_TAG[alt].toUpperCase()}</span><span class="visually-hidden">${LOCALE_LABEL[alt]}${alt === locale ? ` \u2014 ${s.a11y.currentLanguage}` : ""}</span></a></li>`
+  )}
+        </ul>
+      </nav>
+      <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" data-label-light="${s.a11y.themeToLight}" data-label-dark="${s.a11y.themeToDark}">
         <span class="theme-icon theme-icon-sun" aria-hidden="true">${raw(iconSun)}</span>
         <span class="theme-icon theme-icon-moon" aria-hidden="true">${raw(iconMoon)}</span>
-        <span class="visually-hidden" data-theme-label>Switch to dark theme</span>
+        <span class="visually-hidden" data-theme-label>${s.a11y.themeToDark}</span>
       </button>
     </div>
   </div>
@@ -4680,32 +6062,32 @@ ${body}
 <footer class="site-footer">
   <div class="shell footer-inner">
     <div class="footer-brand">
-      <p class="footer-word">Atelier Ronde</p>
-      <p class="footer-note">A small studio for buildings that curve. Founded 2011 in Lisbon, working across Europe, North Africa and Japan.</p>
+      <p class="footer-word">${s.site.name}</p>
+      <p class="footer-note">${s.footer.note}</p>
     </div>
     <div class="footer-cols">
       <div>
-        <h2 class="footer-heading">Studio</h2>
+        <h2 class="footer-heading">${s.footer.studioHeading}</h2>
         <ul class="footer-list">
-          <li><a href="/projects">Work</a></li>
-          <li><a href="/studio">About the studio</a></li>
-          <li><a href="/journal">Journal</a></li>
-          <li><a href="/contact">Enquiries</a></li>
+          <li><a href="${links.projects}">${s.footer.workLink}</a></li>
+          <li><a href="${links.studio}">${s.footer.aboutLink}</a></li>
+          <li><a href="${links.journal}">${s.footer.journalLink}</a></li>
+          <li><a href="${links.contact}">${s.footer.enquiries}</a></li>
         </ul>
       </div>
       <div>
-        <h2 class="footer-heading">Contact</h2>
+        <h2 class="footer-heading">${s.footer.contactHeading}</h2>
         <ul class="footer-list">
           <li><a href="mailto:studio@atelier-ronde.example">studio@atelier-ronde.example</a></li>
           <li><a href="tel:+351210000000">+351 21 000 0000</a></li>
-          <li>Rua da Curva 14, 1200-109 Lisboa</li>
+          <li>${s.footer.address}</li>
         </ul>
       </div>
     </div>
   </div>
   <div class="shell footer-legal">
-    <p>© ${(/* @__PURE__ */ new Date()).getFullYear()} Atelier Ronde. Demonstration site — projects, clients and awards are fictional.</p>
-    <p><a href="#main">Back to top</a></p>
+    <p>${s.footer.legal((/* @__PURE__ */ new Date()).getFullYear())}</p>
+    <p><a href="#main">${s.footer.backToTop}</a></p>
   </div>
 </footer>
 <script src="/assets/app.js" defer></script>
@@ -4843,93 +6225,100 @@ function escapeAttr(value) {
   return value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 }
 
+// src/views/context.ts
+function number(ctx, value) {
+  return formatNumber(value, ctx.locale);
+}
+function date(ctx, iso) {
+  return formatDate(iso, ctx.locale);
+}
+
 // src/views/projects.ts
-function projectCard(project) {
+function projectCard(ctx, project) {
+  const { s, links } = ctx;
   return html`<article class="card">
-  <a class="card-link" href="/projects/${project.slug}">
+  <a class="card-link" href="${links.projectBase}${project.slug}">
     <span class="card-art">
-      ${raw(planSvg(project.planSeed, { label: `Plan of ${project.title}`, annotations: false }))}
+      ${raw(planSvg(project.planSeed, { label: s.projects.cardLabel(project.title), annotations: false }))}
     </span>
     <span class="card-body">
-      <span class="card-kicker">${project.typology} · ${project.year}</span>
+      <span class="card-kicker">${s.typologies[project.typology]} · ${project.year}</span>
       <span class="card-title">${project.title}</span>
       <span class="card-summary">${project.summary}</span>
-      <span class="card-foot">${project.location} · ${project.areaM2.toLocaleString("en-GB")} m²</span>
+      <span class="card-foot">${project.location} · ${number(ctx, project.areaM2)} m²</span>
     </span>
   </a>
 </article>`;
 }
-function projectsPage(filters, results) {
+function projectsPage(ctx, filters, results) {
+  const { s, links, projects } = ctx;
   const count = results.length;
-  const total = PROJECTS.length;
+  const total = projects.length;
+  const typeLabel = filters.typology === "all" ? "" : s.typologies[filters.typology];
   return html`
 <section class="page-head">
   <div class="shell">
-    <p class="eyebrow">Work</p>
-    <h1 class="page-title">Every building, and the shape it argued for</h1>
-    <p class="page-lede">
-      ${total} projects from 2018 to now. Filter by kind of building, or search for a place,
-      a material or a word you are curious about.
-    </p>
+    <p class="eyebrow">${s.projects.eyebrow}</p>
+    <h1 class="page-title">${s.projects.title}</h1>
+    <p class="page-lede">${s.projects.lede(total)}</p>
   </div>
 </section>
 
 <section class="section section-flush">
   <div class="shell">
-    <form class="filters" method="get" action="/projects" role="search" aria-label="Filter projects">
+    <form class="filters" method="get" action="${links.projects}" role="search" aria-label="${s.a11y.filterForm}">
       <div class="filter-search">
-        <label class="field-label" for="project-search">Search projects</label>
+        <label class="field-label" for="project-search">${s.projects.searchLabel}</label>
         <div class="search-row">
           <input class="input" type="search" id="project-search" name="q" value="${filters.q}"
-                 placeholder="Oaxaca, timber, courtyard…" autocomplete="off" />
-          <button class="btn btn-primary" type="submit">Search</button>
+                 placeholder="${s.projects.searchPlaceholder}" autocomplete="off" />
+          <button class="btn btn-primary" type="submit">${s.projects.searchButton}</button>
         </div>
       </div>
 
       <div class="filter-sort">
-        <label class="field-label" for="project-sort">Sort by</label>
+        <label class="field-label" for="project-sort">${s.projects.sortLabel}</label>
         <select class="input select" id="project-sort" name="sort" data-autosubmit>
           ${each(SORT_KEYS, (key) => html`<option value="${key}"${raw(
     key === filters.sort ? " selected" : ""
-  )}>${SORT_LABELS[key]}</option>`)}
+  )}>${s.sorts[key]}</option>`)}
         </select>
-        <noscript><button class="btn btn-ghost" type="submit">Apply</button></noscript>
+        <noscript><button class="btn btn-ghost" type="submit">${s.projects.apply}</button></noscript>
       </div>
 
       ${filters.typology !== "all" ? html`<input type="hidden" name="type" value="${filters.typology}" />` : ""}
     </form>
 
-    <div class="chips" role="group" aria-label="Filter by building type">
-      <a class="chip${filters.typology === "all" ? " is-active" : ""}" href="/projects${queryString({ ...filters, typology: "all" })}"${raw(
+    <div class="chips" role="group" aria-label="${s.a11y.filterGroup}">
+      <a class="chip${filters.typology === "all" ? " is-active" : ""}" href="${links.projects}${queryString({ ...filters, typology: "all" })}"${raw(
     filters.typology === "all" ? ' aria-current="true"' : ""
-  )}>All types</a>
-      ${each(TYPOLOGIES, (type) => html`<a class="chip${filters.typology === type ? " is-active" : ""}" href="/projects${queryString(
-    { ...filters, typology: type }
-  )}"${raw(filters.typology === type ? ' aria-current="true"' : "")}>${type}</a>`)}
+  )}>${s.projects.allTypes}</a>
+      ${each(TYPOLOGY_KEYS, (key) => html`<a class="chip${filters.typology === key ? " is-active" : ""}" href="${links.projects}${queryString(
+    { ...filters, typology: key }
+  )}"${raw(filters.typology === key ? ' aria-current="true"' : "")}>${s.typologies[key]}</a>`)}
     </div>
 
     <p class="results-line" role="status" aria-live="polite">
-      ${count === 0 ? html`No projects match ${filters.q ? html`“${filters.q}”` : "these filters"}.` : html`Showing <strong>${count}</strong> of ${total} projects${filters.q ? html` for “${filters.q}”` : ""}${filters.typology !== "all" ? html` in ${filters.typology}` : ""}.`}
+      ${count === 0 ? html`${filters.q ? s.projects.noneFor(filters.q) : s.projects.noneFilters}` : html`${s.projects.showingPrefix}<strong>${count}</strong>${s.projects.showingMiddle(total)}${filters.q ? s.projects.showingFor(filters.q) : ""}${typeLabel ? s.projects.showingIn(typeLabel) : ""}.`}
     </p>
 
     ${count === 0 ? html`<div class="empty-state">
-          <p class="empty-title">Nothing curved quite like that — yet.</p>
-          <p class="empty-body">Try a broader search, or clear the filters and browse everything.</p>
-          <a class="btn btn-primary" href="/projects">Clear filters</a>
+          <p class="empty-title">${s.projects.emptyTitle}</p>
+          <p class="empty-body">${s.projects.emptyBody}</p>
+          <a class="btn btn-primary" href="${links.projects}">${s.projects.clearFilters}</a>
         </div>` : html`<ul class="project-grid">
-          ${each(results, (project) => html`<li>${projectCard(project)}</li>`)}
+          ${each(results, (project) => html`<li>${projectCard(ctx, project)}</li>`)}
         </ul>`}
 
-    ${isFiltered(filters) && count > 0 ? html`<p class="section-more"><a class="link-arrow" href="/projects">Clear filters<span aria-hidden="true">→</span></a></p>` : ""}
+    ${isFiltered(filters) && count > 0 ? html`<p class="section-more"><a class="link-arrow" href="${links.projects}">${s.projects.clearFilters}<span aria-hidden="true">→</span></a></p>` : ""}
   </div>
 </section>
 `;
 }
-function projectPage(project) {
-  const { prev, next } = neighbours(project.slug);
-  const related = PROJECTS.filter(
-    (p) => p.slug !== project.slug && p.typology === project.typology
-  ).slice(0, 2);
+function projectPage(ctx, project) {
+  const { s, links, projects } = ctx;
+  const { prev, next } = neighbours(projects, project.slug);
+  const related = projects.filter((p) => p.slug !== project.slug && p.typology === project.typology).slice(0, 2);
   const jsonLd = JSON.stringify({
     "@context": "https://schema.org",
     "@type": "CreativeWork",
@@ -4937,38 +6326,39 @@ function projectPage(project) {
     description: project.summary,
     dateCreated: String(project.year),
     locationCreated: project.location,
-    creator: { "@type": "Organization", name: "Atelier Ronde" }
+    inLanguage: ctx.locale,
+    creator: { "@type": "Organization", name: s.site.name }
   }).replace(/</g, "\\u003c");
   return html`
 <article class="project">
   <header class="page-head">
     <div class="shell">
-      <nav class="breadcrumb" aria-label="Breadcrumb">
+      <nav class="breadcrumb" aria-label="${s.a11y.breadcrumb}">
         <ol>
-          <li><a href="/projects">Work</a></li>
+          <li><a href="${links.projects}">${s.nav.work}</a></li>
           <li aria-current="page">${project.title}</li>
         </ol>
       </nav>
-      <p class="eyebrow">${project.typology} · ${project.year}</p>
+      <p class="eyebrow">${s.typologies[project.typology]} · ${project.year}</p>
       <h1 class="page-title">${project.title}</h1>
       <p class="page-lede">${project.subtitle}</p>
-      <p class="project-place">${project.location} · ${project.status}</p>
+      <p class="project-place">${project.location} · ${s.statuses[project.status]}</p>
     </div>
   </header>
 
   <div class="shell project-hero">
     <div class="project-plan">
-      ${raw(planSvg(project.planSeed, { label: `Plan drawing of ${project.title}` }))}
-      <p class="plan-caption">Generated plan drawing — ${project.title}, ${project.year}. Not to scale.</p>
+      ${raw(planSvg(project.planSeed, { label: s.project.planLabel(project.title) }))}
+      <p class="plan-caption">${s.project.caption(project.title, project.year)}</p>
     </div>
     <dl class="facts">
-      <div><dt>Client</dt><dd>${project.client}</dd></div>
-      <div><dt>Location</dt><dd>${project.location}</dd></div>
-      <div><dt>Year</dt><dd>${project.year}</dd></div>
-      <div><dt>Status</dt><dd>${project.status}</dd></div>
-      <div><dt>Area</dt><dd>${project.areaM2.toLocaleString("en-GB")} m²</dd></div>
-      <div><dt>Materials</dt><dd>${project.materials.join(", ")}</dd></div>
-      ${project.awards.length ? html`<div><dt>Recognition</dt><dd>${project.awards.join("; ")}</dd></div>` : ""}
+      <div><dt>${s.project.facts.client}</dt><dd>${project.client}</dd></div>
+      <div><dt>${s.project.facts.location}</dt><dd>${project.location}</dd></div>
+      <div><dt>${s.project.facts.year}</dt><dd>${project.year}</dd></div>
+      <div><dt>${s.project.facts.status}</dt><dd>${s.statuses[project.status]}</dd></div>
+      <div><dt>${s.project.facts.area}</dt><dd>${number(ctx, project.areaM2)} m²</dd></div>
+      <div><dt>${s.project.facts.materials}</dt><dd>${project.materials.join(", ")}</dd></div>
+      ${project.awards.length ? html`<div><dt>${s.project.facts.awards}</dt><dd>${project.awards.join("; ")}</dd></div>` : ""}
     </dl>
   </div>
 
@@ -4977,29 +6367,33 @@ function projectPage(project) {
       ${each(project.story, (paragraph) => html`<p>${paragraph}</p>`)}
     </div>
     <aside class="project-aside">
-      <h2 class="aside-title">What the drawings had to solve</h2>
+      <h2 class="aside-title">${s.project.asideTitle}</h2>
       <ul class="ticks">
         ${each(project.highlights, (item) => html`<li>${item}</li>`)}
       </ul>
     </aside>
   </div>
 
-  <nav class="shell project-nav" aria-label="More projects">
-    <a class="project-nav-link" href="/projects/${prev.slug}">
-      <span class="project-nav-dir">Previous</span>
+  <nav class="shell project-nav" aria-label="${s.a11y.moreProjects}">
+    <a class="project-nav-link" href="${links.projectBase}${prev.slug}">
+      <span class="project-nav-dir">${s.project.previous}</span>
       <span class="project-nav-title">${prev.title}</span>
     </a>
-    <a class="project-nav-link project-nav-next" href="/projects/${next.slug}">
-      <span class="project-nav-dir">Next</span>
+    <a class="project-nav-link project-nav-next" href="${links.projectBase}${next.slug}">
+      <span class="project-nav-dir">${s.project.next}</span>
       <span class="project-nav-title">${next.title}</span>
     </a>
   </nav>
 
   ${related.length ? html`<section class="section" aria-labelledby="related">
         <div class="shell">
-          ${sectionHeading({ eyebrow: "More in this vein", title: `Other ${project.typology.toLowerCase()} work`, id: "related" })}
+          ${sectionHeading({
+    eyebrow: s.project.moreEyebrow,
+    title: s.project.moreTitle(s.typologies[project.typology]),
+    id: "related"
+  })}
           <ul class="project-grid">
-            ${each(related, (item) => html`<li>${projectCard(item)}</li>`)}
+            ${each(related, (item) => html`<li>${projectCard(ctx, item)}</li>`)}
           </ul>
         </div>
       </section>` : ""}
@@ -5008,33 +6402,30 @@ function projectPage(project) {
 }
 
 // src/views/home.ts
-function homePage() {
-  const featured = [...PROJECTS].sort((a, b) => b.year - a.year).slice(0, 3);
-  const hero = getProject("casa-curva") ?? PROJECTS[0];
-  const built = PROJECTS.filter((p) => p.status === "Completed");
-  const totalArea = PROJECTS.reduce((sum, p) => sum + p.areaM2, 0);
-  const countries = new Set(PROJECTS.map((p) => p.location.split(",").pop().trim()));
-  const notes = JOURNAL.slice(0, 2);
+function homePage(ctx) {
+  const { s, links, projects, journal } = ctx;
+  const featured = [...projects].sort((a, b) => b.year - a.year).slice(0, 3);
+  const hero = projects.find((p) => p.slug === "casa-curva") ?? projects[0];
+  const built = projects.filter((p) => p.status === "completed");
+  const totalArea = projects.reduce((sum, p) => sum + p.areaM2, 0);
+  const countries = new Set(projects.map((p) => p.location.split(",").pop().trim()));
+  const notes = journal.slice(0, 2);
   return html`
 <section class="hero">
   <div class="shell hero-inner">
     <div class="hero-copy">
-      <p class="eyebrow"><span class="dot" aria-hidden="true"></span>Lisbon · practising since 2011</p>
-      <h1 class="hero-title">Buildings that <em>curve</em> toward the people in them.</h1>
-      <p class="hero-lede">
-        Atelier Ronde is the studio of architect Mirea Solano. We draw rooms as circles, arcs and
-        continuous walls — not because corners are wrong, but because a curve can hold a courtyard,
-        a tree, or a conversation in a way a square rarely does.
-      </p>
+      <p class="eyebrow"><span class="dot" aria-hidden="true"></span>${s.home.eyebrow}</p>
+      <h1 class="hero-title">${s.home.titleBefore}<em>${s.home.titleEm}</em>${s.home.titleAfter}</h1>
+      <p class="hero-lede">${s.home.lede}</p>
       <div class="hero-actions">
-        <a class="btn btn-primary" href="/projects">See the work<span class="btn-arrow" aria-hidden="true">→</span></a>
-        <a class="btn btn-ghost" href="/contact">Start a conversation</a>
+        <a class="btn btn-primary" href="${links.projects}">${s.home.ctaWork}<span class="btn-arrow" aria-hidden="true">→</span></a>
+        <a class="btn btn-ghost" href="${links.contact}">${s.home.ctaContact}</a>
       </div>
       <dl class="hero-stats">
-        <div><dt>Built</dt><dd>${built.length} projects</dd></div>
-        <div><dt>On the boards</dt><dd>${PROJECTS.length - built.length} in progress</dd></div>
-        <div><dt>Countries</dt><dd>${countries.size}</dd></div>
-        <div><dt>Drawn</dt><dd>${totalArea.toLocaleString("en-GB")} m²</dd></div>
+        <div><dt>${s.home.stats.built}</dt><dd>${s.home.stats.builtValue(built.length)}</dd></div>
+        <div><dt>${s.home.stats.boards}</dt><dd>${s.home.stats.boardsValue(projects.length - built.length)}</dd></div>
+        <div><dt>${s.home.stats.countries}</dt><dd>${countries.size}</dd></div>
+        <div><dt>${s.home.stats.drawn}</dt><dd>${s.home.stats.drawnValue(number(ctx, totalArea))}</dd></div>
       </dl>
     </div>
 
@@ -5044,7 +6435,7 @@ function homePage() {
         <div class="orb-ring orb-ring-2" aria-hidden="true"></div>
         <div class="orb-ring orb-ring-3" aria-hidden="true"></div>
         <div class="orb-core">
-          ${raw(planSvg(hero.planSeed, { label: `Generated plan drawing of ${hero.title}` }))}
+          ${raw(planSvg(hero.planSeed, { label: s.home.planLabel(hero.title) }))}
         </div>
         <p class="orb-caption">${hero.title} · ${hero.location.split(",")[0]}</p>
       </div>
@@ -5058,41 +6449,34 @@ function homePage() {
 <section class="section" aria-labelledby="selected-work">
   <div class="shell">
     ${sectionHeading({
-    eyebrow: "Selected work",
-    title: "Three rooms worth the walk",
-    lede: "Each project below is drawn from the same starting question: what shape does this site, this light, and these people actually want?",
+    eyebrow: s.home.selected.eyebrow,
+    title: s.home.selected.title,
+    lede: s.home.selected.lede,
     id: "selected-work"
   })}
     <ul class="project-grid">
-      ${each(featured, (project) => html`<li>${projectCard(project)}</li>`)}
+      ${each(featured, (project) => html`<li>${projectCard(ctx, project)}</li>`)}
     </ul>
-    <p class="section-more"><a class="link-arrow" href="/projects">All ${PROJECTS.length} projects<span aria-hidden="true">→</span></a></p>
+    <p class="section-more"><a class="link-arrow" href="${links.projects}">${s.home.selected.all(projects.length)}<span aria-hidden="true">→</span></a></p>
   </div>
 </section>
 
 <section class="section section-tint" aria-labelledby="approach">
   <div class="shell">
     ${sectionHeading({
-    eyebrow: "Approach",
-    title: "Three habits of the studio",
+    eyebrow: s.home.approach.eyebrow,
+    title: s.home.approach.title,
     id: "approach"
   })}
     <ol class="principles">
-      <li>
-        <span class="principle-num" aria-hidden="true">01</span>
-        <h3>The site draws first</h3>
-        <p>We begin with the tree, the slope, the prevailing wind, the neighbour's window. The plan is a response, not a template — which is why no two of our buildings share an outline.</p>
-      </li>
-      <li>
-        <span class="principle-num" aria-hidden="true">02</span>
-        <h3>Curves must earn themselves</h3>
-        <p>A curve that explains nothing is a square with better manners. Every arc in our work can be traced to light, movement, acoustics or structure — and we will happily draw a straight wall when it is the honest answer.</p>
-      </li>
-      <li>
-        <span class="principle-num" aria-hidden="true">03</span>
-        <h3>Build with what is already there</h3>
-        <p>Rammed earth from the excavation, brick from the demolished wing, eight silos left standing. Reuse is not a constraint we tolerate; it is usually the best idea in the building.</p>
-      </li>
+      ${each(
+    s.home.approach.principles,
+    (principle, index) => html`<li>
+        <span class="principle-num" aria-hidden="true">${String(index + 1).padStart(2, "0")}</span>
+        <h3>${principle.title}</h3>
+        <p>${principle.body}</p>
+      </li>`
+  )}
     </ol>
   </div>
 </section>
@@ -5100,77 +6484,55 @@ function homePage() {
 <section class="section quote-section">
   <div class="shell quote-inner">
     <blockquote class="pull-quote">
-      <p>“A round room is generous with a table, a bed, a chair and a person reading — which is most of what a house is for.”</p>
-      <footer>Mirea Solano, from the journal</footer>
+      <p>“${s.home.quote}”</p>
+      <footer>${s.home.quoteFooter}</footer>
     </blockquote>
   </div>
 </section>
 
 <section class="section" aria-labelledby="journal-teaser">
   <div class="shell">
-    ${sectionHeading({ eyebrow: "Journal", title: "Notes from the drawing board", id: "journal-teaser" })}
+    ${sectionHeading({
+    eyebrow: s.home.journal.eyebrow,
+    title: s.home.journal.title,
+    id: "journal-teaser"
+  })}
     <ul class="journal-list">
       ${each(notes, (note) => html`<li class="journal-item">
-        <a class="journal-link" href="/journal#${note.slug}">
-          <time class="journal-date" datetime="${note.date}">${formatDate(note.date)}</time>
+        <a class="journal-link" href="${links.journal}#${note.slug}">
+          <time class="journal-date" datetime="${note.date}">${date(ctx, note.date)}</time>
           <span class="journal-title">${note.title}</span>
-          <span class="journal-meta">${note.readingMinutes} min read</span>
+          <span class="journal-meta">${s.home.journal.readMinutes(note.readingMinutes)}</span>
         </a>
       </li>`)}
     </ul>
-    <p class="section-more"><a class="link-arrow" href="/journal">Read the journal<span aria-hidden="true">→</span></a></p>
+    <p class="section-more"><a class="link-arrow" href="${links.journal}">${s.home.journal.readAll}<span aria-hidden="true">→</span></a></p>
   </div>
 </section>
 
 <section class="section cta-section">
   <div class="shell cta-inner">
     <div>
-      <h2 class="cta-title">Have a site with an awkward corner?</h2>
-      <p class="cta-lede">That is usually where the best room is. Tell us about it — we reply to every enquiry within a week.</p>
+      <h2 class="cta-title">${s.home.cta.title}</h2>
+      <p class="cta-lede">${s.home.cta.lede}</p>
     </div>
-    <a class="btn btn-primary btn-lg" href="/contact">Write to the studio<span class="btn-arrow" aria-hidden="true">→</span></a>
+    <a class="btn btn-primary btn-lg" href="${links.contact}">${s.home.cta.button}<span class="btn-arrow" aria-hidden="true">→</span></a>
   </div>
 </section>
 `;
 }
-function formatDate(iso) {
-  const date = /* @__PURE__ */ new Date(`${iso}T00:00:00Z`);
-  return date.toLocaleDateString("en-GB", {
-    day: "numeric",
-    month: "long",
-    year: "numeric",
-    timeZone: "UTC"
-  });
-}
 
 // src/views/about.ts
-var TIMELINE = [
-  { year: "2011", text: "Studio founded in a two-room office above a bakery in Alfama, Lisbon." },
-  { year: "2015", text: "First civic commission: a reading room for a parish library, drawn as a single curve." },
-  { year: "2018", text: "Rotunda Bathhouse opens in Budapest; the studio grows to six people." },
-  { year: "2021", text: "Paviljoen Rond is assembled in eleven days without a tower crane." },
-  { year: "2023", text: "Casa Curva completes; the studio stops accepting more than four projects a year." },
-  { year: "2025", text: "Sunroom for Two enters construction \u2014 the smallest building we have drawn." }
-];
-var PEOPLE = [
-  { name: "Mirea Solano", role: "Founder, architect \xB7 Lisbon" },
-  { name: "Tom\xE1s Beir\xE3o", role: "Associate, structures \xB7 Lisbon" },
-  { name: "Ilse Vandenberg", role: "Associate, adaptive reuse \xB7 Lisbon" },
-  { name: "Noor Haddad", role: "Studio lead, drawings and models \xB7 Lisbon" },
-  { name: "Rui Palma", role: "Studio manager \xB7 Lisbon" },
-  { name: "Kenji Aoki", role: "Craft and detailing \xB7 Kyoto" }
-];
-function studioPage() {
-  const portrait = planSvg(2025, { label: "Abstract circular drawing used as the studio portrait", annotations: false });
+function studioPage(ctx) {
+  const { s, links, projects } = ctx;
+  const portrait = planSvg(2025, { label: s.studio.portraitLabel, annotations: false });
+  const completed = projects.filter((p) => p.status === "completed").length;
   return html`
 <section class="page-head">
   <div class="shell">
-    <p class="eyebrow">Studio</p>
-    <h1 class="page-title">A small studio, drawn in circles</h1>
-    <p class="page-lede">
-      Six people — five in Lisbon, one in Kyoto — and a rule we have kept since 2011:
-      never take on more projects than we can draw by hand first.
-    </p>
+    <p class="eyebrow">${s.studio.eyebrow}</p>
+    <h1 class="page-title">${s.studio.title}</h1>
+    <p class="page-lede">${s.studio.lede}</p>
   </div>
 </section>
 
@@ -5178,36 +6540,21 @@ function studioPage() {
   <div class="shell studio-grid">
     <div class="studio-portrait">
       ${raw(portrait)}
-      <p class="plan-caption">Mirea Solano · founder</p>
+      <p class="plan-caption">${s.studio.portraitCaption}</p>
     </div>
     <div class="prose studio-prose">
-      <h2 class="studio-h2">Mirea Solano</h2>
-      <p>
-        I trained as an architect in Barcelona and as a cabinetmaker in Girona, in that order, which
-        is probably why I think about buildings at the scale of a hand. For eleven years I worked on
-        rectangular buildings for rectangular briefs and was quietly unhappy about it.
-      </p>
-      <p>
-        Atelier Ronde began with a small commission nobody else wanted: a garden room wrapped around
-        a lemon tree. The tree refused to move, so the room curved. Everything since has started
-        from a similar refusal — a slope, a silo, nine views, twelve rooms that cannot be equal.
-      </p>
-      <p>
-        I am interested in buildings that are generous rather than impressive: rooms where people
-        linger, where the acoustics forgive a loud conversation, where the material can be repaired
-        by hand in fifty years. Most of our work is decided in section and in the joinery drawings,
-        not in the render.
-      </p>
-      <p class="studio-signoff">— Mirea, Lisbon, 2025</p>
+      <h2 class="studio-h2">${s.studio.bioHeading}</h2>
+      ${each(s.studio.bio, (paragraph) => html`<p>${paragraph}</p>`)}
+      <p class="studio-signoff">${s.studio.signoff}</p>
     </div>
   </div>
 </section>
 
 <section class="section section-tint" aria-labelledby="timeline">
   <div class="shell">
-    ${sectionHeading({ eyebrow: "History", title: "Fourteen years, briefly", id: "timeline" })}
+    ${sectionHeading({ eyebrow: s.studio.historyEyebrow, title: s.studio.historyTitle, id: "timeline" })}
     <ol class="timeline">
-      ${each(TIMELINE, (item) => html`<li class="timeline-item">
+      ${each(s.studio.timeline, (item) => html`<li class="timeline-item">
         <span class="timeline-year">${item.year}</span>
         <span class="timeline-text">${item.text}</span>
       </li>`)}
@@ -5217,30 +6564,30 @@ function studioPage() {
 
 <section class="section" aria-labelledby="people">
   <div class="shell">
-    ${sectionHeading({ eyebrow: "People", title: "Who draws what", id: "people" })}
+    ${sectionHeading({ eyebrow: s.studio.peopleEyebrow, title: s.studio.peopleTitle, id: "people" })}
     <ul class="people">
-      ${each(PEOPLE, (person) => html`<li class="person">
+      ${each(s.studio.people, (person) => html`<li class="person">
         <span class="person-avatar" aria-hidden="true">${initials(person.name)}</span>
         <span class="person-name">${person.name}</span>
         <span class="person-role">${person.role}</span>
       </li>`)}
     </ul>
     <p class="section-more">
-      <a class="link-arrow" href="/contact">Work with the studio<span aria-hidden="true">→</span></a>
+      <a class="link-arrow" href="${links.contact}">${s.studio.workWith}<span aria-hidden="true">→</span></a>
     </p>
   </div>
 </section>
 
 <section class="section section-tint" aria-labelledby="numbers">
   <div class="shell">
-    ${sectionHeading({ eyebrow: "The studio in numbers", title: "What we can actually claim", id: "numbers" })}
+    ${sectionHeading({ eyebrow: s.studio.numbersEyebrow, title: s.studio.numbersTitle, id: "numbers" })}
     <dl class="stat-grid">
-      <div><dt>Projects in this portfolio</dt><dd>${PROJECTS.length}</dd></div>
-      <div><dt>Completed and in use</dt><dd>${PROJECTS.filter((p) => p.status === "Completed").length}</dd></div>
-      <div><dt>People in the studio</dt><dd>${PEOPLE.length}</dd></div>
-      <div><dt>Projects taken per year</dt><dd>4</dd></div>
+      <div><dt>${s.studio.numbers.projects}</dt><dd>${projects.length}</dd></div>
+      <div><dt>${s.studio.numbers.completed}</dt><dd>${completed}</dd></div>
+      <div><dt>${s.studio.numbers.people}</dt><dd>${s.studio.people.length}</dd></div>
+      <div><dt>${s.studio.numbers.perYear}</dt><dd>4</dd></div>
     </dl>
-    <p class="fineprint">Figures count the work published on this site only; nothing is estimated.</p>
+    <p class="fineprint">${s.studio.fineprint}</p>
   </div>
 </section>
 `;
@@ -5248,21 +6595,22 @@ function studioPage() {
 function initials(name) {
   return name.split(" ").map((part) => part[0] ?? "").join("").slice(0, 2).toUpperCase();
 }
-function journalPage() {
+function journalPage(ctx) {
+  const { s, links, journal } = ctx;
   return html`
 <section class="page-head">
   <div class="shell">
-    <p class="eyebrow">Journal</p>
-    <h1 class="page-title">Notes from the drawing board</h1>
-    <p class="page-lede">Short essays on curves, craft and the arguments a building makes for itself.</p>
+    <p class="eyebrow">${s.journal.eyebrow}</p>
+    <h1 class="page-title">${s.journal.title}</h1>
+    <p class="page-lede">${s.journal.lede}</p>
   </div>
 </section>
 
 <section class="section section-flush">
   <div class="shell journal-page">
-    ${each(JOURNAL, (entry) => html`<article class="journal-entry" id="${entry.slug}">
+    ${each(journal, (entry) => html`<article class="journal-entry" id="${entry.slug}">
       <header class="journal-entry-head">
-        <p class="eyebrow"><time datetime="${entry.date}">${formatDate(entry.date)}</time> · ${entry.readingMinutes} min read</p>
+        <p class="eyebrow"><time datetime="${entry.date}">${date(ctx, entry.date)}</time> · ${s.journal.readMinutes(entry.readingMinutes)}</p>
         <h2 class="journal-entry-title">${entry.title}</h2>
       </header>
       <div class="prose">
@@ -5275,24 +6623,24 @@ function journalPage() {
 <section class="section cta-section">
   <div class="shell cta-inner">
     <div>
-      <h2 class="cta-title">Prefer to talk it through?</h2>
-      <p class="cta-lede">We answer letters, and we answer them properly.</p>
+      <h2 class="cta-title">${s.journal.ctaTitle}</h2>
+      <p class="cta-lede">${s.journal.ctaLede}</p>
     </div>
-    <a class="btn btn-primary btn-lg" href="/contact">Write to the studio<span class="btn-arrow" aria-hidden="true">→</span></a>
+    <a class="btn btn-primary btn-lg" href="${links.contact}">${s.journal.ctaButton}<span class="btn-arrow" aria-hidden="true">→</span></a>
   </div>
 </section>
 `;
 }
 
 // src/views/contact.ts
-var FIELD_ORDER = [
-  { key: "name", label: "Name" },
-  { key: "email", label: "Email" },
-  { key: "organisation", label: "Organisation" },
-  { key: "projectType", label: "Kind of project" },
-  { key: "budget", label: "Budget" },
-  { key: "message", label: "About the project" },
-  { key: "consent", label: "Permission to reply" }
+var FIELD_KEYS = [
+  "name",
+  "email",
+  "organisation",
+  "projectType",
+  "budget",
+  "message",
+  "consent"
 ];
 function fieldError(errors, key) {
   const message = errors[key];
@@ -5306,86 +6654,96 @@ function describedBy(errors, key, extra) {
 function invalid(errors, key) {
   return errors[key] ? ' aria-invalid="true"' : "";
 }
-function contactPage(state) {
+function contactPage(ctx, state) {
+  const { s, links } = ctx;
   const { values, errors, token } = state;
-  const errorList = FIELD_ORDER.filter((f) => errors[f.key]);
+  const errorList = FIELD_KEYS.filter((key) => errors[key]);
   const formError = errors.form;
   const hasErrors = errorList.length > 0 || Boolean(formError);
   const v = (key) => values[key] ?? "";
+  const label = (key) => s.contact.fields[key];
   return html`
 <section class="page-head">
   <div class="shell">
-    <p class="eyebrow">Enquiries</p>
-    <h1 class="page-title">Tell us about the site</h1>
-    <p class="page-lede">
-      The more specific you are — a slope, a tree, a room that has never worked — the better we can
-      answer. We reply to every enquiry within a week, including the ones we cannot take on.
-    </p>
+    <p class="eyebrow">${s.contact.eyebrow}</p>
+    <h1 class="page-title">${s.contact.title}</h1>
+    <p class="page-lede">${s.contact.lede}</p>
   </div>
 </section>
 
 <section class="section section-flush">
   <div class="shell contact-grid">
-    <form class="form" method="post" action="/contact" novalidate data-contact-form>
+    <form class="form" method="post" action="${links.contact}" novalidate data-contact-form
+          data-msg-name="${s.form.errors.name}"
+          data-msg-email="${s.form.errors.email}"
+          data-msg-project-type="${s.form.errors.projectType}"
+          data-msg-message="${s.form.errors.message}"
+          data-msg-consent="${s.form.errors.consent}"
+          data-msg-summary-one="${s.contact.errorSummaryFields(1)}"
+          data-msg-summary-many="${s.contact.errorSummaryFields(2).replace("2", "{n}")}">
       <input type="hidden" name="token" value="${token}" />
 
       ${hasErrors ? html`<div class="error-summary" role="alert" tabindex="-1" data-error-summary>
-            <h2 class="error-summary-title">${formError ? "Your enquiry was not sent" : html`Please check ${errorList.length} ${errorList.length === 1 ? "field" : "fields"}`}</h2>
+            <h2 class="error-summary-title">${formError ? s.contact.errorSummaryForm : s.contact.errorSummaryFields(errorList.length)}</h2>
             ${formError ? html`<p class="error-summary-form">${formError}</p>` : ""}
             ${errorList.length ? html`<ul>
-              ${each(errorList, (field) => html`<li><a href="#field-${field.key}">${field.label}: ${errors[field.key]}</a></li>`)}
+              ${each(errorList, (key) => html`<li><a href="#field-${key}">${label(key)}: ${errors[key]}</a></li>`)}
             </ul>` : ""}
           </div>` : ""}
 
       <div class="field">
-        <label class="field-label" for="field-name">Name <span class="req" aria-hidden="true">*</span></label>
+        <label class="field-label" for="field-name">${label("name")} <span class="req" aria-hidden="true">*</span></label>
         <input class="input" id="field-name" name="name" type="text" value="${v("name")}"
                autocomplete="name" required maxlength="80"${raw(invalid(errors, "name") + describedBy(errors, "name"))} />
         ${fieldError(errors, "name")}
       </div>
 
       <div class="field">
-        <label class="field-label" for="field-email">Email <span class="req" aria-hidden="true">*</span></label>
+        <label class="field-label" for="field-email">${label("email")} <span class="req" aria-hidden="true">*</span></label>
         <input class="input" id="field-email" name="email" type="email" value="${v("email")}"
                autocomplete="email" required maxlength="160"${raw(invalid(errors, "email") + describedBy(errors, "email"))} />
         ${fieldError(errors, "email")}
       </div>
 
       <div class="field">
-        <label class="field-label" for="field-organisation">Organisation <span class="opt">(optional)</span></label>
+        <label class="field-label" for="field-organisation">${label("organisation")} <span class="opt">${s.contact.optional}</span></label>
         <input class="input" id="field-organisation" name="organisation" type="text" value="${v("organisation")}"
                autocomplete="organization" maxlength="120"${raw(invalid(errors, "organisation") + describedBy(errors, "organisation"))} />
         ${fieldError(errors, "organisation")}
       </div>
 
       <div class="field">
-        <label class="field-label" for="field-projectType">Kind of project <span class="req" aria-hidden="true">*</span></label>
+        <label class="field-label" for="field-projectType">${label("projectType")} <span class="req" aria-hidden="true">*</span></label>
         <select class="input select" id="field-projectType" name="projectType" required${raw(
     invalid(errors, "projectType") + describedBy(errors, "projectType")
   )}>
-          <option value="">Choose one…</option>
-          ${each(PROJECT_TYPES, (type) => html`<option value="${type}"${raw(v("projectType") === type ? " selected" : "")}>${type}</option>`)}
+          <option value="">${s.contact.chooseOne}</option>
+          ${each(PROJECT_TYPE_KEYS, (key) => html`<option value="${key}"${raw(
+    v("projectType") === key ? " selected" : ""
+  )}>${s.contact.projectTypes[key]}</option>`)}
         </select>
         ${fieldError(errors, "projectType")}
       </div>
 
       <div class="field">
-        <label class="field-label" for="field-budget">Budget <span class="opt">(optional)</span></label>
+        <label class="field-label" for="field-budget">${label("budget")} <span class="opt">${s.contact.optional}</span></label>
         <select class="input select" id="field-budget" name="budget"${raw(
     invalid(errors, "budget") + describedBy(errors, "budget")
   )}>
-          <option value="">Rather not say yet</option>
-          ${each(BUDGETS, (budget) => html`<option value="${budget}"${raw(v("budget") === budget ? " selected" : "")}>${budget}</option>`)}
+          <option value="">${s.contact.budgetUndefined}</option>
+          ${each(BUDGET_KEYS, (key) => html`<option value="${key}"${raw(
+    v("budget") === key ? " selected" : ""
+  )}>${s.contact.budgets[key]}</option>`)}
         </select>
         ${fieldError(errors, "budget")}
       </div>
 
       <div class="field">
-        <label class="field-label" for="field-message">About the project <span class="req" aria-hidden="true">*</span></label>
+        <label class="field-label" for="field-message">${label("message")} <span class="req" aria-hidden="true">*</span></label>
         <textarea class="input textarea" id="field-message" name="message" rows="7" required maxlength="2000"${raw(
     invalid(errors, "message") + describedBy(errors, "message", "message-count")
   )}>${v("message")}</textarea>
-        <p class="field-hint" id="message-count" data-message-count>${v("message").length} / 2000 characters</p>
+        <p class="field-hint" id="message-count" data-message-count data-template="${s.contact.messageCount(0).replace("0", "{n}")}">${s.contact.messageCount(v("message").length)}</p>
         ${fieldError(errors, "message")}
       </div>
 
@@ -5394,56 +6752,52 @@ function contactPage(state) {
     v("consent") === "on" ? " checked" : ""
   )}${raw(invalid(errors, "consent") + describedBy(errors, "consent"))} required />
         <label class="field-label checkbox-label" for="field-consent">
-          I agree that Atelier Ronde may reply to me by email about this enquiry.
+          ${s.contact.consentLabel}
           <span class="req" aria-hidden="true">*</span>
         </label>
         ${fieldError(errors, "consent")}
       </div>
 
       <div class="hp" aria-hidden="true">
-        <label for="field-website">Leave this field empty</label>
+        <label for="field-website">${s.contact.honeypotLabel}</label>
         <input id="field-website" name="${HONEYPOT_FIELD}" type="text" tabindex="-1" autocomplete="off" />
       </div>
 
       <div class="form-actions">
-        <button class="btn btn-primary btn-lg" type="submit">Send enquiry<span class="btn-arrow" aria-hidden="true">→</span></button>
-        <p class="fineprint">We store your enquiry to answer it, and nothing else. No newsletter, no tracking.</p>
+        <button class="btn btn-primary btn-lg" type="submit">${s.contact.submit}<span class="btn-arrow" aria-hidden="true">→</span></button>
+        <p class="fineprint">${s.contact.fineprint}</p>
       </div>
     </form>
 
     <aside class="contact-aside">
-      <h2 class="aside-title">Or write directly</h2>
+      <h2 class="aside-title">${s.contact.asideDirect}</h2>
       <p><a class="link-arrow" href="mailto:studio@atelier-ronde.example">studio@atelier-ronde.example</a></p>
       <p class="contact-line">+351 21 000 0000</p>
       <p class="contact-line">Rua da Curva 14<br />1200-109 Lisboa<br />Portugal</p>
-      <h2 class="aside-title">Studio hours</h2>
-      <p class="contact-line">Monday to Thursday, 09:00 – 18:00 WET.<br />Visits by appointment; the model shelf is worth it.</p>
-      <h2 class="aside-title">What happens next</h2>
+      <h2 class="aside-title">${s.contact.asideHours}</h2>
+      <p class="contact-line">${s.contact.asideHoursText}</p>
+      <h2 class="aside-title">${s.contact.asideNext}</h2>
       <ol class="steps">
-        <li>We read it and reply within a week.</li>
-        <li>If it fits, a call and a site visit — no fee.</li>
-        <li>If it does not, we say so and suggest someone better placed.</li>
+        ${each(s.contact.steps, (step) => html`<li>${step}</li>`)}
       </ol>
     </aside>
   </div>
 </section>
 `;
 }
-function thankYouPage(reference) {
+function thankYouPage(ctx, reference) {
+  const { s, links } = ctx;
   return html`
 <section class="section thankyou">
   <div class="shell thankyou-inner">
     <div class="thankyou-mark" aria-hidden="true">
       <span></span>
     </div>
-    <h1 class="page-title">Thank you — your enquiry is with us</h1>
-    <p class="page-lede">
-      Reference <strong>${reference}</strong>. We reply to every enquiry within a week, usually
-      sooner. If you need to add anything, reply to the confirmation email or quote the reference above.
-    </p>
+    <h1 class="page-title">${s.contact.thankYouTitle}</h1>
+    <p class="page-lede">${s.contact.thankYouLede(reference)}</p>
     <div class="thankyou-actions">
-      <a class="btn btn-primary" href="/projects">Look at the work meanwhile<span class="btn-arrow" aria-hidden="true">→</span></a>
-      <a class="btn btn-ghost" href="/">Back to the studio</a>
+      <a class="btn btn-primary" href="${links.projects}">${s.contact.thankYouCta}<span class="btn-arrow" aria-hidden="true">→</span></a>
+      <a class="btn btn-ghost" href="${links.home}">${s.contact.thankYouBack}</a>
     </div>
   </div>
 </section>
@@ -5451,38 +6805,33 @@ function thankYouPage(reference) {
 }
 
 // src/views/errors.ts
-function notFoundPage() {
+function notFoundPage(ctx) {
+  const { s, links } = ctx;
   return html`
 <section class="section notfound">
   <div class="shell notfound-inner">
     <p class="notfound-code" aria-hidden="true">404</p>
-    <h1 class="page-title">This page has no floor plan</h1>
-    <p class="page-lede">
-      The address you asked for is not part of the building. It may have been renamed, or the
-      drawing may never have existed.
-    </p>
+    <h1 class="page-title">${s.errors.notFoundTitle}</h1>
+    <p class="page-lede">${s.errors.notFoundLede}</p>
     <div class="thankyou-actions">
-      <a class="btn btn-primary" href="/projects">Browse the projects<span class="btn-arrow" aria-hidden="true">→</span></a>
-      <a class="btn btn-ghost" href="/">Back to the studio</a>
+      <a class="btn btn-primary" href="${links.projects}">${s.errors.notFoundCta}<span class="btn-arrow" aria-hidden="true">→</span></a>
+      <a class="btn btn-ghost" href="${links.home}">${s.errors.backHome}</a>
     </div>
   </div>
 </section>
 `;
 }
-function serverErrorPage() {
+function serverErrorPage(ctx) {
+  const { s, links } = ctx;
   return html`
 <section class="section notfound">
   <div class="shell notfound-inner">
     <p class="notfound-code" aria-hidden="true">500</p>
-    <h1 class="page-title">Something went wrong at our end</h1>
-    <p class="page-lede">
-      The page could not be drawn just now. Nothing you sent has been lost if you were submitting
-      the enquiry form — please try again, or write to
-      <a href="mailto:studio@atelier-ronde.example">studio@atelier-ronde.example</a>.
-    </p>
+    <h1 class="page-title">${s.errors.serverTitle}</h1>
+    <p class="page-lede">${s.errors.serverLede}</p>
     <div class="thankyou-actions">
-      <a class="btn btn-primary" href="/">Back to the studio</a>
-      <a class="btn btn-ghost" href="/contact">Write to us instead</a>
+      <a class="btn btn-primary" href="${links.home}">${s.errors.serverCta}</a>
+      <a class="btn btn-ghost" href="${links.contact}">${s.errors.serverSecondary}</a>
     </div>
   </div>
 </section>
@@ -5517,6 +6866,7 @@ var PORT = Number(process.env.PORT ?? 4321);
 var HOST = process.env.HOST ?? "127.0.0.1";
 var MAX_BODY_BYTES = 32 * 1024;
 var IP_PEPPER = process.env.IP_PEPPER ?? (0, import_node_crypto3.randomBytes)(16).toString("hex");
+var ORIGIN = process.env.SITE_ORIGIN ?? "https://atelier-ronde.example";
 var attemptLimiter = new RateLimiter(30, 10 * 60 * 1e3);
 var submitLimiter = new RateLimiter(3, 60 * 60 * 1e3);
 var MIME = {
@@ -5549,15 +6899,41 @@ function securityHeaders(nonce) {
     "Cross-Origin-Opener-Policy": "same-origin"
   };
 }
-function renderPage(res, rendered, meta) {
+function buildCtx(match) {
+  const pack = packFor(match.locale);
+  return {
+    locale: match.locale,
+    s: pack.strings,
+    content: pack.content,
+    projects: projectsFor(pack.content),
+    journal: journalFor(pack.content),
+    path: match.path,
+    links: {
+      home: pathFor(match.locale, "home"),
+      projects: pathFor(match.locale, "projects"),
+      projectBase: `${pathFor(match.locale, "project", "")}`,
+      studio: pathFor(match.locale, "studio"),
+      journal: pathFor(match.locale, "journal"),
+      contact: pathFor(match.locale, "contact"),
+      thankYou: pathFor(match.locale, "thankYou")
+    },
+    alternates: alternatePaths(match)
+  };
+}
+function fallbackCtx(pathname) {
+  const locale = LOCALES.find((candidate) => candidate !== DEFAULT_LOCALE && pathname.startsWith(`/${candidate}`)) ?? DEFAULT_LOCALE;
+  return buildCtx({ locale, page: "home", path: pathname });
+}
+function renderPage(res, ctx, page, rendered, meta) {
   const nonce = res.getHeader("x-nonce");
-  const page = layout({ meta, nonce, body: rendered.body });
+  const doc = layout({ ctx, meta, nonce, body: rendered.body, page });
   res.writeHead(rendered.status, {
     "Content-Type": "text/html; charset=utf-8",
+    "Content-Language": LOCALE_TAG[ctx.locale],
     "Cache-Control": rendered.status === 200 ? "no-cache" : "no-store",
     ...rendered.headers
   });
-  res.end(page.value);
+  res.end(doc.value);
 }
 function clientIp(req) {
   const forwarded = req.headers["x-forwarded-for"];
@@ -5632,20 +7008,51 @@ async function serveStatic(pathname, res) {
   }
 }
 function sitemap() {
-  const paths = [
-    "/",
-    "/projects",
-    "/studio",
-    "/journal",
-    "/contact",
-    ...PROJECTS.map((p) => `/projects/${p.slug}`)
-  ];
-  const urls = paths.map((p) => `  <url><loc>https://atelier-ronde.example${p}</loc></url>`).join("\n");
+  const entries = [];
+  const pages = ["home", "projects", "studio", "journal", "contact"];
+  const emit = (locale, page, slug) => {
+    const match = { locale, page, slug, path: pathFor(locale, page, slug) };
+    const alternates = alternatePaths(match);
+    const links = LOCALES.map(
+      (alt) => `    <xhtml:link rel="alternate" hreflang="${LOCALE_TAG[alt]}" href="${ORIGIN}${alternates[alt]}" />`
+    ).join("\n");
+    return `  <url>
+    <loc>${ORIGIN}${alternates[locale]}</loc>
+${links}
+    <xhtml:link rel="alternate" hreflang="x-default" href="${ORIGIN}${alternates.fr}" />
+  </url>`;
+  };
+  const slugs = projectsFor(packFor(DEFAULT_LOCALE).content).map((project) => project.slug);
+  for (const locale of LOCALES) {
+    for (const page of pages) entries.push(emit(locale, page));
+    for (const slug of slugs) entries.push(emit(locale, "project", slug));
+  }
   return `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${urls}
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+${entries.join("\n")}
 </urlset>
 `;
+}
+function metaFor(ctx, page, project) {
+  const { s } = ctx;
+  switch (page) {
+    case "home":
+      return { ...s.meta.home, head: void 0 };
+    case "projects":
+      return s.meta.projects;
+    case "project":
+      return project ? s.meta.project(project.title, project.summary) : s.meta.projects;
+    case "studio":
+      return s.meta.studio;
+    case "journal":
+      return s.meta.journal;
+    case "contact":
+      return s.meta.contact;
+    case "thankYou":
+      return { ...s.meta.thankYou, noindex: true };
+    default:
+      return s.meta.notFound;
+  }
 }
 async function handle(req, res) {
   const nonce = (0, import_node_crypto3.randomBytes)(16).toString("base64");
@@ -5663,7 +7070,7 @@ async function handle(req, res) {
     res.writeHead(200, { "Content-Type": "text/plain; charset=utf-8" });
     res.end(`User-agent: *
 Allow: /
-Sitemap: https://atelier-ronde.example/sitemap.xml
+Sitemap: ${ORIGIN}/sitemap.xml
 `);
     return;
   }
@@ -5674,110 +7081,123 @@ Sitemap: https://atelier-ronde.example/sitemap.xml
   }
   if (pathname === "/healthz") {
     res.writeHead(200, { "Content-Type": "application/json; charset=utf-8" });
-    res.end(JSON.stringify({ ok: true, projects: PROJECTS.length }));
-    return;
-  }
-  if (pathname === "/" && req.method === "GET") {
-    renderPage(res, { status: 200, body: homePage() }, {
-      title: "Atelier Ronde",
-      description: "Atelier Ronde is the Lisbon studio of architect Mirea Solano \u2014 buildings drawn as circles, arcs and continuous walls.",
-      path: "/"
-    });
-    return;
-  }
-  if (pathname === "/projects" && req.method === "GET") {
-    const filters = parseFilters(url.searchParams);
-    const results = filterProjects(PROJECTS, filters);
-    const search = filters.q ? ` matching \u201C${filters.q}\u201D` : "";
-    renderPage(res, { status: 200, body: projectsPage(filters, results) }, {
-      title: "Work",
-      description: `Selected projects by Atelier Ronde${search}.`,
-      path: "/projects"
-    });
-    return;
-  }
-  const projectMatch = /^\/projects\/([a-z0-9-]+)$/.exec(pathname);
-  if (projectMatch && req.method === "GET") {
-    const project = getProject(projectMatch[1]);
-    if (project) {
-      renderPage(res, { status: 200, body: projectPage(project) }, {
-        title: project.title,
-        description: project.summary,
-        path: `/projects/${project.slug}`
-      });
-      return;
-    }
-  }
-  if (pathname === "/studio" && req.method === "GET") {
-    renderPage(res, { status: 200, body: studioPage() }, {
-      title: "Studio",
-      description: "Mirea Solano and five colleagues in Lisbon: a small studio for buildings that curve.",
-      path: "/studio"
-    });
-    return;
-  }
-  if (pathname === "/journal" && req.method === "GET") {
-    renderPage(res, { status: 200, body: journalPage() }, {
-      title: "Journal",
-      description: "Short essays on curves, craft and the arguments a building makes for itself.",
-      path: "/journal"
-    });
-    return;
-  }
-  if (pathname === "/contact" && req.method === "GET") {
-    renderPage(
-      res,
-      {
-        status: 200,
-        body: contactPage({ values: {}, errors: {}, token: issueToken() })
-      },
-      {
-        title: "Enquiries",
-        description: "Write to Atelier Ronde about a site, a brief or a room that has never worked.",
-        path: "/contact"
-      }
+    res.end(
+      JSON.stringify({
+        ok: true,
+        locales: LOCALES,
+        projects: projectsFor(packFor(DEFAULT_LOCALE).content).length
+      })
     );
     return;
   }
-  if (pathname === "/contact/thank-you" && req.method === "GET") {
-    const reference = (url.searchParams.get("ref") ?? "").slice(0, 40);
-    if (!/^RND-\d{8}-[0-9A-F]{4}$/.test(reference)) {
-      renderPage(res, { status: 400, body: notFoundPage() }, {
-        title: "Enquiry not found",
-        description: "That reference is not valid.",
-        path: "/contact/thank-you",
-        noindex: true
-      });
-      return;
-    }
-    renderPage(res, { status: 200, body: thankYouPage(reference) }, {
-      title: "Thank you",
-      description: "Your enquiry is with the studio.",
-      path: "/contact/thank-you",
+  const legacy = LEGACY_REDIRECTS[pathname];
+  if (legacy) {
+    res.writeHead(301, { Location: `${legacy}${url.search}` });
+    res.end();
+    return;
+  }
+  const match = matchRoute(pathname);
+  if (!match) {
+    const ctx2 = fallbackCtx(pathname);
+    renderPage(res, ctx2, "home", { status: 404, body: notFoundPage(ctx2) }, {
+      ...ctx2.s.meta.notFound,
       noindex: true
     });
     return;
   }
-  if (pathname === "/contact" && req.method === "POST") {
+  const ctx = buildCtx(match);
+  if (match.page === "home" && req.method === "GET") {
+    renderPage(res, ctx, "home", { status: 200, body: homePage(ctx) }, metaFor(ctx, "home"));
+    return;
+  }
+  if (match.page === "projects" && req.method === "GET") {
+    const filters = parseFilters(url.searchParams, TYPOLOGY_KEYS);
+    const results = filterProjects(ctx.projects, filters);
+    renderPage(
+      res,
+      ctx,
+      "projects",
+      { status: 200, body: projectsPage(ctx, filters, results) },
+      metaFor(ctx, "projects")
+    );
+    return;
+  }
+  if (match.page === "project" && req.method === "GET") {
+    const project = getProject(ctx.projects, match.slug ?? "");
+    if (project) {
+      renderPage(
+        res,
+        ctx,
+        "project",
+        { status: 200, body: projectPage(ctx, project) },
+        metaFor(ctx, "project", project)
+      );
+      return;
+    }
+    renderPage(res, ctx, "project", { status: 404, body: notFoundPage(ctx) }, {
+      ...ctx.s.meta.notFound,
+      noindex: true
+    });
+    return;
+  }
+  if (match.page === "studio" && req.method === "GET") {
+    renderPage(res, ctx, "studio", { status: 200, body: studioPage(ctx) }, metaFor(ctx, "studio"));
+    return;
+  }
+  if (match.page === "journal" && req.method === "GET") {
+    renderPage(res, ctx, "journal", { status: 200, body: journalPage(ctx) }, metaFor(ctx, "journal"));
+    return;
+  }
+  if (match.page === "contact" && req.method === "GET") {
+    renderPage(
+      res,
+      ctx,
+      "contact",
+      {
+        status: 200,
+        body: contactPage(ctx, { values: {}, errors: {}, token: issueToken() })
+      },
+      metaFor(ctx, "contact")
+    );
+    return;
+  }
+  if (match.page === "thankYou" && req.method === "GET") {
+    const reference = (url.searchParams.get("ref") ?? "").slice(0, 40);
+    if (!/^RND-\d{8}-[0-9A-F]{4}$/.test(reference)) {
+      renderPage(res, ctx, "thankYou", { status: 400, body: notFoundPage(ctx) }, {
+        ...ctx.s.meta.notFound,
+        noindex: true
+      });
+      return;
+    }
+    renderPage(
+      res,
+      ctx,
+      "thankYou",
+      { status: 200, body: thankYouPage(ctx, reference) },
+      metaFor(ctx, "thankYou")
+    );
+    return;
+  }
+  if (match.page === "contact" && req.method === "POST") {
+    const { s } = ctx;
     const ip = clientIp(req);
     const limit = attemptLimiter.check(ip);
     if (!limit.allowed) {
       renderPage(
         res,
+        ctx,
+        "contact",
         {
           status: 429,
           headers: { "Retry-After": String(limit.retryAfterSeconds) },
-          body: contactPage({
+          body: contactPage(ctx, {
             values: {},
-            errors: {
-              form: `Too many enquiries from this connection. Please try again in ${Math.ceil(
-                limit.retryAfterSeconds / 60
-              )} minutes.`
-            },
+            errors: { form: s.form.errors.tooMany(Math.ceil(limit.retryAfterSeconds / 60)) },
             token: issueToken()
           })
         },
-        { title: "Too many enquiries", description: "Please wait before trying again.", path: "/contact", noindex: true }
+        { ...s.meta.tooMany, noindex: true }
       );
       return;
     }
@@ -5785,52 +7205,53 @@ Sitemap: https://atelier-ronde.example/sitemap.xml
     try {
       fields = toFieldMap(await readBody(req));
     } catch (error) {
-      const message = error.message === "BODY_TOO_LARGE" ? "That message was too long to send. Please keep it under 2000 characters." : "The form could not be read. Please try again.";
+      const message = error.message === "BODY_TOO_LARGE" ? s.form.errors.bodyTooLarge : s.form.errors.badBody;
       renderPage(
         res,
-        {
-          status: 400,
-          body: contactPage({ values: {}, errors: { form: message }, token: issueToken() })
-        },
-        { title: "Enquiry not sent", description: "Please check the form.", path: "/contact", noindex: true }
+        ctx,
+        "contact",
+        { status: 400, body: contactPage(ctx, { values: {}, errors: { form: message }, token: issueToken() }) },
+        { ...s.meta.notSent, noindex: true }
       );
       return;
     }
     if ((fields.website ?? "").trim() !== "") {
-      res.writeHead(303, { Location: `/contact/thank-you?ref=${makeFakeReference()}` });
+      res.writeHead(303, { Location: `${ctx.links.thankYou}?ref=${makeFakeReference()}` });
       res.end();
       return;
     }
     if (!verifyToken(fields.token)) {
       renderPage(
         res,
+        ctx,
+        "contact",
         {
           status: 400,
-          body: contactPage({
+          body: contactPage(ctx, {
             values: safeEcho(fields),
-            errors: {
-              form: "This form has expired. Please send your enquiry again \u2014 the text below is kept."
-            },
+            errors: { form: s.form.errors.expired },
             token: issueToken()
           })
         },
-        { title: "Form expired", description: "Please resend your enquiry.", path: "/contact", noindex: true }
+        { ...s.meta.expired, noindex: true }
       );
       return;
     }
-    const result = validateEnquiry(fields);
+    const result = validateEnquiry(fields, s.form.errors);
     if (!result.ok || !result.data) {
       renderPage(
         res,
+        ctx,
+        "contact",
         {
           status: 400,
-          body: contactPage({
+          body: contactPage(ctx, {
             values: safeEcho(fields),
             errors: result.errors,
             token: issueToken()
           })
         },
-        { title: "Please check the form", description: "Some details need attention.", path: "/contact", noindex: true }
+        { ...s.meta.invalid, noindex: true }
       );
       return;
     }
@@ -5838,39 +7259,36 @@ Sitemap: https://atelier-ronde.example/sitemap.xml
     if (!submitLimit.allowed) {
       renderPage(
         res,
+        ctx,
+        "contact",
         {
           status: 429,
           headers: { "Retry-After": String(submitLimit.retryAfterSeconds) },
-          body: contactPage({
+          body: contactPage(ctx, {
             values: safeEcho(fields),
-            errors: {
-              form: `The studio has received several enquiries from this connection. Please try again in ${Math.ceil(
-                submitLimit.retryAfterSeconds / 60
-              )} minutes, or email studio@atelier-ronde.example directly.`
-            },
+            errors: { form: s.form.errors.rateLimited(Math.ceil(submitLimit.retryAfterSeconds / 60)) },
             token: issueToken()
           })
         },
-        { title: "Enquiry not sent", description: "Please wait before sending again.", path: "/contact", noindex: true }
+        { ...s.meta.notSent, noindex: true }
       );
       return;
     }
     const stored = await saveEnquiry(result.data, {
       userAgent: String(req.headers["user-agent"] ?? ""),
-      ipHash: hashIp(ip)
+      ipHash: hashIp(ip),
+      locale: ctx.locale
     });
-    console.log(`[enquiry] ${stored.reference} received (${result.data.projectType})`);
+    console.log(`[enquiry] ${stored.reference} received (${ctx.locale}, ${result.data.projectType})`);
     res.writeHead(303, {
-      Location: `/contact/thank-you?ref=${encodeURIComponent(stored.reference)}`,
+      Location: `${ctx.links.thankYou}?ref=${encodeURIComponent(stored.reference)}`,
       "Cache-Control": "no-store"
     });
     res.end();
     return;
   }
-  renderPage(res, { status: 404, body: notFoundPage() }, {
-    title: "Page not found",
-    description: "That page does not exist.",
-    path: pathname.slice(0, 120),
+  renderPage(res, ctx, "home", { status: 404, body: notFoundPage(ctx) }, {
+    ...ctx.s.meta.notFound,
     noindex: true
   });
 }
@@ -5883,14 +7301,17 @@ function createApp() {
     handle(req, res).catch((error) => {
       console.error("[error]", error);
       try {
+        const ctx = fallbackCtx(req.url ?? "/");
         const nonce = res.getHeader("x-nonce");
-        const page = layout({
-          meta: { title: "Server error", description: "Something went wrong.", path: "/", noindex: true },
+        const doc = layout({
+          ctx,
+          meta: { ...ctx.s.meta.serverError, noindex: true },
           nonce,
-          body: serverErrorPage()
+          body: serverErrorPage(ctx),
+          page: "home"
         });
         res.writeHead(500, { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" });
-        res.end(page.value);
+        res.end(doc.value);
       } catch {
         res.writeHead(500, { "Content-Type": "text/plain; charset=utf-8" });
         res.end("Internal server error");
@@ -5909,7 +7330,7 @@ function isEntryPoint() {
 if (isEntryPoint()) {
   const server = createApp();
   server.listen(PORT, HOST, () => {
-    console.log(`Atelier Ronde running at http://${HOST}:${PORT}`);
+    console.log(`Atelier Ronde running at http://${HOST}:${PORT} (fr at /, en at /en, es at /es)`);
   });
   const shutdown = () => {
     console.log("\nClosing\u2026");

@@ -2,8 +2,8 @@
  * Atelier Ronde — HTTP server.
  *
  * Plain Node http + native TypeScript execution: no build step, no framework.
- * Routes render server-side HTML; the only client script is progressive
- * enhancement (theme toggle, live character count, inline validation).
+ * French is the original language and lives at the root; English and Spanish
+ * are path-prefixed (/en/…, /es/…) with translated segments.
  */
 
 import { createServer, type IncomingMessage, type ServerResponse } from 'node:http';
@@ -13,13 +13,27 @@ import { createHash, randomBytes } from 'node:crypto';
 import { extname, join, resolve, sep } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
-import { PROJECTS, getProject } from './data/projects.ts';
-import { parseFilters, filterProjects } from './lib/query.ts';
+import { getProject, journalFor, projectsFor, TYPOLOGY_KEYS } from './data/projects.ts';
+import { filterProjects, parseFilters, type Filters } from './lib/query.ts';
 import type { SafeHtml } from './lib/html.ts';
 import { RateLimiter, saveEnquiry } from './lib/store.ts';
 import { issueToken, verifyToken } from './lib/tokens.ts';
 import { safeEcho, toFieldMap, validateEnquiry } from './lib/validation.ts';
-import { layout } from './views/layout.ts';
+import {
+  DEFAULT_LOCALE,
+  LEGACY_REDIRECTS,
+  LOCALES,
+  LOCALE_TAG,
+  alternatePaths,
+  matchRoute,
+  pathFor,
+  type Locale,
+  type PageKey,
+  type RouteMatch,
+} from './i18n/locales.ts';
+import { packFor } from './i18n/index.ts';
+import { layout, type PageMeta } from './views/layout.ts';
+import type { Ctx } from './views/context.ts';
 import { homePage } from './views/home.ts';
 import { projectPage, projectsPage } from './views/projects.ts';
 import { journalPage, studioPage } from './views/about.ts';
@@ -61,6 +75,7 @@ const PORT = Number(process.env.PORT ?? 4321);
 const HOST = process.env.HOST ?? '127.0.0.1';
 const MAX_BODY_BYTES = 32 * 1024;
 const IP_PEPPER = process.env.IP_PEPPER ?? randomBytes(16).toString('hex');
+const ORIGIN = process.env.SITE_ORIGIN ?? 'https://atelier-ronde.example';
 
 // Two limits: a loose one on attempts (typo-tolerant) and a tight one on
 // enquiries actually accepted, so fixing a typo five times is never blocked.
@@ -105,26 +120,60 @@ function securityHeaders(nonce: string): Record<string, string> {
   };
 }
 
+function buildCtx(match: RouteMatch): Ctx {
+  const pack = packFor(match.locale);
+  return {
+    locale: match.locale,
+    s: pack.strings,
+    content: pack.content,
+    projects: projectsFor(pack.content),
+    journal: journalFor(pack.content),
+    path: match.path,
+    links: {
+      home: pathFor(match.locale, 'home'),
+      projects: pathFor(match.locale, 'projects'),
+      projectBase: `${pathFor(match.locale, 'project', '')}`,
+      studio: pathFor(match.locale, 'studio'),
+      journal: pathFor(match.locale, 'journal'),
+      contact: pathFor(match.locale, 'contact'),
+      thankYou: pathFor(match.locale, 'thankYou'),
+    },
+    alternates: alternatePaths(match),
+  };
+}
+
+/** A context for pages that exist outside the route table (404, 500). */
+function fallbackCtx(pathname: string): Ctx {
+  const locale: Locale =
+    LOCALES.find((candidate) => candidate !== DEFAULT_LOCALE && pathname.startsWith(`/${candidate}`)) ??
+    DEFAULT_LOCALE;
+  return buildCtx({ locale, page: 'home', path: pathname });
+}
+
 function renderPage(
   res: ServerResponse,
+  ctx: Ctx,
+  page: PageKey,
   rendered: Rendered,
-  meta: Parameters<typeof layout>[0]['meta'],
+  meta: PageMeta,
 ): void {
   const nonce = res.getHeader('x-nonce') as string;
-  const page = layout({ meta, nonce, body: rendered.body });
+  const doc = layout({ ctx, meta, nonce, body: rendered.body, page });
   res.writeHead(rendered.status, {
     'Content-Type': 'text/html; charset=utf-8',
+    'Content-Language': LOCALE_TAG[ctx.locale],
     'Cache-Control': rendered.status === 200 ? 'no-cache' : 'no-store',
     ...rendered.headers,
   });
-  res.end(page.value);
+  res.end(doc.value);
 }
 
 function clientIp(req: IncomingMessage): string {
   const forwarded = req.headers['x-forwarded-for'];
-  const raw = typeof forwarded === 'string' && forwarded.length > 0
-    ? forwarded.split(',')[0]!.trim()
-    : (req.socket.remoteAddress ?? 'unknown');
+  const raw =
+    typeof forwarded === 'string' && forwarded.length > 0
+      ? forwarded.split(',')[0]!.trim()
+      : (req.socket.remoteAddress ?? 'unknown');
   return raw;
 }
 
@@ -205,18 +254,49 @@ async function serveStatic(pathname: string, res: ServerResponse): Promise<boole
 }
 
 function sitemap(): string {
-  const paths = [
-    '/',
-    '/projects',
-    '/studio',
-    '/journal',
-    '/contact',
-    ...PROJECTS.map((p) => `/projects/${p.slug}`),
-  ];
-  const urls = paths
-    .map((p) => `  <url><loc>https://atelier-ronde.example${p}</loc></url>`)
-    .join('\n');
-  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`;
+  const entries: string[] = [];
+  const pages: PageKey[] = ['home', 'projects', 'studio', 'journal', 'contact'];
+
+  const emit = (locale: Locale, page: PageKey, slug?: string): string => {
+    const match: RouteMatch = { locale, page, slug, path: pathFor(locale, page, slug) };
+    const alternates = alternatePaths(match);
+    const links = LOCALES.map(
+      (alt) =>
+        `    <xhtml:link rel="alternate" hreflang="${LOCALE_TAG[alt]}" href="${ORIGIN}${alternates[alt]}" />`,
+    ).join('\n');
+    return `  <url>\n    <loc>${ORIGIN}${alternates[locale]}</loc>\n${links}\n    <xhtml:link rel="alternate" hreflang="x-default" href="${ORIGIN}${alternates.fr}" />\n  </url>`;
+  };
+
+  const slugs = projectsFor(packFor(DEFAULT_LOCALE).content).map((project) => project.slug);
+
+  for (const locale of LOCALES) {
+    for (const page of pages) entries.push(emit(locale, page));
+    for (const slug of slugs) entries.push(emit(locale, 'project', slug));
+  }
+
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${entries.join('\n')}\n</urlset>\n`;
+}
+
+function metaFor(ctx: Ctx, page: PageKey, project?: { title: string; summary: string }): PageMeta {
+  const { s } = ctx;
+  switch (page) {
+    case 'home':
+      return { ...s.meta.home, head: undefined };
+    case 'projects':
+      return s.meta.projects;
+    case 'project':
+      return project ? s.meta.project(project.title, project.summary) : s.meta.projects;
+    case 'studio':
+      return s.meta.studio;
+    case 'journal':
+      return s.meta.journal;
+    case 'contact':
+      return s.meta.contact;
+    case 'thankYou':
+      return { ...s.meta.thankYou, noindex: true };
+    default:
+      return s.meta.notFound;
+  }
 }
 
 async function handle(req: IncomingMessage, res: ServerResponse): Promise<void> {
@@ -236,7 +316,7 @@ async function handle(req: IncomingMessage, res: ServerResponse): Promise<void> 
 
   if (pathname === '/robots.txt') {
     res.writeHead(200, { 'Content-Type': 'text/plain; charset=utf-8' });
-    res.end(`User-agent: *\nAllow: /\nSitemap: https://atelier-ronde.example/sitemap.xml\n`);
+    res.end(`User-agent: *\nAllow: /\nSitemap: ${ORIGIN}/sitemap.xml\n`);
     return;
   }
 
@@ -248,120 +328,135 @@ async function handle(req: IncomingMessage, res: ServerResponse): Promise<void> 
 
   if (pathname === '/healthz') {
     res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
-    res.end(JSON.stringify({ ok: true, projects: PROJECTS.length }));
-    return;
-  }
-
-  if (pathname === '/' && req.method === 'GET') {
-    renderPage(res, { status: 200, body: homePage() }, {
-      title: 'Atelier Ronde',
-      description:
-        'Atelier Ronde is the Lisbon studio of architect Mirea Solano — buildings drawn as circles, arcs and continuous walls.',
-      path: '/',
-    });
-    return;
-  }
-
-  if (pathname === '/projects' && req.method === 'GET') {
-    const filters = parseFilters(url.searchParams);
-    const results = filterProjects(PROJECTS, filters);
-    const search = filters.q ? ` matching “${filters.q}”` : '';
-    renderPage(res, { status: 200, body: projectsPage(filters, results) }, {
-      title: 'Work',
-      description: `Selected projects by Atelier Ronde${search}.`,
-      path: '/projects',
-    });
-    return;
-  }
-
-  const projectMatch = /^\/projects\/([a-z0-9-]+)$/.exec(pathname);
-  if (projectMatch && req.method === 'GET') {
-    const project = getProject(projectMatch[1]!);
-    if (project) {
-      renderPage(res, { status: 200, body: projectPage(project) }, {
-        title: project.title,
-        description: project.summary,
-        path: `/projects/${project.slug}`,
-      });
-      return;
-    }
-  }
-
-  if (pathname === '/studio' && req.method === 'GET') {
-    renderPage(res, { status: 200, body: studioPage() }, {
-      title: 'Studio',
-      description:
-        'Mirea Solano and five colleagues in Lisbon: a small studio for buildings that curve.',
-      path: '/studio',
-    });
-    return;
-  }
-
-  if (pathname === '/journal' && req.method === 'GET') {
-    renderPage(res, { status: 200, body: journalPage() }, {
-      title: 'Journal',
-      description: 'Short essays on curves, craft and the arguments a building makes for itself.',
-      path: '/journal',
-    });
-    return;
-  }
-
-  if (pathname === '/contact' && req.method === 'GET') {
-    renderPage(
-      res,
-      {
-        status: 200,
-        body: contactPage({ values: {}, errors: {}, token: issueToken() }),
-      },
-      {
-        title: 'Enquiries',
-        description: 'Write to Atelier Ronde about a site, a brief or a room that has never worked.',
-        path: '/contact',
-      },
+    res.end(
+      JSON.stringify({
+        ok: true,
+        locales: LOCALES,
+        projects: projectsFor(packFor(DEFAULT_LOCALE).content).length,
+      }),
     );
     return;
   }
 
-  if (pathname === '/contact/thank-you' && req.method === 'GET') {
-    const reference = (url.searchParams.get('ref') ?? '').slice(0, 40);
-    if (!/^RND-\d{8}-[0-9A-F]{4}$/.test(reference)) {
-      renderPage(res, { status: 400, body: notFoundPage() }, {
-        title: 'Enquiry not found',
-        description: 'That reference is not valid.',
-        path: '/contact/thank-you',
-        noindex: true,
-      });
-      return;
-    }
-    renderPage(res, { status: 200, body: thankYouPage(reference) }, {
-      title: 'Thank you',
-      description: 'Your enquiry is with the studio.',
-      path: '/contact/thank-you',
+  const legacy = LEGACY_REDIRECTS[pathname];
+  if (legacy) {
+    res.writeHead(301, { Location: `${legacy}${url.search}` });
+    res.end();
+    return;
+  }
+
+  const match = matchRoute(pathname);
+
+  if (!match) {
+    const ctx = fallbackCtx(pathname);
+    renderPage(res, ctx, 'home', { status: 404, body: notFoundPage(ctx) }, {
+      ...ctx.s.meta.notFound,
       noindex: true,
     });
     return;
   }
 
-  if (pathname === '/contact' && req.method === 'POST') {
+  const ctx = buildCtx(match);
+
+  if (match.page === 'home' && req.method === 'GET') {
+    renderPage(res, ctx, 'home', { status: 200, body: homePage(ctx) }, metaFor(ctx, 'home'));
+    return;
+  }
+
+  if (match.page === 'projects' && req.method === 'GET') {
+    const filters: Filters = parseFilters(url.searchParams, TYPOLOGY_KEYS);
+    const results = filterProjects(ctx.projects, filters);
+    renderPage(
+      res,
+      ctx,
+      'projects',
+      { status: 200, body: projectsPage(ctx, filters, results) },
+      metaFor(ctx, 'projects'),
+    );
+    return;
+  }
+
+  if (match.page === 'project' && req.method === 'GET') {
+    const project = getProject(ctx.projects, match.slug ?? '');
+    if (project) {
+      renderPage(
+        res,
+        ctx,
+        'project',
+        { status: 200, body: projectPage(ctx, project) },
+        metaFor(ctx, 'project', project),
+      );
+      return;
+    }
+    renderPage(res, ctx, 'project', { status: 404, body: notFoundPage(ctx) }, {
+      ...ctx.s.meta.notFound,
+      noindex: true,
+    });
+    return;
+  }
+
+  if (match.page === 'studio' && req.method === 'GET') {
+    renderPage(res, ctx, 'studio', { status: 200, body: studioPage(ctx) }, metaFor(ctx, 'studio'));
+    return;
+  }
+
+  if (match.page === 'journal' && req.method === 'GET') {
+    renderPage(res, ctx, 'journal', { status: 200, body: journalPage(ctx) }, metaFor(ctx, 'journal'));
+    return;
+  }
+
+  if (match.page === 'contact' && req.method === 'GET') {
+    renderPage(
+      res,
+      ctx,
+      'contact',
+      {
+        status: 200,
+        body: contactPage(ctx, { values: {}, errors: {}, token: issueToken() }),
+      },
+      metaFor(ctx, 'contact'),
+    );
+    return;
+  }
+
+  if (match.page === 'thankYou' && req.method === 'GET') {
+    const reference = (url.searchParams.get('ref') ?? '').slice(0, 40);
+    if (!/^RND-\d{8}-[0-9A-F]{4}$/.test(reference)) {
+      renderPage(res, ctx, 'thankYou', { status: 400, body: notFoundPage(ctx) }, {
+        ...ctx.s.meta.notFound,
+        noindex: true,
+      });
+      return;
+    }
+    renderPage(
+      res,
+      ctx,
+      'thankYou',
+      { status: 200, body: thankYouPage(ctx, reference) },
+      metaFor(ctx, 'thankYou'),
+    );
+    return;
+  }
+
+  if (match.page === 'contact' && req.method === 'POST') {
+    const { s } = ctx;
     const ip = clientIp(req);
     const limit = attemptLimiter.check(ip);
     if (!limit.allowed) {
       renderPage(
         res,
+        ctx,
+        'contact',
         {
           status: 429,
           headers: { 'Retry-After': String(limit.retryAfterSeconds) },
-          body: contactPage({
+          body: contactPage(ctx, {
             values: {},
-            errors: {
-              form: `Too many enquiries from this connection. Please try again in ${Math.ceil(
-                limit.retryAfterSeconds / 60,
-              )} minutes.`,
-            },
+            errors: { form: s.form.errors.tooMany(Math.ceil(limit.retryAfterSeconds / 60)) },
             token: issueToken(),
           }),
         },
-        { title: 'Too many enquiries', description: 'Please wait before trying again.', path: '/contact', noindex: true },
+        { ...s.meta.tooMany, noindex: true },
       );
       return;
     }
@@ -372,22 +467,21 @@ async function handle(req: IncomingMessage, res: ServerResponse): Promise<void> 
     } catch (error) {
       const message =
         (error as Error).message === 'BODY_TOO_LARGE'
-          ? 'That message was too long to send. Please keep it under 2000 characters.'
-          : 'The form could not be read. Please try again.';
+          ? s.form.errors.bodyTooLarge
+          : s.form.errors.badBody;
       renderPage(
         res,
-        {
-          status: 400,
-          body: contactPage({ values: {}, errors: { form: message }, token: issueToken() }),
-        },
-        { title: 'Enquiry not sent', description: 'Please check the form.', path: '/contact', noindex: true },
+        ctx,
+        'contact',
+        { status: 400, body: contactPage(ctx, { values: {}, errors: { form: message }, token: issueToken() }) },
+        { ...s.meta.notSent, noindex: true },
       );
       return;
     }
 
     // Honeypot: pretend success, store nothing.
     if ((fields.website ?? '').trim() !== '') {
-      res.writeHead(303, { Location: `/contact/thank-you?ref=${makeFakeReference()}` });
+      res.writeHead(303, { Location: `${ctx.links.thankYou}?ref=${makeFakeReference()}` });
       res.end();
       return;
     }
@@ -395,34 +489,36 @@ async function handle(req: IncomingMessage, res: ServerResponse): Promise<void> 
     if (!verifyToken(fields.token)) {
       renderPage(
         res,
+        ctx,
+        'contact',
         {
           status: 400,
-          body: contactPage({
+          body: contactPage(ctx, {
             values: safeEcho(fields),
-            errors: {
-              form: 'This form has expired. Please send your enquiry again — the text below is kept.',
-            },
+            errors: { form: s.form.errors.expired },
             token: issueToken(),
           }),
         },
-        { title: 'Form expired', description: 'Please resend your enquiry.', path: '/contact', noindex: true },
+        { ...s.meta.expired, noindex: true },
       );
       return;
     }
 
-    const result = validateEnquiry(fields);
+    const result = validateEnquiry(fields, s.form.errors);
     if (!result.ok || !result.data) {
       renderPage(
         res,
+        ctx,
+        'contact',
         {
           status: 400,
-          body: contactPage({
+          body: contactPage(ctx, {
             values: safeEcho(fields),
             errors: result.errors,
             token: issueToken(),
           }),
         },
-        { title: 'Please check the form', description: 'Some details need attention.', path: '/contact', noindex: true },
+        { ...s.meta.invalid, noindex: true },
       );
       return;
     }
@@ -431,20 +527,18 @@ async function handle(req: IncomingMessage, res: ServerResponse): Promise<void> 
     if (!submitLimit.allowed) {
       renderPage(
         res,
+        ctx,
+        'contact',
         {
           status: 429,
           headers: { 'Retry-After': String(submitLimit.retryAfterSeconds) },
-          body: contactPage({
+          body: contactPage(ctx, {
             values: safeEcho(fields),
-            errors: {
-              form: `The studio has received several enquiries from this connection. Please try again in ${Math.ceil(
-                submitLimit.retryAfterSeconds / 60,
-              )} minutes, or email studio@atelier-ronde.example directly.`,
-            },
+            errors: { form: s.form.errors.rateLimited(Math.ceil(submitLimit.retryAfterSeconds / 60)) },
             token: issueToken(),
           }),
         },
-        { title: 'Enquiry not sent', description: 'Please wait before sending again.', path: '/contact', noindex: true },
+        { ...s.meta.notSent, noindex: true },
       );
       return;
     }
@@ -452,21 +546,20 @@ async function handle(req: IncomingMessage, res: ServerResponse): Promise<void> 
     const stored = await saveEnquiry(result.data, {
       userAgent: String(req.headers['user-agent'] ?? ''),
       ipHash: hashIp(ip),
+      locale: ctx.locale,
     });
-    console.log(`[enquiry] ${stored.reference} received (${result.data.projectType})`);
+    console.log(`[enquiry] ${stored.reference} received (${ctx.locale}, ${result.data.projectType})`);
 
     res.writeHead(303, {
-      Location: `/contact/thank-you?ref=${encodeURIComponent(stored.reference)}`,
+      Location: `${ctx.links.thankYou}?ref=${encodeURIComponent(stored.reference)}`,
       'Cache-Control': 'no-store',
     });
     res.end();
     return;
   }
 
-  renderPage(res, { status: 404, body: notFoundPage() }, {
-    title: 'Page not found',
-    description: 'That page does not exist.',
-    path: pathname.slice(0, 120),
+  renderPage(res, ctx, 'home', { status: 404, body: notFoundPage(ctx) }, {
+    ...ctx.s.meta.notFound,
     noindex: true,
   });
 }
@@ -481,14 +574,17 @@ export function createApp() {
     handle(req, res).catch((error: unknown) => {
       console.error('[error]', error);
       try {
+        const ctx = fallbackCtx(req.url ?? '/');
         const nonce = res.getHeader('x-nonce') as string;
-        const page = layout({
-          meta: { title: 'Server error', description: 'Something went wrong.', path: '/', noindex: true },
+        const doc = layout({
+          ctx,
+          meta: { ...ctx.s.meta.serverError, noindex: true },
           nonce,
-          body: serverErrorPage(),
+          body: serverErrorPage(ctx),
+          page: 'home',
         });
         res.writeHead(500, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' });
-        res.end(page.value);
+        res.end(doc.value);
       } catch {
         res.writeHead(500, { 'Content-Type': 'text/plain; charset=utf-8' });
         res.end('Internal server error');
@@ -510,7 +606,7 @@ function isEntryPoint(): boolean {
 if (isEntryPoint()) {
   const server = createApp();
   server.listen(PORT, HOST, () => {
-    console.log(`Atelier Ronde running at http://${HOST}:${PORT}`);
+    console.log(`Atelier Ronde running at http://${HOST}:${PORT} (fr at /, en at /en, es at /es)`);
   });
   const shutdown = () => {
     console.log('\nClosing…');

@@ -8,6 +8,31 @@ real vector work rather than stock imagery.
 > All projects, clients, awards, addresses and contact details are **fictional placeholder
 > content** written for this build. Nothing here refers to a real practice.
 
+## Languages
+
+**French is the original language.** English and Spanish are complete alternatives, not a
+translation overlay:
+
+| Language | URL | Segments |
+|---|---|---|
+| Français (default) | `/`, `/projets`, `/projets/:slug`, `/agence`, `/journal`, `/contact` | French |
+| English | `/en`, `/en/projects`, `/en/projects/:slug`, `/en/studio`, `/en/journal`, `/en/contact` | English |
+| Español | `/es`, `/es/proyectos`, `/es/proyectos/:slug`, `/es/estudio`, `/es/diario`, `/es/contacto` | Spanish |
+
+- The language switcher in the header links to the *same page* in the other two languages.
+- `<html lang>`, `<link rel="canonical">` and `hreflang` alternates (including `x-default` → French)
+  are rendered per page; `/sitemap.xml` lists every locale with its alternates.
+- Dates and numbers are formatted with the locale (`Intl`), e.g. *4 novembre 2025* / *4 November
+  2025* / *4 de noviembre de 2025*, and `7 256` / `7,256` / `7.256`.
+- Form validation, the error summary, the client-side validation messages, the theme-toggle label
+  and the skip link are all translated — the browser script reads its strings from `data-*`
+  attributes rendered by the server, so nothing is hard-coded in English.
+- Enquiries record the language they were written in (`locale` in the stored record).
+- Old English-at-root URLs (`/projects`, `/studio`, `/contact/thank-you`) return `301` to their
+  French equivalents.
+- `npm run check:locales` (or `node scripts/check-locales.mjs fr es`) compares any two packs key by
+  key and fails on missing, empty or type-mismatched entries.
+
 ## Deploy on Vercel
 
 The repo is Vercel-ready: `vercel.json` runs a build step that emits one self-contained CommonJS
@@ -21,8 +46,8 @@ file-by-file, those specifiers survive and fail at runtime; on one that bundles 
 `import.meta` is empty and a module-scope `new URL(…, import.meta.url)` throws while the function
 loads. Both look identical from outside — `FUNCTION_INVOCATION_FAILED`. `npm run build:vercel`
 therefore produces `api/index.js` and `api/[...path].js` as single-file CJS bundles with an
-`api/package.json` marker, and the build *fails* unless the bundle serves `/`, `/projects`,
-`/assets/*` and a 404 correctly.
+`api/package.json` marker, and the build *fails* unless the bundle serves `/`, `/projets`,
+`/en/projects`, `/es/proyectos`, `/assets/*` and a 404 correctly.
 
 - `src/vercel.ts` — the adapter: normalises Vercel's rewritten URL back to the original request
   and delegates to the same `handle()` the local server uses.
@@ -63,16 +88,19 @@ type stripping — there is no build step and no bundler.
 
 ## What works
 
+Routes are shown for French (the default); English and Spanish mirror them under `/en` and `/es`
+with translated segments.
+
 | Route | Behaviour |
 |---|---|
 | `/` | Hero with the featured project's plan, studio stats derived from the project data, selected work, approach, quote, journal teaser, CTA |
-| `/projects` | Server-side search (`?q=`), typology filter (`?type=`), sort (`?sort=`), result count announced with `aria-live`, empty state, all state in the URL and usable without JavaScript |
-| `/projects/:slug` | Plan drawing, facts table, story, constraints list, previous/next navigation, related projects, JSON-LD |
-| `/studio` | Architect biography, studio timeline, people, figures that are counted from the data rather than invented |
+| `/projets` | Server-side search (`?q=`), typology filter (`?type=residential\|cultural\|civic\|hospitality\|reuse`), sort (`?sort=`), result count announced with `aria-live`, empty state, all state in the URL and usable without JavaScript |
+| `/projets/:slug` | Plan drawing, facts table, story, constraints list, previous/next navigation, related projects, JSON-LD |
+| `/agence` | Architect biography, studio timeline, people, figures that are counted from the data rather than invented |
 | `/journal` | Four essays with anchor links and reading times |
 | `/contact` | Validated enquiry form → 303 redirect to a thank-you page with a real reference number |
-| `/contact/thank-you?ref=` | Success page; the reference is format-checked before rendering |
-| `/robots.txt`, `/sitemap.xml`, `/healthz` | Operational endpoints |
+| `/contact/merci?ref=` | Success page; the reference is format-checked before rendering |
+| `/robots.txt`, `/sitemap.xml`, `/healthz` | Operational endpoints (`/healthz` also lists the locales) |
 
 Form behaviour: honeypot field, HMAC-signed form token (2 h lifetime), server-side validation with
 Zod, field-level errors plus an error summary, typed values preserved on failure, 400 on invalid,
@@ -83,8 +111,9 @@ Security headers on every response: CSP with a per-response nonce (`script-src '
 `nosniff`, `Referrer-Policy`, `Permissions-Policy`, COOP, `frame-ancestors 'none'`. Static paths are
 resolved and checked against the public directory, so path traversal returns 404.
 
-Client script (`public/app.js`) is progressive enhancement only: theme toggle, character count,
-inline validation. With JavaScript off, everything above still works.
+Client script (`public/assets/app.js`) is progressive enhancement only: theme toggle, character
+count, inline validation — and it takes every string from `data-*` attributes so it follows the page
+language. With JavaScript off, everything above still works.
 
 ## Design notes
 
@@ -100,14 +129,16 @@ inline validation. With JavaScript off, everything above still works.
 
 ## Verification actually performed
 
-- `npm test` — 44 tests passing (escaping, plan determinism, filter/sort/search, validation,
-  tokens, store, and an HTTP integration suite covering routes, headers, traversal, the form
-  flows, the honeypot and the 404).
-- Real Chrome, driven with puppeteer-core: 8 pages × 8 viewport widths (320 → 1920) checked for
-  horizontal overflow (zero, on every page and width), 14 screenshots reviewed, theme toggle
-  persisted across reload, chip filter 8 → 2 results, search, empty state, client-side validation
-  (5 errors, focus moved to the first invalid field), a full submission reaching
-  `/contact/thank-you?ref=RND-…`, skip link and focus ring, and a 200 % zoom reflow check.
+- `npm test` — 68 tests passing: escaping, plan determinism, filter/sort/search in three
+  languages, validation with per-locale messages, tokens, store, locale-pack parity (identical key
+  sets, no empty strings, every project and journal entry translated), route matching and
+  alternates, an HTTP integration suite across `/`, `/en` and `/es`, and the deployment bundle.
+- Real Chrome, driven with puppeteer-core: 14 pages (all three languages) × 8 viewport widths
+  (320 → 1920) checked for horizontal overflow (zero), screenshots reviewed per language, the
+  language switcher FR → ES → EN landing on the right page each time, theme toggle persisted,
+  filter 8 → 2 in French, search in English, Spanish client-side validation (“Revise 5 campos”) and
+  a full Spanish submission reaching `/es/contacto/gracias?ref=RND-…`, skip link, focus ring and a
+  200 % zoom reflow check.
 - Contrast computed for 21 foreground/background pairs, light and dark.
 
 Not verified: no PostgreSQL server was available on this machine (no `psql`, no Docker), so the
@@ -118,7 +149,11 @@ schema in `db/schema.sql` is **untested**; persistence uses `data/enquiries.json
 ```
 src/
   server.ts            routing, headers, static files, form handling
-  data/projects.ts     projects and journal content
+  i18n/locales.ts      locales, translated URL segments, route matching, alternates
+  i18n/{fr,en,es}.ts   interface strings and page copy per language
+  i18n/{fr,en,es}-content.ts  project and journal text per language
+  i18n/index.ts        locale packs, date and number formatting
+  data/projects.ts     language-neutral project and journal records
   lib/html.ts          escaping template tag (SafeHtml)
   lib/plan.ts          deterministic SVG plan generator
   lib/query.ts         filter / search / sort
@@ -148,3 +183,4 @@ stored — only `sha256(pepper + ip)` — and the schema keeps that contract in 
 | `DATA_DIR` | `./data` | Where `enquiries.jsonl` is written |
 | `FORM_SECRET` | random per boot | HMAC key for form tokens; set it in production so tokens survive restarts |
 | `IP_PEPPER` | random per boot | Pepper for the IP hash |
+| `SITE_ORIGIN` | `https://atelier-ronde.example` | Absolute origin used in the sitemap and robots.txt |

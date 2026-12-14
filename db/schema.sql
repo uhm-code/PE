@@ -25,6 +25,7 @@ CREATE TABLE enquiry (
   name           text NOT NULL CHECK (char_length(name) BETWEEN 2 AND 80),
   email          text NOT NULL CHECK (position('@' IN email) > 1),
   organisation   text NOT NULL DEFAULT '' CHECK (char_length(organisation) <= 120),
+  locale         text NOT NULL DEFAULT 'fr' CHECK (locale IN ('fr', 'en', 'es')),
   project_type   text NOT NULL,
   budget         text,
   message        text NOT NULL CHECK (char_length(message) BETWEEN 20 AND 2000),
@@ -34,6 +35,9 @@ CREATE TABLE enquiry (
   ip_hash        bytea NOT NULL,
   CONSTRAINT enquiry_email_shape CHECK (email = lower(email))
 );
+
+COMMENT ON COLUMN enquiry.locale IS
+  'Language the enquiry was written in: fr (default), en or es.';
 
 COMMENT ON COLUMN enquiry.ip_hash IS
   'SHA-256 of the client IP with a server-side pepper; the raw IP is never stored.';

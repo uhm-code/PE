@@ -11,6 +11,7 @@
     "start": "node src/server.ts",
     "dev": "node --watch src/server.ts",
     "build:vercel": "node scripts/build-vercel.mjs",
+    "check:locales": "node scripts/check-locales.mjs fr en && node scripts/check-locales.mjs fr es",
     "test": "node --test tests/"
   },
   "dependencies": {

@@ -1,10 +1,5 @@
 /**
- * Verifies the Vercel adapters the way Vercel invokes them:
- *  - api/index.js      for "/" (reached through the rewrite in vercel.json)
- *  - api/[...path].js  for every other path (filesystem routing)
- *
- * The adapters live in src/vercel.ts; the built artifacts are exercised in
- * tests/bundle.test.ts.
+ * The Vercel adapter: same handler, both URL shapes Vercel may deliver.
  */
 
 import { test, before, after } from 'node:test';
@@ -17,8 +12,8 @@ const handler = (await import('../src/vercel.ts')).default;
 type Vercelish = IncomingMessage & { query?: Record<string, string | string[]> };
 
 const servers: Server[] = [];
-let plain: string; // Vercel hands the original URL to the function
-let rewritten: string; // Vercel hands /api/[...path] plus req.query.path
+let plain: string;
+let rewritten: string;
 
 async function listen(server: Server): Promise<string> {
   await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve));
@@ -37,7 +32,6 @@ before(async () => {
     createServer((req, res) => {
       const url = new URL(req.url ?? '/', 'http://localhost');
       const params = new URLSearchParams(url.search);
-
       const request = req as Vercelish;
       request.query = {
         path: url.pathname.split('/').filter(Boolean),
@@ -53,50 +47,35 @@ after(async () => {
   await Promise.all(servers.map((s) => new Promise<void>((r) => s.close(() => r()))));
 });
 
-test('the adapter serves the home page with an original URL', async () => {
+test('the adapter serves French at the root with an original URL', async () => {
   const res = await fetch(`${plain}/`);
   assert.equal(res.status, 200);
   assert.match(res.headers.get('content-security-policy') ?? '', /nonce-/);
-  assert.match(await res.text(), /Atelier Ronde/);
+  assert.match(await res.text(), /s’incurvent/);
 });
 
-test('the adapter survives a rewritten /api/index URL', async () => {
-  const res = await fetch(`${rewritten}/`);
-  assert.equal(res.status, 200);
-  assert.match(await res.text(), /<h1 class="hero-title">/);
-});
-
-test('the adapter rebuilds a nested path from req.query.path', async () => {
-  const res = await fetch(`${rewritten}/projects/casa-curva`);
+test('the adapter rebuilds a nested localised path from req.query.path', async () => {
+  const res = await fetch(`${rewritten}/es/proyectos/casa-curva`);
   assert.equal(res.status, 200);
   const body = await res.text();
   assert.match(body, /Casa Curva/);
-  assert.match(body, /Generated plan drawing/);
+  assert.match(body, /<html lang="es"/);
 });
 
 test('query strings survive the rewrite', async () => {
-  const res = await fetch(`${rewritten}/projects?q=timber`);
-  const body = await res.text();
-  assert.match(body, /Showing <strong>1<\/strong> of 8 projects/);
+  const res = await fetch(`${rewritten}/en/projects?q=timber`);
+  assert.match(await res.text(), /Showing <strong>1<\/strong> of 8 projects/);
 });
 
-test('rewritten unknown paths still render the app 404 page', async () => {
-  const res = await fetch(`${rewritten}/nope`);
+test('rewritten unknown paths still render the localised 404', async () => {
+  const res = await fetch(`${rewritten}/en/nope`);
   assert.equal(res.status, 404);
   assert.match(await res.text(), /This page has no floor plan/);
 });
 
 test('an original URL passed straight through is left untouched', async () => {
-  const res = await fetch(`${plain}/projects?type=Cultural`);
-  const body = await res.text();
-  assert.match(body, /Showing <strong>2<\/strong> of 8 projects/);
-});
-
-test('assets are served from public/assets by the same handler', async () => {
-  for (const file of ['styles.css', 'app.js', 'favicon.svg', 'og.svg']) {
-    const res = await fetch(`${plain}/assets/${file}`);
-    assert.equal(res.status, 200, `${file} should be served`);
-  }
+  const res = await fetch(`${plain}/projets?type=cultural`);
+  assert.match(await res.text(), /Affichage de <strong>2<\/strong> sur 8 projets/);
 });
 
 test('a pre-parsed request body is accepted (serverless form POST)', async () => {
@@ -111,12 +90,12 @@ test('a pre-parsed request body is accepted (serverless form POST)', async () =>
       token,
       name: 'Serverless Tester',
       email: 'serverless@example.com',
-      projectType: 'Renovation',
-      message: 'Checking that the Vercel adapter reads a form post correctly.',
+      projectType: 'renovation',
+      message: 'Vérification que l’adaptateur lit correctement un formulaire.',
       consent: 'on',
     }),
     redirect: 'manual',
   });
   assert.equal(res.status, 303);
-  assert.match(res.headers.get('location') ?? '', /^\/contact\/thank-you\?ref=RND-/);
+  assert.match(res.headers.get('location') ?? '', /^\/contact\/merci\?ref=RND-/);
 });

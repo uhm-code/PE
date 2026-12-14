@@ -1,57 +1,48 @@
 import { z } from 'zod';
+import type { BudgetKey, ProjectTypeKey } from '../i18n/types.ts';
 
-export const PROJECT_TYPES = [
-  'New house',
-  'Renovation',
-  'Adaptive reuse',
-  'Civic or cultural',
-  'Hospitality',
-  'Competition or research',
-] as const;
+export const PROJECT_TYPE_KEYS: readonly ProjectTypeKey[] = [
+  'house',
+  'renovation',
+  'reuse',
+  'civic',
+  'hospitality',
+  'competition',
+];
 
-export const BUDGETS = [
-  'Under €100k',
-  '€100k – €250k',
-  '€250k – €750k',
-  '€750k and above',
-  'Not yet defined',
-] as const;
+export const BUDGET_KEYS: readonly BudgetKey[] = [
+  'under100',
+  '100to250',
+  '250to750',
+  'over750',
+  'undefined',
+];
 
 /** Honeypot field: real users never see or fill it. */
 export const HONEYPOT_FIELD = 'website';
 
-export const enquirySchema = z.object({
-  name: z
-    .string({ required_error: 'Please tell us your name.' })
-    .trim()
-    .min(2, 'Please give your name — at least 2 characters.')
-    .max(80, 'That name is longer than 80 characters.'),
-  email: z
-    .string({ required_error: 'Please give an email address.' })
-    .trim()
-    .max(160, 'That email address is longer than 160 characters.')
-    .email('That email address does not look right.'),
-  organisation: z
-    .string()
-    .trim()
-    .max(120, 'Please keep the organisation name under 120 characters.')
-    .optional()
-    .default(''),
-  projectType: z.enum(PROJECT_TYPES, {
-    errorMap: () => ({ message: 'Please choose the kind of project.' }),
-  }),
-  budget: z.enum(BUDGETS).optional(),
-  message: z
-    .string({ required_error: 'Please tell us about the project.' })
-    .trim()
-    .min(20, 'A few more words, please — at least 20 characters.')
-    .max(2000, 'Please keep the message under 2000 characters.'),
-  consent: z.literal('on', {
-    errorMap: () => ({ message: 'Please confirm we may reply to you.' }),
-  }),
-});
+/** The subset of the locale's strings the validator needs. */
+export interface EnquiryMessages {
+  name: string;
+  nameLong: string;
+  email: string;
+  emailMissing: string;
+  organisation: string;
+  projectType: string;
+  message: string;
+  messageLong: string;
+  consent: string;
+}
 
-export type EnquiryInput = z.infer<typeof enquirySchema>;
+export type EnquiryInput = {
+  name: string;
+  email: string;
+  organisation: string;
+  projectType: ProjectTypeKey;
+  budget?: BudgetKey;
+  message: string;
+  consent: 'on';
+};
 
 export interface ValidationResult {
   ok: boolean;
@@ -73,8 +64,39 @@ export function toFieldMap(body: Record<string, unknown>): Record<string, string
   return out;
 }
 
-export function validateEnquiry(fields: Record<string, string>): ValidationResult {
-  const parsed = enquirySchema.safeParse({
+function schemaFor(messages: EnquiryMessages) {
+  return z.object({
+    name: z
+      .string({ required_error: messages.name })
+      .trim()
+      .min(2, messages.name)
+      .max(80, messages.nameLong),
+    email: z
+      .string({ required_error: messages.emailMissing })
+      .trim()
+      .max(160, messages.email)
+      .email(messages.email),
+    organisation: z.string().trim().max(120, messages.organisation).optional().default(''),
+    projectType: z.enum(PROJECT_TYPE_KEYS as [ProjectTypeKey, ...ProjectTypeKey[]], {
+      errorMap: () => ({ message: messages.projectType }),
+    }),
+    budget: z.enum(BUDGET_KEYS as [BudgetKey, ...BudgetKey[]]).optional(),
+    message: z
+      .string({ required_error: messages.message })
+      .trim()
+      .min(20, messages.message)
+      .max(2000, messages.messageLong),
+    consent: z.literal('on', {
+      errorMap: () => ({ message: messages.consent }),
+    }),
+  });
+}
+
+export function validateEnquiry(
+  fields: Record<string, string>,
+  messages: EnquiryMessages,
+): ValidationResult {
+  const parsed = schemaFor(messages).safeParse({
     name: fields.name ?? '',
     email: fields.email ?? '',
     organisation: fields.organisation ?? '',
@@ -85,7 +107,7 @@ export function validateEnquiry(fields: Record<string, string>): ValidationResul
   });
 
   if (parsed.success) {
-    return { ok: true, values: fields, errors: {}, data: parsed.data };
+    return { ok: true, values: fields, errors: {}, data: parsed.data as EnquiryInput };
   }
 
   const errors: Record<string, string> = {};

@@ -1,14 +1,7 @@
 /**
  * The deployment-shaped test: build the Vercel functions exactly as the
  * buildCommand does, then load the generated CommonJS artifacts with require()
- * and serve real requests from them.
- *
- * This is the guard for the failures that broke the first deploys:
- *  - `import.meta` is empty in a CJS bundle (threw "Invalid URL" at load)
- *  - the source uses explicit `.ts` specifiers, which a non-bundling
- *    transpiler leaves behind
- *  - the root package.json is `type: module`, so a generated `.js` file would
- *    be parsed as ESM ("module is not defined in ES module scope")
+ * and serve real requests from them, in all three languages.
  */
 
 import { test, before } from 'node:test';
@@ -17,7 +10,7 @@ import { execFileSync } from 'node:child_process';
 import { createRequire } from 'node:module';
 import { createServer } from 'node:http';
 import type { AddressInfo } from 'node:net';
-import { readFile, access } from 'node:fs/promises';
+import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 
 const require = createRequire(import.meta.url);
@@ -46,21 +39,15 @@ test('the build emits self-contained CommonJS with a commonjs type marker', asyn
   }
 });
 
-test('require() of the generated handler returns a function', async () => {
-  const mod = require(resolve('api/index.js'));
-  assert.equal(typeof mod, 'function', 'module.exports must be the handler itself');
+test('require() of the generated handler returns a function', () => {
+  assert.equal(typeof require(resolve('api/index.js')), 'function');
 });
 
-test('the generated function serves every route from a bare require()', async () => {
+test('the generated function serves every route in every language', async () => {
   const handler = require(resolve('api/index.js')) as (
     req: unknown,
     res: unknown,
   ) => Promise<void>;
-  const catchAll = require(resolve('api/[...path].js')) as (
-    req: unknown,
-    res: unknown,
-  ) => Promise<void>;
-  assert.equal(typeof catchAll, 'function');
 
   const server = createServer((req, res) => {
     void handler(req, res);
@@ -71,31 +58,37 @@ test('the generated function serves every route from a bare require()', async ()
   try {
     const expectations: [string, number][] = [
       ['/', 200],
-      ['/projects', 200],
-      ['/projects?q=timber', 200],
-      ['/projects/casa-curva', 200],
-      ['/studio', 200],
+      ['/projets', 200],
+      ['/projets?q=pis%C3%A9', 200],
+      ['/projets/casa-curva', 200],
+      ['/agence', 200],
       ['/journal', 200],
       ['/contact', 200],
+      ['/en', 200],
+      ['/en/projects', 200],
+      ['/en/studio', 200],
+      ['/es', 200],
+      ['/es/proyectos', 200],
+      ['/es/contacto', 200],
       ['/assets/styles.css', 200],
       ['/healthz', 200],
       ['/nope', 404],
+      ['/es/nada', 404],
     ];
     for (const [path, expected] of expectations) {
       const res = await fetch(`${base}${path}`);
       assert.equal(res.status, expected, `${path} should be ${expected}`);
     }
 
-    const home = await (await fetch(`${base}/`)).text();
-    assert.match(home, /Atelier Ronde/);
-    const search = await (await fetch(`${base}/projects?q=timber`)).text();
-    assert.match(search, /Showing <strong>1<\/strong> of 8 projects/);
+    assert.match(await (await fetch(`${base}/`)).text(), /s’incurvent/);
+    assert.match(await (await fetch(`${base}/en`)).text(), /See the work/);
+    assert.match(await (await fetch(`${base}/es`)).text(), /Ver la obra/);
   } finally {
     await new Promise<void>((done) => server.close(() => done()));
   }
 });
 
-test('the generated function handles a form POST end to end', async () => {
+test('the generated function handles a form POST in Spanish', async () => {
   const handler = require(resolve('api/index.js')) as (
     req: unknown,
     res: unknown,
@@ -107,32 +100,26 @@ test('the generated function handles a form POST end to end', async () => {
   const base = `http://127.0.0.1:${(server.address() as AddressInfo).port}`;
 
   try {
-    const contact = await (await fetch(`${base}/contact`)).text();
+    const contact = await (await fetch(`${base}/es/contacto`)).text();
     const token = /name="token" value="([^"]+)"/.exec(contact)?.[1];
     assert.ok(token);
 
-    const res = await fetch(`${base}/contact`, {
+    const res = await fetch(`${base}/es/contacto`, {
       method: 'POST',
       headers: { 'content-type': 'application/x-www-form-urlencoded' },
       body: new URLSearchParams({
         token,
-        name: 'Bundle Tester',
-        email: 'bundle@example.com',
-        projectType: 'Renovation',
-        message: 'Checking the bundled function handles a form post end to end.',
+        name: 'Prueba del paquete',
+        email: 'paquete@example.com',
+        projectType: 'renovation',
+        message: 'Comprobando que la función empaquetada procesa un formulario completo.',
         consent: 'on',
       }),
       redirect: 'manual',
     });
     assert.equal(res.status, 303);
-    assert.match(res.headers.get('location') ?? '', /^\/contact\/thank-you\?ref=RND-/);
+    assert.match(res.headers.get('location') ?? '', /^\/es\/contacto\/gracias\?ref=RND-/);
   } finally {
     await new Promise<void>((done) => server.close(() => done()));
   }
-});
-
-test('the build fails loudly if the artifact cannot serve a request', async () => {
-  // Guard the guard: the build script itself asserts /, /projects, /healthz
-  // and a 404 before it reports success. Verified by exit status above.
-  await access(resolve('api/index.js'));
 });

@@ -4,7 +4,10 @@ import assert from 'node:assert/strict';
 import { escapeHtml, html, raw, each, cx } from '../src/lib/html.ts';
 import { planSvg } from '../src/lib/plan.ts';
 import { parseFilters, filterProjects, queryString } from '../src/lib/query.ts';
-import { PROJECTS } from '../src/data/projects.ts';
+import { TYPOLOGY_KEYS, projectsFor } from '../src/data/projects.ts';
+import { frContent } from '../src/i18n/fr-content.ts';
+import { enContent } from '../src/i18n/en-content.ts';
+import { fr } from '../src/i18n/fr.ts';
 import { validateEnquiry, toFieldMap, safeEcho } from '../src/lib/validation.ts';
 import { issueToken, verifyToken, TOKEN_MAX_AGE_MS } from '../src/lib/tokens.ts';
 import { RateLimiter, makeReference } from '../src/lib/store.ts';
@@ -35,9 +38,7 @@ test('each and cx behave', () => {
 /* ------------------------------------------------------------------ plan */
 
 test('planSvg is deterministic for a seed', () => {
-  const a = planSvg(42, { label: 'Test plan' });
-  const b = planSvg(42, { label: 'Test plan' });
-  assert.equal(a, b);
+  assert.equal(planSvg(42, { label: 'Test plan' }), planSvg(42, { label: 'Test plan' }));
 });
 
 test('planSvg differs between seeds and produces valid svg', () => {
@@ -63,65 +64,72 @@ test('planSvg can omit annotations', () => {
 
 /* ----------------------------------------------------------------- query */
 
+const frProjects = projectsFor(frContent);
+const enProjects = projectsFor(enContent);
+
 test('parseFilters falls back on unknown values', () => {
-  const f = parseFilters(new URLSearchParams('type=Nonsense&sort=bogus&q=%20timber%20'));
+  const f = parseFilters(new URLSearchParams('type=Nonsense&sort=bogus&q=%20bois%20'), TYPOLOGY_KEYS);
   assert.equal(f.typology, 'all');
   assert.equal(f.sort, 'year-desc');
-  assert.equal(f.q, 'timber');
+  assert.equal(f.q, 'bois');
 });
 
-test('parseFilters keeps valid values', () => {
-  const f = parseFilters(new URLSearchParams('type=Cultural&sort=area-asc&q=glass'));
-  assert.equal(f.typology, 'Cultural');
+test('parseFilters keeps valid keys', () => {
+  const f = parseFilters(new URLSearchParams('type=cultural&sort=area-asc&q=verre'), TYPOLOGY_KEYS);
+  assert.equal(f.typology, 'cultural');
   assert.equal(f.sort, 'area-asc');
-  assert.equal(f.q, 'glass');
+  assert.equal(f.q, 'verre');
 });
 
 test('parseFilters caps very long queries', () => {
-  const f = parseFilters(new URLSearchParams(`q=${'a'.repeat(500)}`));
-  assert.equal(f.q.length, 80);
+  assert.equal(parseFilters(new URLSearchParams(`q=${'a'.repeat(500)}`), TYPOLOGY_KEYS).q.length, 80);
 });
 
-test('filterProjects filters by typology', () => {
-  const results = filterProjects(PROJECTS, { q: '', typology: 'Cultural', sort: 'year-desc' });
-  assert.ok(results.length > 0);
-  assert.ok(results.every((p) => p.typology === 'Cultural'));
+test('filterProjects filters by typology key', () => {
+  const results = filterProjects(frProjects, { q: '', typology: 'cultural', sort: 'year-desc' });
+  assert.equal(results.length, 2);
+  assert.ok(results.every((p) => p.typology === 'cultural'));
 });
 
-test('filterProjects searches across title, materials and location', () => {
-  const byMaterial = filterProjects(PROJECTS, { q: 'timber', typology: 'all', sort: 'year-desc' });
-  assert.ok(byMaterial.some((p) => p.slug === 'paviljoen-rond'));
+test('filterProjects searches the localised text', () => {
+  const byMaterial = filterProjects(frProjects, { q: 'pisé', typology: 'all', sort: 'year-desc' });
+  assert.deepEqual(byMaterial.map((p) => p.slug), ['the-clay-ring']);
 
-  const byPlace = filterProjects(PROJECTS, { q: 'oaxaca', typology: 'all', sort: 'year-desc' });
+  const byPlace = filterProjects(frProjects, { q: 'oaxaca', typology: 'all', sort: 'year-desc' });
   assert.deepEqual(byPlace.map((p) => p.slug), ['casa-curva']);
+
+  const english = filterProjects(enProjects, { q: 'timber', typology: 'all', sort: 'year-desc' });
+  assert.ok(english.some((p) => p.slug === 'paviljoen-rond'));
 });
 
 test('filterProjects requires every search term to match', () => {
-  const none = filterProjects(PROJECTS, { q: 'timber kyoto', typology: 'all', sort: 'year-desc' });
-  assert.equal(none.length, 0);
+  assert.equal(filterProjects(frProjects, { q: 'pisé kyoto', typology: 'all', sort: 'year-desc' }).length, 0);
 });
 
 test('filterProjects sorts as asked', () => {
-  const newest = filterProjects(PROJECTS, { q: '', typology: 'all', sort: 'year-desc' });
-  const oldest = filterProjects(PROJECTS, { q: '', typology: 'all', sort: 'year-asc' });
-  assert.equal(newest[0]!.year, Math.max(...PROJECTS.map((p) => p.year)));
-  assert.equal(oldest[0]!.year, Math.min(...PROJECTS.map((p) => p.year)));
+  const newest = filterProjects(frProjects, { q: '', typology: 'all', sort: 'year-desc' });
+  const oldest = filterProjects(frProjects, { q: '', typology: 'all', sort: 'year-asc' });
+  assert.equal(newest[0]!.year, Math.max(...frProjects.map((p) => p.year)));
+  assert.equal(oldest[0]!.year, Math.min(...frProjects.map((p) => p.year)));
 
-  const largest = filterProjects(PROJECTS, { q: '', typology: 'all', sort: 'area-desc' });
-  assert.equal(largest[0]!.areaM2, Math.max(...PROJECTS.map((p) => p.areaM2)));
+  const largest = filterProjects(frProjects, { q: '', typology: 'all', sort: 'area-desc' });
+  assert.equal(largest[0]!.areaM2, Math.max(...frProjects.map((p) => p.areaM2)));
 
-  const az = filterProjects(PROJECTS, { q: '', typology: 'all', sort: 'title-asc' });
+  const az = filterProjects(frProjects, { q: '', typology: 'all', sort: 'title-asc' });
   assert.deepEqual(
     az.map((p) => p.title),
-    [...PROJECTS.map((p) => p.title)].sort((a, b) => a.localeCompare(b)),
+    [...frProjects.map((p) => p.title)].sort((a, b) => a.localeCompare(b)),
   );
 });
 
 test('queryString round-trips filters', () => {
   assert.equal(queryString({ q: '', typology: 'all', sort: 'year-desc' }), '');
-  const qs = queryString({ q: 'clay', typology: 'Hospitality', sort: 'area-desc' });
-  const back = parseFilters(new URLSearchParams(qs));
-  assert.deepEqual(back, { q: 'clay', typology: 'Hospitality', sort: 'area-desc' });
+  const qs = queryString({ q: 'terre', typology: 'hospitality', sort: 'area-desc' });
+  assert.deepEqual(parseFilters(new URLSearchParams(qs), TYPOLOGY_KEYS), {
+    q: 'terre',
+    typology: 'hospitality',
+    sort: 'area-desc',
+  });
 });
 
 /* ------------------------------------------------------------- validation */
@@ -130,43 +138,66 @@ const goodFields = {
   name: 'Ada Rund',
   email: 'ada@example.com',
   organisation: '',
-  projectType: 'New house',
-  message: 'We have a sloping garden with an old pear tree and want a studio.',
+  projectType: 'house',
+  message: 'Nous avons un jardin en pente et un vieux poirier, et voulons un atelier.',
   consent: 'on',
 };
 
 test('validateEnquiry accepts a complete enquiry', () => {
-  const result = validateEnquiry(goodFields);
+  const result = validateEnquiry(goodFields, fr.form.errors);
   assert.equal(result.ok, true);
-  assert.equal(result.data?.email, 'ada@example.com');
+  assert.equal(result.data?.projectType, 'house');
 });
 
 test('validateEnquiry reports every missing field', () => {
-  const result = validateEnquiry({});
+  const result = validateEnquiry({}, fr.form.errors);
   assert.equal(result.ok, false);
   for (const key of ['name', 'email', 'projectType', 'message', 'consent']) {
     assert.ok(result.errors[key], `expected an error for ${key}`);
   }
 });
 
-test('validateEnquiry rejects a bad email and a short message', () => {
-  const result = validateEnquiry({ ...goodFields, email: 'not-an-email', message: 'too short' });
-  assert.equal(result.ok, false);
-  assert.match(result.errors.email!, /does not look right/);
-  assert.match(result.errors.message!, /at least 20/);
+test('validateEnquiry messages follow the requested locale', () => {
+  const french = validateEnquiry({}, fr.form.errors);
+  assert.match(french.errors.name!, /Indiquez votre nom/);
+  const english = validateEnquiry({}, {
+    name: 'Please give your name — at least 2 characters.',
+    nameLong: 'long',
+    email: 'bad email',
+    emailMissing: 'missing',
+    organisation: 'long',
+    projectType: 'choose',
+    message: 'short',
+    messageLong: 'long',
+    consent: 'confirm',
+  });
+  assert.match(english.errors.name!, /Please give your name/);
 });
 
-test('validateEnquiry rejects an unknown project type', () => {
-  const result = validateEnquiry({ ...goodFields, projectType: 'Space elevator' });
+test('validateEnquiry rejects a bad email and a short message', () => {
+  const result = validateEnquiry(
+    { ...goodFields, email: 'not-an-email', message: 'trop court' },
+    fr.form.errors,
+  );
+  assert.equal(result.ok, false);
+  assert.match(result.errors.email!, /ne semble pas valide/);
+  assert.match(result.errors.message!, /au moins 20/);
+});
+
+test('validateEnquiry rejects an unknown project type key', () => {
+  const result = validateEnquiry({ ...goodFields, projectType: 'space-elevator' }, fr.form.errors);
   assert.equal(result.ok, false);
   assert.ok(result.errors.projectType);
 });
 
 test('validateEnquiry drops fields outside the schema', () => {
-  const result = validateEnquiry({ ...goodFields, isAdmin: 'true', budget: 'Not yet defined' });
+  const result = validateEnquiry(
+    { ...goodFields, isAdmin: 'true', budget: 'over750' },
+    fr.form.errors,
+  );
   assert.equal(result.ok, true);
   assert.ok(!('isAdmin' in (result.data as object)));
-  assert.equal(result.data?.budget, 'Not yet defined');
+  assert.equal(result.data?.budget, 'over750');
 });
 
 test('toFieldMap flattens arrays and primitives', () => {
@@ -207,8 +238,7 @@ test('tokens expire and reject tampering', () => {
 /* ------------------------------------------------------------------ store */
 
 test('makeReference has the documented shape', () => {
-  const ref = makeReference(new Date('2026-02-03T10:00:00Z'));
-  assert.match(ref, /^RND-20260203-[0-9A-F]{4}$/);
+  assert.match(makeReference(new Date('2026-02-03T10:00:00Z')), /^RND-20260203-[0-9A-F]{4}$/);
 });
 
 test('RateLimiter allows up to the limit then blocks with a retry hint', () => {

@@ -1,11 +1,14 @@
 /* Atelier Ronde — progressive enhancement only.
    Everything works without this file: navigation, filtering, search,
-   sorting (the select has a submit fallback) and form submission. */
+   sorting (the select has a submit fallback) and form submission.
+   All user-facing strings come from data-* attributes rendered by the server,
+   so the script follows the page language. */
 (function () {
   'use strict';
 
-  /* ---------------------------------------------------------- theme ---- */
   var root = document.documentElement;
+
+  /* ---------------------------------------------------------- theme ---- */
   var toggle = document.querySelector('[data-theme-toggle]');
   var label = document.querySelector('[data-theme-label]');
 
@@ -16,8 +19,10 @@
   function syncToggle() {
     if (!toggle) return;
     var dark = currentTheme() === 'dark';
+    var toLight = toggle.getAttribute('data-label-light') || 'Switch to light theme';
+    var toDark = toggle.getAttribute('data-label-dark') || 'Switch to dark theme';
     toggle.setAttribute('aria-pressed', String(dark));
-    if (label) label.textContent = dark ? 'Switch to light theme' : 'Switch to dark theme';
+    if (label) label.textContent = dark ? toLight : toDark;
   }
 
   if (toggle) {
@@ -42,56 +47,53 @@
   var form = document.querySelector('[data-contact-form]');
   if (!form) return;
 
+  var msg = {
+    name: form.getAttribute('data-msg-name') || 'Please give your name.',
+    email: form.getAttribute('data-msg-email') || 'That email address does not look right.',
+    projectType: form.getAttribute('data-msg-project-type') || 'Please choose the kind of project.',
+    message: form.getAttribute('data-msg-message') || 'A few more words, please.',
+    consent: form.getAttribute('data-msg-consent') || 'Please confirm we may reply to you.',
+    summaryOne: form.getAttribute('data-msg-summary-one') || 'Please check 1 field',
+    summaryMany: form.getAttribute('data-msg-summary-many') || 'Please check {n} fields'
+  };
+
   var RULES = {
-    name: function (v) {
-      if (v.trim().length < 2) return 'Please give your name — at least 2 characters.';
-      if (v.trim().length > 80) return 'That name is longer than 80 characters.';
-      return '';
+    name: function (value) {
+      return value.trim().length < 2 ? msg.name : '';
     },
-    email: function (v) {
-      if (!v.trim()) return 'Please give an email address.';
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim())) return 'That email address does not look right.';
-      return '';
+    email: function (value) {
+      return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value.trim()) ? '' : msg.email;
     },
-    projectType: function (v) {
-      return v ? '' : 'Please choose the kind of project.';
+    projectType: function (value) {
+      return value ? '' : msg.projectType;
     },
-    message: function (v) {
-      if (v.trim().length < 20) return 'A few more words, please — at least 20 characters.';
-      if (v.trim().length > 2000) return 'Please keep the message under 2000 characters.';
-      return '';
+    message: function (value) {
+      return value.trim().length < 20 ? msg.message : '';
     },
-    consent: function (_v, el) {
-      return el.checked ? '' : 'Please confirm we may reply to you.';
+    consent: function (_value, element) {
+      return element.checked ? '' : msg.consent;
     }
   };
 
-  var LABELS = {
-    name: 'Name',
-    email: 'Email',
-    projectType: 'Kind of project',
-    message: 'About the project',
-    consent: 'Permission to reply'
-  };
-
-  function fieldOf(name) {
-    return form.elements[name];
+  function labelFor(name) {
+    var el = form.querySelector('label[for="field-' + name + '"]');
+    return el ? el.textContent.replace('*', '').trim() : name;
   }
 
-  function clearError(name, el) {
+  function clearError(name, element) {
     var existing = form.querySelector('#error-' + name);
     if (existing) existing.remove();
-    el.removeAttribute('aria-invalid');
-    var described = (el.getAttribute('aria-describedby') || '')
+    element.removeAttribute('aria-invalid');
+    var described = (element.getAttribute('aria-describedby') || '')
       .split(' ')
       .filter(function (id) { return id && id !== 'error-' + name; })
       .join(' ');
-    if (described) el.setAttribute('aria-describedby', described);
-    else el.removeAttribute('aria-describedby');
+    if (described) element.setAttribute('aria-describedby', described);
+    else element.removeAttribute('aria-describedby');
   }
 
-  function showError(name, el, message) {
-    clearError(name, el);
+  function showError(name, element, message) {
+    clearError(name, element);
     var p = document.createElement('p');
     p.className = 'field-error';
     p.id = 'error-' + name;
@@ -102,41 +104,41 @@
     p.appendChild(mark);
     p.appendChild(document.createTextNode(message));
 
-    var container = el.closest('.field') || el.parentNode;
+    var container = element.closest('.field') || element.parentNode;
     container.appendChild(p);
-    el.setAttribute('aria-invalid', 'true');
-    var described = (el.getAttribute('aria-describedby') || '').split(' ').filter(Boolean);
+    element.setAttribute('aria-invalid', 'true');
+    var described = (element.getAttribute('aria-describedby') || '').split(' ').filter(Boolean);
     if (described.indexOf('error-' + name) === -1) described.push('error-' + name);
-    el.setAttribute('aria-describedby', described.join(' '));
+    element.setAttribute('aria-describedby', described.join(' '));
   }
 
   function validateField(name) {
-    var el = fieldOf(name);
-    if (!el) return '';
-    var message = RULES[name] ? RULES[name](el.value, el) : '';
-    if (message) showError(name, el, message);
-    else clearError(name, el);
+    var element = form.elements[name];
+    if (!element) return '';
+    var message = RULES[name] ? RULES[name](element.value, element) : '';
+    if (message) showError(name, element, message);
+    else clearError(name, element);
     return message;
   }
 
   Object.keys(RULES).forEach(function (name) {
-    var el = fieldOf(name);
-    if (!el) return;
-    el.addEventListener('blur', function () { validateField(name); });
-    el.addEventListener('input', function () {
-      if (el.getAttribute('aria-invalid') === 'true') validateField(name);
+    var element = form.elements[name];
+    if (!element) return;
+    element.addEventListener('blur', function () { validateField(name); });
+    element.addEventListener('input', function () {
+      if (element.getAttribute('aria-invalid') === 'true') validateField(name);
     });
     if (name === 'consent') {
-      el.addEventListener('change', function () { validateField(name); });
+      element.addEventListener('change', function () { validateField(name); });
     }
   });
 
-  /* live character count */
-  var message = fieldOf('message');
+  var message = form.elements.message;
   var counter = form.querySelector('[data-message-count]');
   if (message && counter) {
+    var template = counter.getAttribute('data-template') || '{n} / 2000';
     var updateCount = function () {
-      counter.textContent = message.value.length + ' / 2000 characters';
+      counter.textContent = template.replace('{n}', String(message.value.length));
     };
     message.addEventListener('input', updateCount);
     updateCount();
@@ -151,7 +153,7 @@
       var submit = form.querySelector('button[type="submit"]');
       if (submit) {
         submit.disabled = true;
-        submit.textContent = 'Sending…';
+        submit.textContent = submit.getAttribute('data-pending') || submit.textContent;
       }
       return;
     }
@@ -165,7 +167,9 @@
 
     var heading = document.createElement('h2');
     heading.className = 'error-summary-title';
-    heading.textContent = 'Please check ' + failed.length + (failed.length === 1 ? ' field' : ' fields');
+    heading.textContent = failed.length === 1
+      ? msg.summaryOne
+      : msg.summaryMany.replace('{n}', String(failed.length));
     box.appendChild(heading);
 
     var list = document.createElement('ul');
@@ -173,10 +177,11 @@
       var li = document.createElement('li');
       var link = document.createElement('a');
       link.href = '#field-' + name;
-      link.textContent = (LABELS[name] || name) + ': ' + (form.querySelector('#error-' + name) || {}).textContent;
+      var errorNode = form.querySelector('#error-' + name);
+      link.textContent = labelFor(name) + ': ' + (errorNode ? errorNode.textContent.replace('!', '').trim() : '');
       link.addEventListener('click', function (e) {
         e.preventDefault();
-        var target = fieldOf(name);
+        var target = form.elements[name];
         if (target) target.focus();
       });
       li.appendChild(link);
@@ -185,7 +190,7 @@
     box.appendChild(list);
     form.insertBefore(box, form.firstChild);
 
-    var firstField = fieldOf(failed[0]);
-    if (firstField) firstField.focus();
+    var first = form.elements[failed[0]];
+    if (first) first.focus();
   });
 })();

@@ -85,8 +85,10 @@ const port = server.address().port;
 try {
   const checks = [
     ['/', 200],
-    ['/projects', 200],
-    ['/projects/casa-curva', 200],
+    ['/projets', 200],
+    ['/projets/casa-curva', 200],
+    ['/en/projects', 200],
+    ['/es/proyectos', 200],
     ['/assets/styles.css', 200],
     ['/healthz', 200],
     ['/nope', 404],

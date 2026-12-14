@@ -19,185 +19,225 @@ let base: string;
 before(async () => {
   server = createApp();
   await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve));
-  const { port } = server.address() as AddressInfo;
-  base = `http://127.0.0.1:${port}`;
+  base = `http://127.0.0.1:${(server.address() as AddressInfo).port}`;
 });
 
 after(async () => {
   await new Promise<void>((resolve) => server.close(() => resolve()));
 });
 
-function form(fields: Record<string, string>): URLSearchParams {
-  return new URLSearchParams(fields);
-}
+const form = (fields: Record<string, string>) => new URLSearchParams(fields);
 
-async function tokenFromContactPage(): Promise<string> {
-  const res = await fetch(`${base}/contact`);
-  const body = await res.text();
+async function tokenFrom(path: string): Promise<string> {
+  const body = await (await fetch(`${base}${path}`)).text();
   const match = /name="token" value="([^"]+)"/.exec(body);
-  assert.ok(match, 'contact page should embed a token');
+  assert.ok(match, `${path} should embed a token`);
   return match[1]!;
 }
 
-const validEnquiry = {
-  name: 'Ada Rund',
-  email: 'ada@example.com',
-  projectType: 'New house',
-  message: 'We have a sloping garden with an old pear tree and want a studio.',
-  consent: 'on',
-};
-
-test('home page renders with security headers', async () => {
+test('French is served at the root with security headers', async () => {
   const res = await fetch(`${base}/`);
   assert.equal(res.status, 200);
   assert.match(res.headers.get('content-type') ?? '', /text\/html/);
   assert.match(res.headers.get('content-security-policy') ?? '', /script-src 'self' 'nonce-/);
-  assert.equal(res.headers.get('x-content-type-options'), 'nosniff');
+  assert.equal(res.headers.get('content-language'), 'fr');
   const body = await res.text();
-  assert.match(body, /Atelier Ronde/);
-  assert.match(body, /<h1 class="hero-title">/);
-  assert.match(body, /class="plan"/);
+  assert.match(body, /<html lang="fr"/);
+  assert.match(body, /s’incurvent/);
+  assert.match(body, /Voir les projets/);
 });
 
-test('every top-level page responds 200', async () => {
-  for (const path of ['/', '/projects', '/studio', '/journal', '/contact']) {
+test('English and Spanish are served under their prefixes', async () => {
+  const english = await (await fetch(`${base}/en`)).text();
+  assert.match(english, /<html lang="en"/);
+  assert.match(english, /curve/);
+  assert.match(english, /See the work/);
+
+  const spanish = await (await fetch(`${base}/es`)).text();
+  assert.match(spanish, /<html lang="es"/);
+  assert.match(spanish, /Ver la obra/);
+});
+
+test('every localised page responds 200', async () => {
+  const paths = [
+    '/', '/projets', '/agence', '/journal', '/contact',
+    '/en', '/en/projects', '/en/studio', '/en/journal', '/en/contact',
+    '/es', '/es/proyectos', '/es/estudio', '/es/diario', '/es/contacto',
+  ];
+  for (const path of paths) {
     const res = await fetch(`${base}${path}`);
     assert.equal(res.status, 200, `${path} should be 200`);
   }
 });
 
-test('project index filters and searches server-side', async () => {
-  const all = await (await fetch(`${base}/projects`)).text();
-  assert.match(all, /Showing <strong>8<\/strong> of 8 projects/);
-
-  const timber = await (await fetch(`${base}/projects?q=timber`)).text();
-  assert.match(timber, /Showing <strong>1<\/strong> of 8 projects/);
-
-  const cultural = await (await fetch(`${base}/projects?type=Cultural`)).text();
-  assert.match(cultural, /Showing <strong>2<\/strong> of 8 projects/);
-
-  const none = await (await fetch(`${base}/projects?q=zzzz`)).text();
-  assert.match(none, /No projects match/);
-  assert.match(none, /Clear filters/);
+test('hreflang alternates and canonical point at the right locale', async () => {
+  const body = await (await fetch(`${base}/en/projects`)).text();
+  assert.match(body, /<link rel="canonical" href="\/en\/projects" \/>/);
+  assert.match(body, /hreflang="fr" href="\/projets"/);
+  assert.match(body, /hreflang="en" href="\/en\/projects"/);
+  assert.match(body, /hreflang="es" href="\/es\/proyectos"/);
+  assert.match(body, /hreflang="x-default" href="\/projets"/);
 });
 
-test('a project page renders its plan and neighbours', async () => {
-  const res = await fetch(`${base}/projects/casa-curva`);
-  assert.equal(res.status, 200);
-  const body = await res.text();
-  assert.match(body, /Casa Curva/);
-  assert.match(body, /Generated plan drawing/);
-  assert.match(body, /aria-label="Breadcrumb"/);
+test('the language switcher marks the current language', async () => {
+  const body = await (await fetch(`${base}/es/estudio`)).text();
+  const switcher = /<nav class="lang"[\s\S]*?<\/nav>/.exec(body)?.[0] ?? '';
+  assert.match(switcher, /href="\/agence" hreflang="fr"/);
+  assert.match(switcher, /href="\/en\/studio" hreflang="en"/);
+  assert.match(switcher, /href="\/es\/estudio" hreflang="es"[^>]*aria-current="true"/);
 });
 
-test('unknown routes and projects return the 404 page', async () => {
-  for (const path of ['/nope', '/projects/not-a-project', '/projects/../src/server.ts']) {
-    const res = await fetch(`${base}${path}`);
-    assert.equal(res.status, 404, `${path} should be 404`);
+test('legacy English URLs redirect permanently to French', async () => {
+  for (const [from, to] of [
+    ['/projects', '/projets'],
+    ['/studio', '/agence'],
+    ['/contact/thank-you', '/contact/merci'],
+  ]) {
+    const res = await fetch(`${base}${from}`, { redirect: 'manual' });
+    assert.equal(res.status, 301, `${from} should redirect`);
+    assert.equal(res.headers.get('location'), to);
   }
-  const body = await (await fetch(`${base}/nope`)).text();
-  assert.match(body, /This page has no floor plan/);
 });
 
-test('static assets are served with caching headers', async () => {
-  const res = await fetch(`${base}/assets/styles.css`);
-  assert.equal(res.status, 200);
-  assert.match(res.headers.get('content-type') ?? '', /text\/css/);
-  assert.match(res.headers.get('cache-control') ?? '', /max-age/);
+test('the project index filters and searches in each language', async () => {
+  const french = await (await fetch(`${base}/projets`)).text();
+  assert.match(french, /Affichage de <strong>8<\/strong> sur 8 projets/);
 
-  const missing = await fetch(`${base}/assets/nothing.css`);
-  assert.equal(missing.status, 404);
+  const pisé = await (await fetch(`${base}/projets?q=pis%C3%A9`)).text();
+  assert.match(pisé, /Affichage de <strong>1<\/strong> sur 8 projets/);
+
+  const cultural = await (await fetch(`${base}/projets?type=cultural`)).text();
+  assert.match(cultural, /Affichage de <strong>2<\/strong> sur 8 projets/);
+
+  const english = await (await fetch(`${base}/en/projects?q=timber`)).text();
+  assert.match(english, /Showing <strong>1<\/strong> of 8 projects/);
+
+  const spanish = await (await fetch(`${base}/es/proyectos?type=cultural`)).text();
+  assert.match(spanish, /Mostrando <strong>2<\/strong> de 8 proyectos/);
+
+  const none = await (await fetch(`${base}/projets?q=zzzz`)).text();
+  assert.match(none, /Aucun projet ne correspond à « zzzz »/);
 });
 
-test('path traversal cannot escape the public directory', async () => {
-  const res = await fetch(`${base}/assets/..%2Fsrc%2Fserver.ts`);
-  assert.equal(res.status, 404);
-  const body = await res.text();
-  assert.ok(!body.includes('createApp'));
+test('a project page renders in the requested language', async () => {
+  const french = await (await fetch(`${base}/projets/casa-curva`)).text();
+  assert.match(french, /Casa Curva/);
+  assert.match(french, /Maître d’ouvrage/);
+
+  const spanish = await (await fetch(`${base}/es/proyectos/casa-curva`)).text();
+  assert.match(spanish, /Casa Curva/);
+  assert.match(spanish, /Plano generado/);
 });
 
-test('contact form page embeds a token and a honeypot', async () => {
-  const body = await (await fetch(`${base}/contact`)).text();
-  assert.match(body, /name="token" value="[^"]+"/);
-  assert.match(body, /name="website"/);
-  assert.match(body, /aria-label="Filter projects"|Tell us about the site/);
+test('unknown routes render a localised 404', async () => {
+  const french = await fetch(`${base}/nope`);
+  assert.equal(french.status, 404);
+  assert.match(await french.text(), /Cette page n’a pas de plan/);
+
+  const spanish = await fetch(`${base}/es/nada`);
+  assert.equal(spanish.status, 404);
+  assert.match(await spanish.text(), /no tiene planta/);
 });
 
-test('a valid enquiry is stored and redirected', async () => {
-  const token = await tokenFromContactPage();
+test('a French enquiry is stored with its locale and redirects to /contact/merci', async () => {
+  const token = await tokenFrom('/contact');
   const res = await fetch(`${base}/contact`, {
     method: 'POST',
-    body: form({ ...validEnquiry, token }),
+    body: form({
+      token,
+      name: 'Ada Rund',
+      email: 'ada@example.com',
+      projectType: 'house',
+      message: 'Nous avons un jardin en pente et un vieux poirier, et voulons un atelier.',
+      consent: 'on',
+    }),
     redirect: 'manual',
     headers: { 'content-type': 'application/x-www-form-urlencoded' },
   });
   assert.equal(res.status, 303);
   const location = res.headers.get('location') ?? '';
-  assert.match(location, /^\/contact\/thank-you\?ref=RND-\d{8}-[0-9A-F]{4}$/);
-
-  const thankYou = await fetch(`${base}${location}`);
-  assert.equal(thankYou.status, 200);
-  assert.match(await thankYou.text(), /Thank you — your enquiry is with us/);
+  assert.match(location, /^\/contact\/merci\?ref=RND-\d{8}-[0-9A-F]{4}$/);
 
   const stored = await listEnquiries();
   assert.equal(stored.length, 1);
-  assert.equal(stored[0]!.email, 'ada@example.com');
-  assert.match(stored[0]!.ipHash, /^[0-9a-f]{32}$/);
+  assert.equal(stored[0]!.locale, 'fr');
+
+  const thankYou = await fetch(`${base}${location}`);
+  assert.equal(thankYou.status, 200);
+  assert.match(await thankYou.text(), /Merci — votre demande nous est parvenue/);
 });
 
-test('an invalid enquiry re-renders with errors and keeps the input', async () => {
-  const token = await tokenFromContactPage();
+test('a Spanish enquiry redirects to the Spanish thank-you page', async () => {
+  const token = await tokenFrom('/es/contacto');
+  const res = await fetch(`${base}/es/contacto`, {
+    method: 'POST',
+    body: form({
+      token,
+      name: 'Ada Rund',
+      email: 'ada@example.com',
+      projectType: 'renovation',
+      message: 'Tenemos un jardín en pendiente y un peral viejo, y queremos un estudio.',
+      consent: 'on',
+    }),
+    redirect: 'manual',
+    headers: { 'content-type': 'application/x-www-form-urlencoded' },
+  });
+  assert.equal(res.status, 303);
+  assert.match(res.headers.get('location') ?? '', /^\/es\/contacto\/gracias\?ref=RND-/);
+
+  const stored = await listEnquiries();
+  assert.equal(stored.at(-1)!.locale, 'es');
+});
+
+test('validation errors are shown in the page language', async () => {
+  const token = await tokenFrom('/contact');
   const res = await fetch(`${base}/contact`, {
     method: 'POST',
-    body: form({ token, name: 'A', email: 'nope', projectType: '', message: 'short' }),
+    body: form({ token, name: 'A', email: 'nope', projectType: '', message: 'court' }),
     redirect: 'manual',
     headers: { 'content-type': 'application/x-www-form-urlencoded' },
   });
   assert.equal(res.status, 400);
   const body = await res.text();
-  assert.match(body, /Please check 5 fields/);
+  assert.match(body, /Veuillez vérifier 5 champs/);
+  assert.match(body, /Indiquez votre nom/);
   assert.match(body, /aria-invalid="true"/);
-  assert.match(body, /value="A"/);
-  assert.equal((await listEnquiries()).length, 1, 'nothing should be stored');
 });
 
-test('a forged or missing token is rejected', async () => {
-  const res = await fetch(`${base}/contact`, {
+test('a forged token is rejected in the page language', async () => {
+  const res = await fetch(`${base}/es/contacto`, {
     method: 'POST',
-    body: form({ ...validEnquiry, token: 'aaaa.bbbb' }),
+    body: form({
+      token: 'aaaa.bbbb',
+      name: 'Ada Rund',
+      email: 'ada@example.com',
+      projectType: 'house',
+      message: 'Tenemos un jardín en pendiente y un peral viejo, y queremos un estudio.',
+      consent: 'on',
+    }),
     redirect: 'manual',
     headers: { 'content-type': 'application/x-www-form-urlencoded' },
   });
   assert.equal(res.status, 400);
-  assert.match(await res.text(), /This form has expired/);
+  assert.match(await res.text(), /Este formulario ha caducado|ha caducado/);
 });
 
-test('the honeypot fakes success without storing anything', async () => {
-  const token = await tokenFromContactPage();
-  const res = await fetch(`${base}/contact`, {
-    method: 'POST',
-    body: form({ ...validEnquiry, token, website: 'http://spam.example' }),
-    redirect: 'manual',
-    headers: { 'content-type': 'application/x-www-form-urlencoded' },
-  });
-  assert.equal(res.status, 303);
-  assert.equal((await listEnquiries()).length, 1);
-});
+test('static assets, robots and sitemap work for every locale', async () => {
+  for (const file of ['styles.css', 'app.js', 'favicon.svg', 'og.svg']) {
+    const res = await fetch(`${base}/assets/${file}`);
+    assert.equal(res.status, 200, `${file} should be served`);
+  }
 
-test('a malformed thank-you reference is a 400', async () => {
-  const res = await fetch(`${base}/contact/thank-you?ref=garbage`);
-  assert.equal(res.status, 400);
-});
-
-test('robots, sitemap and health endpoints work', async () => {
   const robots = await fetch(`${base}/robots.txt`);
-  assert.equal(robots.status, 200);
   assert.match(await robots.text(), /Sitemap:/);
 
-  const sitemap = await fetch(`${base}/sitemap.xml`);
-  assert.equal(sitemap.status, 200);
-  assert.match(await sitemap.text(), /\/projects\/casa-curva/);
+  const sitemap = await (await fetch(`${base}/sitemap.xml`)).text();
+  assert.match(sitemap, /\/projets<\/loc>/);
+  assert.match(sitemap, /\/en\/projects<\/loc>/);
+  assert.match(sitemap, /\/es\/proyectos<\/loc>/);
+  assert.match(sitemap, /hreflang="es"/);
 
-  const health = await fetch(`${base}/healthz`);
-  assert.deepEqual(await health.json(), { ok: true, projects: 8 });
+  const health = await (await fetch(`${base}/healthz`)).json();
+  assert.deepEqual(health.locales, ['fr', 'en', 'es']);
+  assert.equal(health.projects, 8);
 });

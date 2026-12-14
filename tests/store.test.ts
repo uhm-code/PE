@@ -14,17 +14,20 @@ const input = {
   name: 'Ada Rund',
   email: 'ada@example.com',
   organisation: 'Rund & Co',
-  projectType: 'New house' as const,
-  budget: '€100k – €250k' as const,
-  message: 'We have a sloping garden with an old pear tree and want a studio.',
+  projectType: 'house' as const,
+  budget: '100to250' as const,
+  message: 'Nous avons un jardin en pente et un vieux poirier, et voulons un atelier.',
   consent: 'on' as const,
 };
 
-test('saveEnquiry appends one JSON line and returns a reference', async () => {
-  const stored = await saveEnquiry(input, { userAgent: 'test-agent', ipHash: 'abc123' });
+test('saveEnquiry appends one JSON line with its locale', async () => {
+  const stored = await saveEnquiry(input, {
+    userAgent: 'test-agent',
+    ipHash: 'abc123',
+    locale: 'fr',
+  });
   assert.match(stored.reference, /^RND-\d{8}-[0-9A-F]{4}$/);
-  assert.equal(stored.email, 'ada@example.com');
-  assert.equal(stored.ipHash, 'abc123');
+  assert.equal(stored.locale, 'fr');
 
   const raw = await readFile(ENQUIRY_FILE, 'utf8');
   const lines = raw.trim().split('\n');
@@ -33,11 +36,20 @@ test('saveEnquiry appends one JSON line and returns a reference', async () => {
 });
 
 test('listEnquiries reads back what was written', async () => {
-  await saveEnquiry({ ...input, name: 'Second Person' }, { userAgent: 'test', ipHash: 'def456' });
+  await saveEnquiry(
+    { ...input, name: 'Segunda Persona' },
+    { userAgent: 'test', ipHash: 'def456', locale: 'es' },
+  );
   const all = await listEnquiries();
   assert.equal(all.length, 2);
-  assert.equal(all[1]!.name, 'Second Person');
+  assert.equal(all[1]!.name, 'Segunda Persona');
+  assert.equal(all[1]!.locale, 'es');
   assert.notEqual(all[0]!.reference, all[1]!.reference);
+});
+
+test('the stored record always carries a locale', async () => {
+  const stored = await saveEnquiry(input, { userAgent: 'test', ipHash: 'ghi789' });
+  assert.equal(stored.locale, 'fr');
 });
 
 test('listEnquiries returns an empty list when nothing has been stored', async () => {
