@@ -1,20 +1,18 @@
 /**
  * Verifies the Vercel adapters the way Vercel invokes them:
- *  - api/index.ts      for "/" (reached through the rewrite in vercel.json)
- *  - api/[...path].ts  for every other path (filesystem routing)
+ *  - api/index.js      for "/" (reached through the rewrite in vercel.json)
+ *  - api/[...path].js  for every other path (filesystem routing)
  *
- * Both must end up at the same request handler the local server uses.
+ * The adapters live in src/vercel.ts; the built artifacts are exercised in
+ * tests/bundle.test.ts.
  */
 
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { createServer, type IncomingMessage, type Server } from 'node:http';
 import type { AddressInfo } from 'node:net';
-import { access } from 'node:fs/promises';
-import { join } from 'node:path';
 
-const indexHandler = (await import('../api/index.ts')).default;
-const catchAllHandler = (await import('../api/[...path].ts')).default;
+const handler = (await import('../src/vercel.ts')).default;
 
 type Vercelish = IncomingMessage & { query?: Record<string, string | string[]> };
 
@@ -31,7 +29,7 @@ async function listen(server: Server): Promise<string> {
 before(async () => {
   plain = await listen(
     createServer((req, res) => {
-      void indexHandler(req as Vercelish, res);
+      void handler(req as Vercelish, res);
     }),
   );
 
@@ -46,7 +44,7 @@ before(async () => {
         ...Object.fromEntries(params),
       };
       request.url = '/api/[...path]';
-      void catchAllHandler(request, res);
+      void handler(request, res);
     }),
   );
 });
@@ -55,20 +53,20 @@ after(async () => {
   await Promise.all(servers.map((s) => new Promise<void>((r) => s.close(() => r()))));
 });
 
-test('the root entry point serves the home page', async () => {
+test('the adapter serves the home page with an original URL', async () => {
   const res = await fetch(`${plain}/`);
   assert.equal(res.status, 200);
   assert.match(res.headers.get('content-security-policy') ?? '', /nonce-/);
   assert.match(await res.text(), /Atelier Ronde/);
 });
 
-test('the root entry point survives a rewritten /api/index URL', async () => {
+test('the adapter survives a rewritten /api/index URL', async () => {
   const res = await fetch(`${rewritten}/`);
   assert.equal(res.status, 200);
   assert.match(await res.text(), /<h1 class="hero-title">/);
 });
 
-test('the catch-all entry point rebuilds a nested path from req.query.path', async () => {
+test('the adapter rebuilds a nested path from req.query.path', async () => {
   const res = await fetch(`${rewritten}/projects/casa-curva`);
   assert.equal(res.status, 200);
   const body = await res.text();
@@ -76,7 +74,7 @@ test('the catch-all entry point rebuilds a nested path from req.query.path', asy
   assert.match(body, /Generated plan drawing/);
 });
 
-test('query strings survive the catch-all rewrite', async () => {
+test('query strings survive the rewrite', async () => {
   const res = await fetch(`${rewritten}/projects?q=timber`);
   const body = await res.text();
   assert.match(body, /Showing <strong>1<\/strong> of 8 projects/);
@@ -98,12 +96,6 @@ test('assets are served from public/assets by the same handler', async () => {
   for (const file of ['styles.css', 'app.js', 'favicon.svg', 'og.svg']) {
     const res = await fetch(`${plain}/assets/${file}`);
     assert.equal(res.status, 200, `${file} should be served`);
-  }
-});
-
-test('the asset directory is where Vercel expects it', async () => {
-  for (const file of ['styles.css', 'app.js', 'favicon.svg', 'og.svg']) {
-    await access(join(process.cwd(), 'public', 'assets', file));
   }
 });
 

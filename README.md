@@ -10,16 +10,28 @@ real vector work rather than stock imagery.
 
 ## Deploy on Vercel
 
-The repo is Vercel-ready: `vercel.json` rewrites every non-asset request to a single serverless
-function, and `public/assets/` is served by Vercel's static layer at `/assets/*` (the local server
-maps the same URL to the same files, so there is one code path, not two).
+The repo is Vercel-ready: `vercel.json` runs a build step that emits one self-contained CommonJS
+function per route, and `public/` (with `assets/` inside it) is served by Vercel's static layer at
+`/assets/*`. The local server maps the same URLs to the same files, so there is one code path, not
+two.
 
-- `api/index.ts` — entry point for `/` (reached through the rewrite in `vercel.json`).
-- `api/[...path].ts` — catch-all entry point for every other path; Vercel's filesystem routing
-  passes the captured segments in `req.query.path`. Both files re-export one adapter
-  (`src/vercel.ts`) that normalises the URL back to the original request and delegates to the same
-  `handle()` the local server uses.
-- `vercel.json` — root rewrite, 10 s function budget, cache headers for `/assets/*`.
+Why a build step: the source uses explicit `.ts` import specifiers (Node's native type stripping
+needs them locally) and the root package.json is `type: module`. On a platform that transpiles
+file-by-file, those specifiers survive and fail at runtime; on one that bundles to CommonJS,
+`import.meta` is empty and a module-scope `new URL(…, import.meta.url)` throws while the function
+loads. Both look identical from outside — `FUNCTION_INVOCATION_FAILED`. `npm run build:vercel`
+therefore produces `api/index.js` and `api/[...path].js` as single-file CJS bundles with an
+`api/package.json` marker, and the build *fails* unless the bundle serves `/`, `/projects`,
+`/assets/*` and a 404 correctly.
+
+- `src/vercel.ts` — the adapter: normalises Vercel's rewritten URL back to the original request
+  and delegates to the same `handle()` the local server uses.
+- `scripts/build-vercel.mjs` — bundles that adapter into `api/index.js` (for `/`, via the rewrite)
+  and `api/[...path].js` (filesystem routing for everything else), writes `api/package.json` with
+  `{"type":"commonjs"}`, and then proves the artifact serves real requests. The generated files are
+  committed, so a deploy still works if the build command is overridden in the dashboard.
+- `vercel.json` — `buildCommand`, `outputDirectory: public`, root rewrite, 10 s budget, asset cache
+  headers.
 - `engines.node` is pinned to `22.x` for the platform; locally Node 26 runs the TypeScript directly.
 
 Two things to check in the Vercel dashboard, because they are project settings and not code:

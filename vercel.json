@@ -1,11 +1,13 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
+  "buildCommand": "node scripts/build-vercel.mjs",
+  "outputDirectory": "public",
   "rewrites": [
     { "source": "/", "destination": "/api/index" }
   ],
   "functions": {
-    "api/*.ts": {
+    "api/*.js": {
       "memory": 1024,
       "maxDuration": 10
     }
