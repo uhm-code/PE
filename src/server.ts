@@ -26,7 +26,10 @@ import { contactPage, thankYouPage } from './views/contact.ts';
 import { notFoundPage, serverErrorPage } from './views/errors.ts';
 
 const ROOT = resolve(fileURLToPath(new URL('..', import.meta.url)));
-const PUBLIC_DIR = join(ROOT, 'public');
+// Assets live in public/assets so that Vercel's static layer serves them at
+// /assets/* with no rewrite, while this server maps the same URL to the same
+// files locally.
+const PUBLIC_DIR = join(ROOT, 'public', 'assets');
 const PORT = Number(process.env.PORT ?? 4321);
 const HOST = process.env.HOST ?? '127.0.0.1';
 const MAX_BODY_BYTES = 32 * 1024;
@@ -103,6 +106,19 @@ function hashIp(ip: string): string {
 }
 
 async function readBody(req: IncomingMessage): Promise<Record<string, unknown>> {
+  const type = (req.headers['content-type'] ?? '').split(';')[0]!.trim().toLowerCase();
+
+  // Serverless platforms (Vercel) may hand us an already-parsed body.
+  const preParsed = (req as IncomingMessage & { body?: unknown }).body;
+  if (preParsed !== undefined && preParsed !== null && type !== '') {
+    if (typeof preParsed === 'object' && !Buffer.isBuffer(preParsed)) {
+      return preParsed as Record<string, unknown>;
+    }
+    if (typeof preParsed === 'string' || Buffer.isBuffer(preParsed)) {
+      return parseRawBody(preParsed.toString(), type);
+    }
+  }
+
   const chunks: Buffer[] = [];
   let total = 0;
   for await (const chunk of req) {
@@ -110,9 +126,10 @@ async function readBody(req: IncomingMessage): Promise<Record<string, unknown>> 
     if (total > MAX_BODY_BYTES) throw new Error('BODY_TOO_LARGE');
     chunks.push(chunk as Buffer);
   }
-  const raw = Buffer.concat(chunks).toString('utf8');
-  const type = (req.headers['content-type'] ?? '').split(';')[0]!.trim().toLowerCase();
+  return parseRawBody(Buffer.concat(chunks).toString('utf8'), type);
+}
 
+function parseRawBody(raw: string, type: string): Record<string, unknown> {
   if (type === 'application/json') {
     try {
       const parsed: unknown = JSON.parse(raw || '{}');

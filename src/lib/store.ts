@@ -8,6 +8,7 @@
 
 import { appendFile, mkdir, readFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
+import { tmpdir } from 'node:os';
 import { randomBytes } from 'node:crypto';
 import type { EnquiryInput } from './validation.ts';
 
@@ -18,7 +19,12 @@ export interface StoredEnquiry extends EnquiryInput {
   ipHash: string;
 }
 
-const DATA_DIR = process.env.DATA_DIR ?? join(process.cwd(), 'data');
+/** Serverless filesystems are read-only except for the OS temp directory. */
+const IS_SERVERLESS = Boolean(process.env.VERCEL || process.env.AWS_LAMBDA_FUNCTION_NAME);
+
+const DATA_DIR =
+  process.env.DATA_DIR ??
+  (IS_SERVERLESS ? join(tmpdir(), 'atelier-ronde') : join(process.cwd(), 'data'));
 export const ENQUIRY_FILE = join(DATA_DIR, 'enquiries.jsonl');
 
 export function makeReference(now: Date = new Date()): string {
@@ -41,8 +47,17 @@ export async function saveEnquiry(
     userAgent: meta.userAgent.slice(0, 300),
     ipHash: meta.ipHash,
   };
-  await mkdir(dirname(ENQUIRY_FILE), { recursive: true });
-  await appendFile(ENQUIRY_FILE, `${JSON.stringify(record)}\n`, 'utf8');
+
+  // Always emit the full record on stdout: on serverless hosts this is the
+  // only durable copy, and it is what the platform's log drain captures.
+  console.log(`[enquiry-json] ${JSON.stringify(record)}`);
+
+  try {
+    await mkdir(dirname(ENQUIRY_FILE), { recursive: true });
+    await appendFile(ENQUIRY_FILE, `${JSON.stringify(record)}\n`, 'utf8');
+  } catch (error) {
+    console.error('[enquiry] could not persist to disk; record only in logs', error);
+  }
   return record;
 }
 

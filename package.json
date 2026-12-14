@@ -5,7 +5,7 @@
   "description": "Atelier Ronde — portfolio site for an architect working in round, harmonious form.",
   "type": "module",
   "engines": {
-    "node": ">=22.18"
+    "node": "22.x"
   },
   "scripts": {
     "start": "node src/server.ts",

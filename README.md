@@ -8,6 +8,32 @@ real vector work rather than stock imagery.
 > All projects, clients, awards, addresses and contact details are **fictional placeholder
 > content** written for this build. Nothing here refers to a real practice.
 
+## Deploy on Vercel
+
+The repo is Vercel-ready: `vercel.json` rewrites every non-asset request to a single serverless
+function, and `public/assets/` is served by Vercel's static layer at `/assets/*` (the local server
+maps the same URL to the same files, so there is one code path, not two).
+
+- `api/index.ts` — the function. It normalises the rewritten URL back to the original path and
+  delegates to the same `handle()` the local server uses. Vercel picks it up automatically.
+- `vercel.json` — catch-all rewrite, 10 s function budget, cache headers for `/assets/*`.
+- `engines.node` is pinned to `22.x` for the platform; locally Node 26 runs the TypeScript directly.
+
+Two things to check in the Vercel dashboard, because they are project settings and not code:
+
+1. **Deployment Protection** — if "Vercel Authentication" is on, every visitor is redirected to a
+   Vercel login (`/sso-api`). Turn it off for a public site: Project → Settings → Deployment
+   Protection → Vercel Authentication → Disabled.
+2. **No build step is needed.** Framework preset "Other", build command empty, output directory
+   left at default. Do not set it to `public` as a *build* output while also relying on rewrites;
+   the static layer already serves `public/`.
+
+Enquiry storage on Vercel: serverless filesystems are read-only, so `saveEnquiry` writes to the OS
+temp directory and always emits the full record as a single `[enquiry-json] {...}` line on stdout,
+which is what the Vercel runtime log captures. That is a demo-grade fallback — for durable storage
+point `DATA_DIR` at a mounted volume or replace `saveEnquiry` with the PostgreSQL adapter
+(`db/schema.sql`); nothing else changes.
+
 ## Run it
 
 ```bash
