@@ -8,6 +8,7 @@
 
 import { createServer, type IncomingMessage, type ServerResponse } from 'node:http';
 import { readFile } from 'node:fs/promises';
+import { existsSync } from 'node:fs';
 import { createHash, randomBytes } from 'node:crypto';
 import { extname, join, resolve, sep } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -25,11 +26,37 @@ import { journalPage, studioPage } from './views/about.ts';
 import { contactPage, thankYouPage } from './views/contact.ts';
 import { notFoundPage, serverErrorPage } from './views/errors.ts';
 
-const ROOT = resolve(fileURLToPath(new URL('..', import.meta.url)));
-// Assets live in public/assets so that Vercel's static layer serves them at
-// /assets/* with no rewrite, while this server maps the same URL to the same
-// files locally.
-const PUBLIC_DIR = join(ROOT, 'public', 'assets');
+// Vercel compiles these functions to CommonJS, where `import.meta.url` is
+// empty. Touching it at module scope throws "Invalid URL" and the whole
+// function dies with FUNCTION_INVOCATION_FAILED, so every path lookup below is
+// lazy and guarded, with process.cwd() as the fallback.
+let cachedAssetsDir: string | null | undefined;
+
+/** Directory holding the static assets, or null when it cannot be located. */
+export function assetsDir(): string | null {
+  if (cachedAssetsDir !== undefined) return cachedAssetsDir;
+  const candidates: string[] = [];
+  try {
+    const here = fileURLToPath(import.meta.url);
+    candidates.push(resolve(here, '..', '..', 'public', 'assets'));
+  } catch {
+    // import.meta.url unavailable (CJS bundle) — fall through to cwd
+  }
+  candidates.push(resolve(process.cwd(), 'public', 'assets'));
+  for (const dir of candidates) {
+    try {
+      if (existsSync(dir)) {
+        cachedAssetsDir = dir;
+        return dir;
+      }
+    } catch {
+      // ignore and try the next candidate
+    }
+  }
+  cachedAssetsDir = null;
+  return null;
+}
+
 const PORT = Number(process.env.PORT ?? 4321);
 const HOST = process.env.HOST ?? '127.0.0.1';
 const MAX_BODY_BYTES = 32 * 1024;
@@ -153,9 +180,12 @@ function parseRawBody(raw: string, type: string): Record<string, unknown> {
 }
 
 async function serveStatic(pathname: string, res: ServerResponse): Promise<boolean> {
+  const base = assetsDir();
+  if (!base) return false;
+
   const relative = decodeURIComponent(pathname.slice('/assets/'.length));
-  const target = resolve(PUBLIC_DIR, relative);
-  if (!target.startsWith(PUBLIC_DIR + sep)) return false;
+  const target = resolve(base, relative);
+  if (!target.startsWith(base + sep)) return false;
 
   try {
     const data = await readFile(target);
@@ -467,11 +497,17 @@ export function createApp() {
   });
 }
 
-const isMain = process.argv[1]
-  ? import.meta.url === pathToFileURL(process.argv[1]).href
-  : false;
+/** True only when this file was started directly (`node src/server.ts`). */
+function isEntryPoint(): boolean {
+  if (!process.argv[1]) return false;
+  try {
+    return import.meta.url === pathToFileURL(process.argv[1]).href;
+  } catch {
+    return false;
+  }
+}
 
-if (isMain) {
+if (isEntryPoint()) {
   const server = createApp();
   server.listen(PORT, HOST, () => {
     console.log(`Atelier Ronde running at http://${HOST}:${PORT}`);
