@@ -28,7 +28,7 @@ craftsmen, Auroville and Puducherry, Atmarati Architects). Nothing there is esti
 
 ## Languages
 
-**French is the original language.** English and Spanish are complete alternatives, not a
+**French is the original language.** English, Spanish and Italian are complete alternatives, not a
 translation overlay:
 
 | Language | URL | Segments |
@@ -36,12 +36,14 @@ translation overlay:
 | Français (default) | `/`, `/projets`, `/projets/:slug`, `/agence`, `/journal`, `/contact` | French |
 | English | `/en`, `/en/projects`, `/en/projects/:slug`, `/en/studio`, `/en/journal`, `/en/contact` | English |
 | Español | `/es`, `/es/proyectos`, `/es/proyectos/:slug`, `/es/estudio`, `/es/diario`, `/es/contacto` | Spanish |
+| Italiano | `/it`, `/it/progetti`, `/it/progetti/:slug`, `/it/studio`, `/it/diario`, `/it/contatti` | Italian |
 
-- The language switcher in the header links to the *same page* in the other two languages.
+- The language switcher in the header links to the *same page* in the other three languages.
 - `<html lang>`, `<link rel="canonical">` and `hreflang` alternates (including `x-default` → French)
   are rendered per page; `/sitemap.xml` lists every locale with its alternates.
 - Dates and numbers are formatted with the locale (`Intl`), e.g. *4 novembre 2025* / *4 November
-  2025* / *4 de noviembre de 2025*, and `7 256` / `7,256` / `7.256`.
+  2025* / *4 de noviembre de 2025* / *4 novembre 2025* (it), and `7 256` / `7,256` / `7.256` /
+  `7.256`.
 - Form validation, the error summary, the client-side validation messages, the theme-toggle label
   and the skip link are all translated — the browser script reads its strings from `data-*`
   attributes rendered by the server, so nothing is hard-coded in English.

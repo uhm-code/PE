@@ -9,9 +9,11 @@ import assert from 'node:assert/strict';
 import { fr } from '../src/i18n/fr.ts';
 import { en } from '../src/i18n/en.ts';
 import { es } from '../src/i18n/es.ts';
+import { it } from '../src/i18n/it.ts';
 import { frContent } from '../src/i18n/fr-content.ts';
 import { enContent } from '../src/i18n/en-content.ts';
 import { esContent } from '../src/i18n/es-content.ts';
+import { itContent } from '../src/i18n/it-content.ts';
 import { PROJECT_BASE, JOURNAL_BASE, projectsFor, journalFor } from '../src/data/projects.ts';
 import {
   LOCALES,
@@ -42,18 +44,26 @@ function shape(value: unknown): string {
   return typeof value;
 }
 
-const packs = { fr: { strings: fr, content: frContent }, en: { strings: en, content: enContent }, es: { strings: es, content: esContent } } as const;
+const packs = {
+  fr: { strings: fr, content: frContent },
+  en: { strings: en, content: enContent },
+  es: { strings: es, content: esContent },
+  it: { strings: it, content: itContent },
+} as const;
+
+/** Every locale except the original French, so a new language is never skipped. */
+const TRANSLATED = LOCALES.filter((locale) => locale !== DEFAULT_LOCALE);
 
 test('every locale has exactly the French key set', () => {
   const base = paths(fr).sort();
-  for (const locale of ['en', 'es'] as const) {
+  for (const locale of TRANSLATED) {
     assert.deepEqual(paths(packs[locale].strings).sort(), base, `${locale} strings differ from fr`);
   }
 });
 
 test('every locale has the same content keys', () => {
   const base = paths(frContent).sort();
-  for (const locale of ['en', 'es'] as const) {
+  for (const locale of TRANSLATED) {
     assert.deepEqual(paths(packs[locale].content).sort(), base, `${locale} content differs from fr`);
   }
 });
@@ -77,7 +87,7 @@ test('key types match across locales (functions stay functions)', () => {
       arrA.forEach((item, index) => compare(item, arrB[index], `${path}[${index}]`));
     }
   };
-  for (const locale of ['en', 'es'] as const) {
+  for (const locale of TRANSLATED) {
     compare(fr, packs[locale].strings, locale);
     compare(frContent, packs[locale].content, locale);
   }
@@ -165,7 +175,8 @@ test('alternatePaths gives one canonical URL per locale', () => {
   assert.equal(alternates.fr, '/projets/casa-curva');
   assert.equal(alternates.en, '/en/projects/casa-curva');
   assert.equal(alternates.es, '/es/proyectos/casa-curva');
-  assert.equal(Object.keys(alternates).length, 3);
+  assert.equal(alternates.it, '/it/progetti/casa-curva');
+  assert.equal(Object.keys(alternates).length, LOCALES.length);
 });
 
 test('locale tags are valid BCP 47 language subtags', () => {
@@ -184,5 +195,6 @@ test('dates and numbers follow the locale', () => {
   assert.match(formatDate('2025-11-04', 'fr'), /4 novembre 2025/);
   assert.match(formatDate('2025-11-04', 'en'), /4 November 2025/);
   assert.match(formatDate('2025-11-04', 'es'), /4 de noviembre de 2025/);
+  assert.match(formatDate('2025-11-04', 'it'), /4 novembre 2025/);
   assert.notEqual(formatNumber(7256, 'fr'), formatNumber(7256, 'en'));
 });

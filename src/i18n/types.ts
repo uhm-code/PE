@@ -4,7 +4,7 @@
  * tests/i18n.test.ts enforces at runtime.
  */
 
-export type Locale = 'fr' | 'en' | 'es';
+export type Locale = 'fr' | 'en' | 'es' | 'it';
 
 export interface ProjectText {
   title: string;

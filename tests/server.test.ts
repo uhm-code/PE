@@ -235,9 +235,11 @@ test('static assets, robots and sitemap work for every locale', async () => {
   assert.match(sitemap, /\/projets<\/loc>/);
   assert.match(sitemap, /\/en\/projects<\/loc>/);
   assert.match(sitemap, /\/es\/proyectos<\/loc>/);
+  assert.match(sitemap, /\/it\/progetti<\/loc>/);
   assert.match(sitemap, /hreflang="es"/);
+  assert.match(sitemap, /hreflang="it"/);
 
   const health = await (await fetch(`${base}/healthz`)).json();
-  assert.deepEqual(health.locales, ['fr', 'en', 'es']);
+  assert.deepEqual(health.locales, ['fr', 'en', 'es', 'it']);
   assert.equal(health.projects, 8);
 });

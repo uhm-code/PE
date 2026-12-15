@@ -4342,15 +4342,21 @@ function safeEcho(fields) {
 }
 
 // src/i18n/locales.ts
-var LOCALES = ["fr", "en", "es"];
+var LOCALES = ["fr", "en", "es", "it"];
 var DEFAULT_LOCALE = "fr";
 var LOCALE_LABEL = {
   fr: "Fran\xE7ais",
   en: "English",
-  es: "Espa\xF1ol"
+  es: "Espa\xF1ol",
+  it: "Italiano"
 };
-var LOCALE_TAG = { fr: "fr", en: "en", es: "es" };
-var DATE_LOCALE = { fr: "fr-FR", en: "en-GB", es: "es-ES" };
+var LOCALE_TAG = { fr: "fr", en: "en", es: "es", it: "it" };
+var DATE_LOCALE = {
+  fr: "fr-FR",
+  en: "en-GB",
+  es: "es-ES",
+  it: "it-IT"
+};
 var ROUTES = {
   fr: {
     home: "/",
@@ -4378,6 +4384,15 @@ var ROUTES = {
     journal: "/es/diario",
     contact: "/es/contacto",
     thankYou: "/es/contacto/gracias"
+  },
+  it: {
+    home: "/it",
+    projects: "/it/progetti",
+    projectBase: "/it/progetti/",
+    studio: "/it/studio",
+    journal: "/it/diario",
+    contact: "/it/contatti",
+    thankYou: "/it/contatti/grazie"
   }
 };
 var SLUG = /^[a-z0-9-]{1,60}$/;
@@ -5923,11 +5938,510 @@ var esContent = {
   ]
 };
 
+// src/i18n/it.ts
+var it = {
+  site: {
+    name: "Atmarati Architects",
+    tagline: "Pierre Elouard \xB7 architetto",
+    email: "contact@atmarati.example",
+    phone: "+91 413 000 0000",
+    phoneHref: "+914****0000"
+  },
+  a11y: {
+    skip: "Vai al contenuto",
+    mainNav: "Principale",
+    langNav: "Lingua",
+    brandHome: "Atmarati Architects \u2014 pagina iniziale",
+    themeToDark: "Passa al tema scuro",
+    themeToLight: "Passa al tema chiaro",
+    breadcrumb: "Percorso di navigazione",
+    moreProjects: "Altri progetti",
+    filterGroup: "Filtra per tipo di edificio",
+    filterForm: "Filtra i progetti",
+    currentLanguage: "Lingua attuale"
+  },
+  nav: { work: "Opere", studio: "Studio", journal: "Diario", contact: "Contatti" },
+  footer: {
+    note: "Lo studio di Pierre Elouard, ad Auroville dal 1972: edifici in terra, calce e legno, disegnati in curve per il clima del Tamil Nadu.",
+    studioHeading: "Studio",
+    workLink: "Opere",
+    aboutLink: "Lo studio",
+    journalLink: "Diario",
+    enquiries: "Richieste",
+    contactHeading: "Contatti",
+    address: "Atmarati Architects, Auroville 605101, Tamil Nadu, India",
+    legal: (year) => `\xA9 ${year} Atmarati Architects. Sito dimostrativo \u2014 i progetti, i committenti e i premi mostrati sono di fantasia.`,
+    backToTop: "Torna in alto"
+  },
+  home: {
+    eyebrow: "Auroville, India \xB7 dal 1972",
+    titleBefore: "Cinquant\u2019anni di edifici che ",
+    titleEm: "si curvano",
+    titleAfter: " sotto il sole del Tamil Nadu.",
+    lede: "Pierre Elouard \xE8 arrivato ad Auroville nel 1972 e non se n\u2019\xE8 pi\xF9 andato. Da allora disegna stanze come cerchi, archi e muri continui \u2014 non perch\xE9 gli angoli siano sbagliati, ma perch\xE9 una curva custodisce l\u2019ombra, il monsone e la conversazione meglio di un quadrato.",
+    ctaWork: "Guardate le opere",
+    ctaContact: "Iniziamo a parlarne",
+    stats: {
+      built: "Costruiti",
+      builtValue: (n) => `${n} progetti`,
+      boards: "Sul tavolo",
+      boardsValue: (n) => `${n} in corso`,
+      sites: "Luoghi",
+      drawn: "Disegnati",
+      drawnValue: (total) => `${total} m\xB2`
+    },
+    selected: {
+      eyebrow: "Opere scelte",
+      title: "Tre stanze per cui vale la camminata",
+      lede: "Ogni progetto qui sotto nasce dalla stessa domanda iniziale: quale forma vogliono davvero questo terreno, questa luce e queste persone?",
+      all: (n) => `Tutti i ${n} progetti`
+    },
+    approach: {
+      eyebrow: "Metodo",
+      title: "Tre abitudini dello studio",
+      principles: [
+        {
+          title: "Disegna prima il terreno",
+          body: "Partiamo dal baniano, dalla pendenza, dal vento del monsone, dalla finestra del vicino. La pianta \xE8 una risposta, non un modello \u2014 per questo nessuno dei nostri edifici condivide il profilo di un altro."
+        },
+        {
+          title: "Una curva deve guadagnarsi il suo posto",
+          body: "Una curva che non spiega nulla \xE8 un quadrato con le buone maniere. Ogni arco del nostro lavoro risale all\u2019ombra, al movimento dell\u2019aria, all\u2019acustica o alla struttura \u2014 e disegniamo volentieri un muro dritto quando \xE8 la risposta onesta."
+        },
+        {
+          title: "Costruire con ci\xF2 che c\u2019\xE8 gi\xE0",
+          body: "Terra rossa dallo scavo, calce del Tamil Nadu, mattoni dall\u2019ala demolita, le travi di un capannone che nessuno vuole buttare gi\xF9. Il riuso non \xE8 un vincolo che sopportiamo: di solito \xE8 l\u2019idea migliore dell\u2019edificio."
+        }
+      ]
+    },
+    quote: "Una stanza rotonda \xE8 generosa con un letto, una stuoia, una sedia e una persona che legge all\u2019ombra \u2014 cio\xE8 con quasi tutto ci\xF2 per cui serve una casa in questo clima.",
+    quoteFooter: "Pierre Elouard, dal diario",
+    journal: {
+      eyebrow: "Diario",
+      title: "Appunti dal tavolo da disegno",
+      readMinutes: (n) => `${n} min di lettura`,
+      readAll: "Leggete il diario"
+    },
+    cta: {
+      title: "Avete un terreno con un angolo scomodo?",
+      lede: "Di solito \xE8 l\xEC che sta la stanza migliore. Raccontatecelo \u2014 rispondiamo a ogni richiesta entro una settimana.",
+      button: "Scrivete allo studio"
+    },
+    planLabel: (title) => `Pianta generata di ${title}`
+  },
+  projects: {
+    eyebrow: "Opere",
+    title: "Ogni edificio, e la forma che ha reclamato",
+    lede: (total) => `${total} progetti, dal 1979 a oggi, tutti in Tamil Nadu e ad Auroville. Filtrate per tipo di edificio, oppure cercate un luogo, un materiale o una parola che vi incuriosisce.`,
+    searchLabel: "Cerca nei progetti",
+    searchPlaceholder: "Auroville, terra, cortile\u2026",
+    searchButton: "Cerca",
+    sortLabel: "Ordina per",
+    apply: "Applica",
+    allTypes: "Tutti i tipi",
+    showingPrefix: "Mostrati ",
+    showingMiddle: (total) => ` di ${total} progetti`,
+    showingFor: (q) => ` per \xAB${q}\xBB`,
+    showingIn: (type) => ` in ${type}`,
+    noneFor: (q) => `Nessun progetto corrisponde a \xAB${q}\xBB.`,
+    noneFilters: "Nessun progetto corrisponde a questi filtri.",
+    emptyTitle: "Niente si curva ancora cos\xEC.",
+    emptyBody: "Provate una ricerca pi\xF9 ampia, oppure cancellate i filtri e guardate tutto.",
+    clearFilters: "Cancella i filtri",
+    cardLabel: (title) => `Pianta di ${title}`,
+    disclaimer: "I progetti mostrati su questo sito sono contenuti dimostrativi. Le opere reali di Pierre Elouard comprendono Recueillement, Courage, l\u2019auditorium dell\u2019Alliance fran\xE7aise e edifici scolastici."
+  },
+  project: {
+    facts: {
+      client: "Committente",
+      location: "Luogo",
+      year: "Anno",
+      status: "Stato",
+      area: "Superficie",
+      materials: "Materiali",
+      awards: "Riconoscimenti"
+    },
+    asideTitle: "Ci\xF2 che i disegni dovevano risolvere",
+    previous: "Precedente",
+    next: "Successivo",
+    moreEyebrow: "Altro nello stesso spirito",
+    moreTitle: (type) => `Altre opere di tipo ${type.toLowerCase()}`,
+    caption: (title, year) => `Pianta generata \u2014 ${title}, ${year}. Non in scala.`,
+    planLabel: (title) => `Pianta di ${title}`,
+    disclaimer: "Contenuto dimostrativo: questo progetto \xE8 di fantasia. Le opere reali di Pierre Elouard comprendono Recueillement, Courage, l\u2019auditorium dell\u2019Alliance fran\xE7aise e edifici scolastici."
+  },
+  studio: {
+    eyebrow: "Studio",
+    title: "Pierre Elouard",
+    lede: "Architetto e costruttore autodidatta \xB7 Auroville, India",
+    portraitCaption: "Pierre Elouard \xB7 Auroville",
+    bioHeading: "Pierre Elouard",
+    bio: [
+      "Da pi\xF9 di cinquant\u2019anni Pierre Elouard contribuisce a dare forma ad Auroville, la citt\xE0 internazionale sperimentale del Tamil Nadu dedicata all\u2019unit\xE0 umana.",
+      "Arrivato dalla Francia nei primi anni di Auroville, trov\xF2 un altopiano arido ed eroso. Senza alcuna formazione da architetto, impar\xF2 come si costruisce Auroville stessa: facendo. Negli anni Settanta, nei primi cantieri, costru\xEC le prime case di Auromod\xE8le sotto la direzione di Roger Anger, architetto capo di Auroville. Con Cristo e altri fond\xF2 uno dei primi servizi di costruzione della comunit\xE0, che realizz\xF2 case, scuole e laboratori. Ogni progetto gli insegnava qualcosa di nuovo. Alla fine degli anni Ottanta era diventato il principale costruttore di Auroville: guidava una squadra di 250 artigiani e aveva realizzato quasi tutti i grandi edifici della citt\xE0. Pass\xF2 poi dalla costruzione alla progettazione.",
+      "Avendo imparato con le mani, Pierre ha sempre pensato che un buon edificio cominci da un rapporto consapevole con la materia. Ha passato decenni a trasmettere quel sapere. Ha formato muratori, falegnami ed elettricisti della regione, e si \xE8 battuto per la creazione di una scuola tecnica ad Auroville. Molti giovani architetti hanno imparato il mestiere nei suoi cantieri, come lui aveva imparato il suo.",
+      "La sua opera comprende Auroville e Puducherry: case private come Recueillement, abitazioni comunitarie come Courage, l\u2019auditorium dell\u2019Alliance fran\xE7aise nel parco di Maison Bellocq e edifici scolastici per i bambini della regione. Con il suo studio, Atmarati Architects, continua a progettare edifici adatti al clima dell\u2019India del Sud, che valorizzano il saper fare locale e lo spirito dei luoghi.",
+      "Dopo mezzo secolo, la vita di Pierre si confonde con la storia costruita di Auroville. Poche persone hanno fatto altrettanto per trasformare una visione sulla carta in una citt\xE0 dove si vive davvero."
+    ],
+    signoff: "Atmarati Architects \xB7 Auroville",
+    historyEyebrow: "Percorso",
+    historyTitle: "Cinquant\u2019anni di cantieri",
+    timeline: [
+      { year: "anni 1970", text: "Le prime case di Auromod\xE8le, sotto la direzione di Roger Anger, architetto capo di Auroville." },
+      { year: "anni 1970", text: "Con Cristo e altri fonda uno dei primi servizi di costruzione della comunit\xE0: case, scuole, laboratori." },
+      { year: "fine anni 1980", text: "Principale costruttore di Auroville: 250 artigiani e quasi tutti i grandi edifici della citt\xE0." },
+      { year: "anni 1990", text: "Passa dalla costruzione alla progettazione; forma muratori, falegnami ed elettricisti della regione." },
+      { year: "oggi", text: "Con Atmarati Architects progetta edifici adatti al clima dell\u2019India del Sud e attenti al saper fare locale." }
+    ],
+    transmissionEyebrow: "Trasmissione",
+    transmissionTitle: "Ci\xF2 che si trasmette",
+    transmission: [
+      "Ha formato muratori, falegnami ed elettricisti della regione.",
+      "Si \xE8 battuto per la creazione di una scuola tecnica ad Auroville.",
+      "Molti giovani architetti hanno imparato il mestiere nei suoi cantieri."
+    ],
+    workWith: "Lavorate con lo studio",
+    statsEyebrow: "Lo studio in cifre",
+    statsTitle: "Ci\xF2 che si pu\xF2 affermare",
+    stats: [
+      { label: "Anni ad Auroville", value: "53" },
+      { label: "Artigiani nel periodo di punta", value: "250" },
+      { label: "Citt\xE0", value: "Auroville e Puducherry" },
+      { label: "Studio", value: "Atmarati Architects" }
+    ],
+    fineprint: "Dati tratti dal percorso di Pierre Elouard ad Auroville; nulla \xE8 stimato.",
+    portraitLabel: "Disegno circolare astratto usato come ritratto dello studio"
+  },
+  journal: {
+    eyebrow: "Diario",
+    title: "Appunti dal tavolo da disegno",
+    lede: "Brevi testi sulle curve, sul monsone e sulle ragioni che un edificio porta a proprio favore.",
+    readMinutes: (n) => `${n} min di lettura`,
+    ctaTitle: "Preferite parlarne a voce?",
+    ctaLede: "Rispondiamo alle lettere, e rispondiamo sul serio.",
+    ctaButton: "Scrivete allo studio"
+  },
+  contact: {
+    eyebrow: "Richieste",
+    title: "Raccontateci il terreno",
+    lede: "Pi\xF9 siete precisi \u2014 una pendenza, un albero, una stanza che non ha mai funzionato \u2014 meglio possiamo rispondere. Rispondiamo a ogni richiesta entro una settimana, comprese quelle che non possiamo accettare.",
+    fields: {
+      name: "Nome",
+      email: "Email",
+      organisation: "Organizzazione",
+      projectType: "Tipo di progetto",
+      budget: "Budget",
+      message: "Il progetto",
+      consent: "Permesso di rispondere"
+    },
+    optional: "(facoltativo)",
+    chooseOne: "Scegliete\u2026",
+    budgetUndefined: "Preferisco non dirlo ora",
+    consentLabel: "Acconsento che Atmarati Architects mi risponda via email in merito a questa richiesta.",
+    messageCount: (n) => `${n} / 2000 caratteri`,
+    submit: "Invia la richiesta",
+    fineprint: "Conserviamo la vostra richiesta per rispondervi, e nulla di pi\xF9. Nessuna newsletter, nessun tracciamento.",
+    asideDirect: "Oppure scrivete direttamente",
+    asideHours: "Orari dello studio",
+    asideHoursText: "Da luned\xEC a gioved\xEC, 09:00 \u2013 18:00 IST. Visite su appuntamento; la mensola dei modelli vale il viaggio.",
+    asideNext: "Cosa succede dopo",
+    steps: [
+      "La leggiamo e rispondiamo entro una settimana.",
+      "Se il progetto \xE8 adatto, una chiamata e una visita al terreno \u2014 senza compenso.",
+      "Se non lo \xE8, ve lo diciamo e vi indichiamo chi \xE8 messo meglio di noi."
+    ],
+    errorSummaryForm: "La richiesta non \xE8 stata inviata",
+    errorSummaryFields: (n) => `Controllate ${n} ${n === 1 ? "campo" : "campi"}`,
+    thankYouTitle: "Grazie \u2014 la vostra richiesta \xE8 arrivata",
+    thankYouLede: (reference) => `Riferimento ${reference}. Rispondiamo a ogni richiesta entro una settimana, di solito prima. Se dovete aggiungere qualcosa, rispondete all\u2019email di conferma o citate il riferimento qui sopra.`,
+    thankYouCta: "Intanto guardate le opere",
+    thankYouBack: "Tornate allo studio",
+    projectTypes: {
+      house: "Nuova casa",
+      renovation: "Ristrutturazione",
+      reuse: "Riuso adattivo",
+      civic: "Civico o culturale",
+      hospitality: "Ospitalit\xE0",
+      competition: "Concorso o ricerca"
+    },
+    budgets: {
+      under100: "Meno di 100 k\u20AC",
+      "100to250": "100 k\u20AC \u2013 250 k\u20AC",
+      "250to750": "250 k\u20AC \u2013 750 k\u20AC",
+      over750: "750 k\u20AC e oltre",
+      undefined: "Non ancora definito"
+    },
+    honeypotLabel: "Lasciate vuoto questo campo"
+  },
+  form: {
+    errors: {
+      name: "Indicate il vostro nome \u2014 almeno 2 caratteri.",
+      nameLong: "Il nome supera gli 80 caratteri.",
+      email: "Questo indirizzo email non sembra corretto.",
+      emailMissing: "Indicate un indirizzo email.",
+      organisation: "Mantenete il nome dell\u2019organizzazione sotto i 120 caratteri.",
+      projectType: "Scegliete il tipo di progetto.",
+      message: "Ancora qualche parola \u2014 almeno 20 caratteri.",
+      messageLong: "Mantenete il messaggio sotto i 2000 caratteri.",
+      consent: "Confermate che possiamo rispondervi.",
+      expired: "Questo modulo \xE8 scaduto. Inviate di nuovo la richiesta \u2014 il testo qui sotto \xE8 conservato.",
+      tooMany: (minutes) => `Troppe richieste da questa connessione. Riprovate tra ${minutes} minuti.`,
+      rateLimited: (minutes) => `Lo studio ha ricevuto diverse richieste da questa connessione. Riprovate tra ${minutes} minuti, oppure scrivete direttamente a contact@atmarati.example.`,
+      bodyTooLarge: "Il messaggio era troppo lungo per essere inviato. Mantenetelo sotto i 2000 caratteri.",
+      badBody: "Il modulo non \xE8 stato letto. Riprovate."
+    }
+  },
+  errors: {
+    notFoundTitle: "Questa pagina non ha una pianta",
+    notFoundLede: "L\u2019indirizzo richiesto non fa parte dell\u2019edificio. Potrebbe essere stato rinominato, oppure il disegno potrebbe non essere mai esistito.",
+    notFoundCta: "Sfogliate i progetti",
+    serverTitle: "Qualcosa non ha funzionato da parte nostra",
+    serverLede: "La pagina non \xE8 stata disegnata. Se stavate inviando la richiesta, nulla di ci\xF2 che avete scritto \xE8 andato perduto \u2014 riprovate, oppure scrivete a contact@atmarati.example.",
+    serverCta: "Tornate allo studio",
+    serverSecondary: "Scriveteci invece",
+    backHome: "Tornate allo studio"
+  },
+  typologies: {
+    residential: "Residenziale",
+    cultural: "Culturale",
+    civic: "Civico",
+    hospitality: "Ospitalit\xE0",
+    reuse: "Riuso adattivo"
+  },
+  statuses: {
+    completed: "Completato",
+    inProgress: "In costruzione"
+  },
+  sorts: {
+    "year-desc": "Pi\xF9 recenti",
+    "year-asc": "Pi\xF9 vecchi",
+    "area-desc": "Pi\xF9 grandi",
+    "area-asc": "Pi\xF9 piccoli",
+    "title-asc": "A\u2013Z"
+  },
+  meta: {
+    home: {
+      title: "Atmarati Architects",
+      description: "Pierre Elouard, architetto ad Auroville dal 1972: edifici in terra e calce, disegnati come cerchi, archi e muri continui."
+    },
+    projects: {
+      title: "Opere",
+      description: "Progetti scelti di Atmarati Architects, ad Auroville e in tutto il Tamil Nadu."
+    },
+    project: (title, summary) => ({ title, description: summary }),
+    studio: {
+      title: "Studio",
+      description: "Pierre Elouard, architetto e costruttore autodidatta, ad Auroville da pi\xF9 di cinquant\u2019anni."
+    },
+    journal: {
+      title: "Diario",
+      description: "Brevi testi sulle curve, sul monsone e sulle ragioni che un edificio porta a proprio favore."
+    },
+    contact: {
+      title: "Richieste",
+      description: "Scrivete ad Atmarati Architects per un terreno, un programma o una stanza che non ha mai funzionato."
+    },
+    thankYou: { title: "Grazie", description: "La vostra richiesta \xE8 arrivata allo studio." },
+    notFound: { title: "Pagina non trovata", description: "Questa pagina non esiste." },
+    serverError: { title: "Errore del server", description: "Qualcosa non ha funzionato." },
+    expired: { title: "Modulo scaduto", description: "Inviate di nuovo la richiesta." },
+    invalid: { title: "Controllate il modulo", description: "Alcuni dati richiedono attenzione." },
+    notSent: { title: "Richiesta non inviata", description: "Controllate il modulo." },
+    tooMany: { title: "Troppe richieste", description: "Attendete prima di riprovare." }
+  }
+};
+
+// src/i18n/it-content.ts
+var itContent = {
+  projects: {
+    "casa-curva": {
+      title: "Casa Curva",
+      subtitle: "Una casa che tiene il giardino come una mano a coppa",
+      location: "Auroville, Tamil Nadu",
+      client: "Privato",
+      materials: ["Terra battuta", "Intonaco di calce", "Teak di recupero"],
+      summary: "Una casa a un piano disegnata come un\u2019unica curva continua intorno a un baniano, cos\xEC che ogni stanza si apra due volte: all\u2019ombra e al sole.",
+      story: [
+        "Il programma era dei pi\xF9 comuni \u2014 una casa per due persone e molti libri \u2014 ma il terreno chiedeva altro. Scendeva verso ovest con un vecchio baniano al centro, e una pianta rettangolare avrebbe significato abbattere l\u2019albero o costruire un corridoio accanto. Cos\xEC la casa \xE8 diventata una mezzaluna, e l\u2019albero il centro della pianta.",
+        "I muri sono in terra battuta ricavata dallo scavo, mescolata con un po\u2019 di calce e lasciata senza sigillante, cos\xEC le stanze cambiano leggermente colore con il monsone. Nulla in questa casa si incontra ad angolo retto tranne le librerie, che i committenti hanno voluto e che, alla fine, sembrano piacevolmente ostinate contro tutta quella curvatura."
+      ],
+      highlights: [
+        "Un unico muro di terra battuta, lungo 41 m, gettato in nove strati",
+        "Ogni stanza si apre sul cortile e su un giardino esterno",
+        "Nessun corridoio: il percorso \xE8 la parte pi\xF9 larga della curva"
+      ],
+      awards: ["Premio regionale per l\u2019edilizia in terra, 1981"]
+    },
+    "paviljoen-rond": {
+      title: "Padiglione Rotondo",
+      subtitle: "Una sala di lettura senza angoli in cui sedersi",
+      location: "Auroville, Zona Internazionale",
+      client: "Biblioteca di quartiere di Auroville",
+      materials: ["Casuarina", "Vetro colato", "Pannelli di cocco"],
+      summary: "Una sala pubblica di lettura circolare, costruita come un unico anello di costole di casuarina con un oculo vetrato al centro.",
+      story: [
+        "Il padiglione \xE8 un anello di 22 m di diametro, con un\u2019apertura di 6 m in sommit\xE0. In una giornata grigia la luce arriva come un cilindro morbido; nella stagione secca si sposta sul pavimento come un orologio lento. Le costole sono state ricavate da casuarine abbattute nella Cintura Verde e montate in undici giorni senza gru.",
+        "Le sedute seguono il muro in una panca lunga e ininterrotta. Non c\u2019\xE8 un posto ovvio per stare soli, ed era voluto: le bibliotecarie volevano una stanza in cui leggere in pubblico sembrasse compagnia e non esposizione."
+      ],
+      highlights: [
+        "38 costole di legno, ognuna di lunghezza diversa, da alberi abbattuti sul posto",
+        "Acustica calibrata con un soffitto di cocco che assorbe il registro medio",
+        "Si smonta su sei carri \u2014 il terreno \xE8 concesso solo per vent\u2019anni"
+      ],
+      awards: ["Premio indiano del legno, 1988 \u2014 menzione"]
+    },
+    "teahouse-of-nine-arcs": {
+      title: "Padiglione del t\xE8 dei nove archi",
+      subtitle: "Nove aperture, una stanza, quattro stagioni",
+      location: "Kodaikanal, Tamil Nadu",
+      client: "Scuola privata del t\xE8",
+      materials: ["Bamb\xF9", "Carta fatta a mano", "Pietra di fiume"],
+      summary: "Una sala da t\xE8 le cui pareti sono nove archi bassi, ognuno inquadra una parte diversa del giardino e ognuno si chiude con un pannello di carta.",
+      story: [
+        "Nove archi, nove viste. La stanza \xE8 abbastanza piccola perch\xE9 gli archi si leggano come un unico recinto smerlato e non come nove finestre separate, ma ognuno \xE8 posto a una profondit\xE0 diversa, cos\xEC il giardino arriva in nove sfumature di verde leggermente differenti.",
+        "Il pavimento \xE8 un\u2019unica lastra di pietra di fiume, consumata dove si passa. Abbiamo passato una stagione a decidere l\u2019altezza del davanzale \u2014 42 cm alla fine \u2014 perch\xE9 \xE8 l\u2019altezza alla quale un ospite seduto vede il muschio ma non la recinzione."
+      ],
+      highlights: [
+        "Nove archi a nove profondit\xE0, da 12 cm a 40 cm",
+        "I pannelli di carta chiudono la stanza senza sigillarla",
+        "Costruito da tre falegnami in un inverno di collina"
+      ],
+      awards: ["Premio Artigianato in architettura, Chennai, 1995"]
+    },
+    "cupula-library": {
+      title: "Biblioteca C\xFApula",
+      subtitle: "Una sala civica con una cupola che si sente",
+      location: "Puducherry",
+      client: "Municipio di Puducherry",
+      materials: ["Calcestruzzo di calce", "Terracotta", "Teak"],
+      summary: "Una biblioteca di quartiere organizzata intorno a una cupola bassa, con terrazze di lettura che salgono a spirale sulla sua superficie interna.",
+      story: [
+        "La cupola ha 31 m di diametro e solo 4 m di freccia \u2014 abbastanza bassa da leggersi come un soffitto sollevato e non come un monumento. Il suo intradosso porta un rivestimento acustico in calcestruzzo di calce, impresso con un motivo ripreso dalle piastrelle dell\u2019edificio accanto, pi\xF9 vecchio di due secoli.",
+        "Le terrazze salgono all\u2019interno della cupola in un\u2019unica spirale. Si sente voltare una pagina tre terrazze pi\xF9 in alto, cosa che le bibliotecarie ci avevano segnalato e che, dopo un mese, ci hanno chiesto di non cambiare."
+      ],
+      highlights: [
+        "Cupola in calcestruzzo di calce di 31 m, alta 4 m, gettata su una centina di terra temporanea",
+        "Le terrazze di lettura compiono 3,5 giri fino alla lanterna",
+        "Raffrescamento passivo: la cupola aspira aria attraverso tubi interrati"
+      ],
+      awards: ["Premio di architettura civile dell\u2019India del Sud, 2003"]
+    },
+    "the-clay-ring": {
+      title: "L\u2019anello di terra",
+      subtitle: "Dodici stanze intorno a un cortile d\u2019acqua",
+      location: "Auroville, Cintura Verde",
+      client: "Casa per ospiti privata",
+      materials: ["Terra battuta", "Calce", "Pietra tagliata"],
+      summary: "Una piccola casa per ospiti costruita come anello di dodici stanze curve intorno a un cortile d\u2019acqua basso, raffrescata da evaporazione e ombra.",
+      story: [
+        "Dodici stanze, nessun corridoio, nessuna porta che guarda un\u2019altra porta. Ogni stanza \xE8 un segmento dell\u2019anello e ognuna ha una forma leggermente diversa, perch\xE9 un anello diviso in dodici parti uguali produce comunque dodici stanze disuguali \u2014 un fatto che abbiamo scelto di goderci invece di correggere.",
+        "Il cortile contiene 20 cm d\u2019acqua. Tra aprile e ottobre abbassa di quattro gradi la temperatura delle stanze intorno senza un solo elemento meccanico. Nella stagione secca viene svuotato e diventa il luogo pi\xF9 silenzioso dell\u2019edificio."
+      ],
+      highlights: [
+        "Dodici stanze, dodici piante diverse, un solo anello",
+        "Il cortile evaporativo raffresca l\u2019anello di circa 4 \xB0C in estate",
+        "Muri in terra battuta di 60 cm, fatti con la terra del sito"
+      ],
+      awards: ["Premio indiano di design per l\u2019ospitalit\xE0, 2011"]
+    },
+    "rotunda-bathhouse": {
+      title: "Bagni Rotonda",
+      subtitle: "Un bagno pubblico costruito con tre cerchi",
+      location: "Mahabalipuram, Tamil Nadu",
+      client: "Citt\xE0 di Mahabalipuram",
+      materials: ["Mattone", "Pietra", "Ghisa"],
+      summary: "Tre rotonde che si intrecciano \u2014 calda, tiepida, fredda \u2014 per riportare in vita una tradizione di bagno pubblico accanto alle antiche vasche del tempio.",
+      story: [
+        "Tre cerchi di dimensioni diverse, tangenti tra loro, ognuno con la propria temperatura e il proprio carattere acustico. La stanza calda \xE8 piccola e rumorosa d\u2019acqua; quella fredda \xE8 grande e silenziosa; quella tiepida, in mezzo, \xE8 dove la gente parla.",
+        "I mattoni provengono dall\u2019ala demolita del mercato vicino, puliti a mano e posati con lo stesso apparecchio. Circa un terzo dell\u2019edificio \xE8, materialmente, un altro edificio."
+      ],
+      highlights: [
+        "Tre rotonde tangenti di 9 m, 14 m e 21 m",
+        "Il 31 % della muratura viene da una demolizione vicina",
+        "Tutte le vasche sono senza gradini e accessibili in carrozzina"
+      ],
+      awards: ["Premio del patrimonio vivente, 2018"]
+    },
+    "silo-sonata": {
+      title: "Sonata dei silos",
+      subtitle: "Otto silos per il grano, una sala da concerto",
+      location: "Auroville, Zona Industriale",
+      client: "Fondazione culturale di Auroville",
+      materials: ["Cemento armato", "Acciaio", "Legno di recupero"],
+      summary: "Otto silos per il grano in disuso svuotati per diventare una sala da concerto da 900 posti, conservando i cilindri come stanza stessa.",
+      story: [
+        "Gli otto cilindri sono stati svuotati invece che demoliti. Le loro pareti sono diventate le pareti della sala; gli spazi tra loro, foyer, banconi del t\xE8 e scale. Sono stati aggiunti solo due nuovi elementi strutturali, entrambi circolari.",
+        "Il programma acustico chiedeva una scatola rettangolare. Abbiamo offerto otto cilindri e molta persuasione, e dopo la prima prova i musicisti hanno chiesto se il cemento potesse restare non verniciato. \xC8 rimasto cos\xEC."
+      ],
+      highlights: [
+        "8 cilindri conservati; 0 demoliti",
+        "Nuova struttura limitata a due nuclei circolari",
+        "Tempo di riverbero 2,1 s, misurato, senza amplificazione"
+      ],
+      awards: ["Premio per il riuso adattivo, 2022", "Premio acustica per sale da concerto, 2023"]
+    },
+    "sunroom-for-two": {
+      title: "La stanza del sole",
+      subtitle: "Una stanza di 34 m\xB2 che segue il sole",
+      location: "Auroville, Tamil Nadu",
+      client: "Privato",
+      materials: ["Legno lamellare", "Isolamento in cocco", "Intonaco di argilla"],
+      summary: "Uno studio da giardino per due illustratori: una stanza rotonda, una scrivania curva e una finestra che segue il pomeriggio.",
+      story: [
+        "Un\u2019unica stanza rotonda in un giardino sul retro, 6,6 m di diametro, con una scrivania curva che segue il muro per 4 m. Il tetto \xE8 un cono basso in legno lamellare che si solleva di 30 cm al centro, quanto basta per tirare l\u2019aria calda verso l\u2019alto e fuori attraverso un anello di piccole aperture.",
+        "I lavori sono iniziati a gennaio e dovrebbero finire prima del monsone. I committenti hanno chiesto, ragionevolmente, che la scrivania sia completata per prima."
+      ],
+      highlights: [
+        "Una stanza di 6,6 m di diametro, senza angoli",
+        "Scrivania curva di 4 m in un unico pezzo lamellare",
+        "Pareti in cocco con intonaco di argilla, traspiranti e riparabili"
+      ],
+      awards: []
+    }
+  },
+  journal: [
+    {
+      slug: "against-the-right-angle",
+      title: "Contro l\u2019angolo retto",
+      body: [
+        "Un angolo retto non \xE8 neutro. \xC8 una decisione su come una persona si muover\xE0, dove si fermer\xE0 e cosa riuscir\xE0 a vedere senza girare la testa. Ne costruiamo milioni e poi ci chiediamo perch\xE9 gli edifici sembrino pratiche d\u2019ufficio.",
+        "Qui la terra rossa e il monsone decidono molto. Un muro dritto prende il sole di mezzogiorno in faccia; un muro curvo lo lascia scivolare. Non \xE8 una preferenza estetica, \xE8 una questione di temperatura alle quattro del pomeriggio.",
+        "Ci\xF2 contro cui sono, alla fine, non \xE8 l\u2019angolo ma la presunzione. L\u2019angolo dovrebbe dover argomentare a proprio favore, come fa una curva."
+      ]
+    },
+    {
+      slug: "nine-arcs-nine-depths",
+      title: "Nove archi, nove profondit\xE0",
+      body: [
+        "Il padiglione del t\xE8 mi ha insegnato che una forma ripetuta \xE8 interessante solo se ripetuta in modo imperfetto. Nove archi identici sarebbero stati un diagramma. Nove archi a nove profondit\xE0 sono diventati una stanza.",
+        "Abbiamo costruito tre modelli a grandezza naturale in laboratorio e ci siamo seduti in ognuno per un pomeriggio. Le differenze tra loro andavano da 8 a 30 cm. Tutti sapevano distinguerli subito, e nessuno sapeva dire perch\xE9. \xC8 questa la scala alla quale gli edifici si vivono davvero."
+      ]
+    },
+    {
+      slug: "what-the-silo-kept",
+      title: "Ci\xF2 che il silo ha conservato",
+      body: [
+        "Il riuso adattivo viene di solito descritto come un risparmio. \xC8 anche una trattativa con un edificio che ha opinioni. I silos avevano pareti di 400 mm e nessuna finestra, e ogni nostro primo schema cercava di ammorbidirli.",
+        "Sono stati i musicisti a decidere. Sono entrati nei cilindri vuoti, hanno cantato un accordo e ci hanno chiesto di lasciare in pace il cemento. La sala finale \xE8 per il 71 % materia originale in volume, e le parti che abbiamo aggiunto sono le cose pi\xF9 silenziose della stanza."
+      ]
+    },
+    {
+      slug: "notes-on-a-round-house",
+      title: "Appunti su una casa rotonda",
+      body: [
+        "Tutti vi mettono in guardia sui mobili. S\xEC, una stanza rotonda \xE8 scomoda per una credenza. Ma una stanza rotonda \xE8 generosa con un letto, una stuoia, una sedia e una persona che legge all\u2019ombra, che \xE8 quasi tutto ci\xF2 per cui serve una casa qui.",
+        "La vera difficolt\xE0 \xE8 la porta. In una curva, il telaio della porta deve essere convinto a essere dritto, oppure tutto il muro deve ispessirsi per accoglierlo. A Casa Curva abbiamo ispessito il muro e trasformato gli stipi in sedili."
+      ]
+    }
+  ]
+};
+
 // src/i18n/index.ts
 var PACKS = {
   fr: { strings: fr, content: frContent },
   en: { strings: en, content: enContent },
-  es: { strings: es, content: esContent }
+  es: { strings: es, content: esContent },
+  it: { strings: it, content: itContent }
 };
 function packFor(locale) {
   return PACKS[locale] ?? PACKS.fr;
@@ -7085,6 +7599,11 @@ async function handle(req, res) {
     res.end("Not found");
     return;
   }
+  if (pathname === "/favicon.ico") {
+    res.writeHead(302, { Location: "/assets/favicon.svg" });
+    res.end();
+    return;
+  }
   if (pathname === "/robots.txt") {
     res.writeHead(200, { "Content-Type": "text/plain; charset=utf-8" });
     res.end(`User-agent: *
@@ -7349,7 +7868,7 @@ function isEntryPoint() {
 if (isEntryPoint()) {
   const server = createApp();
   server.listen(PORT, HOST, () => {
-    console.log(`Atmarati Architects running at http://${HOST}:${PORT} (fr at /, en at /en, es at /es)`);
+    console.log(`Atmarati Architects running at http://${HOST}:${PORT} (fr at /, en at /en, es at /es, it at /it)`);
   });
   const shutdown = () => {
     console.log("\nClosing\u2026");

@@ -24,6 +24,12 @@ const PAGES = [
   ['/es/proyectos', 'es-projects'],
   ['/es/proyectos/casa-curva', 'es-project'],
   ['/es/contacto', 'es-contact'],
+  ['/it', 'it-home'],
+  ['/it/progetti', 'it-projects'],
+  ['/it/progetti/casa-curva', 'it-project'],
+  ['/it/studio', 'it-studio'],
+  ['/it/diario', 'it-journal'],
+  ['/it/contatti', 'it-contact'],
   ['/nope', 'notfound'],
 ];
 const WIDTHS = [320, 375, 414, 768, 1024, 1280, 1440, 1920];

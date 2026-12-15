@@ -314,6 +314,13 @@ async function handle(req: IncomingMessage, res: ServerResponse): Promise<void> 
     return;
   }
 
+  if (pathname === '/favicon.ico') {
+    // Browsers ask for this whether or not a <link rel="icon"> is declared.
+    res.writeHead(302, { Location: '/assets/favicon.svg' });
+    res.end();
+    return;
+  }
+
   if (pathname === '/robots.txt') {
     res.writeHead(200, { 'Content-Type': 'text/plain; charset=utf-8' });
     res.end(`User-agent: *\nAllow: /\nSitemap: ${ORIGIN}/sitemap.xml\n`);
@@ -606,7 +613,7 @@ function isEntryPoint(): boolean {
 if (isEntryPoint()) {
   const server = createApp();
   server.listen(PORT, HOST, () => {
-    console.log(`Atmarati Architects running at http://${HOST}:${PORT} (fr at /, en at /en, es at /es)`);
+    console.log(`Atmarati Architects running at http://${HOST}:${PORT} (fr at /, en at /en, es at /es, it at /it)`);
   });
   const shutdown = () => {
     console.log('\nClosing…');

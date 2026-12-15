@@ -10,20 +10,26 @@ import type { Locale } from './types.ts';
 
 export type { Locale };
 
-export const LOCALES: readonly Locale[] = ['fr', 'en', 'es'];
+export const LOCALES: readonly Locale[] = ['fr', 'en', 'es', 'it'];
 export const DEFAULT_LOCALE: Locale = 'fr';
 
 export const LOCALE_LABEL: Record<Locale, string> = {
   fr: 'Français',
   en: 'English',
   es: 'Español',
+  it: 'Italiano',
 };
 
 /** Value for <html lang> and hreflang. */
-export const LOCALE_TAG: Record<Locale, string> = { fr: 'fr', en: 'en', es: 'es' };
+export const LOCALE_TAG: Record<Locale, string> = { fr: 'fr', en: 'en', es: 'es', it: 'it' };
 
 /** BCP 47 tags for Intl formatting. */
-export const DATE_LOCALE: Record<Locale, string> = { fr: 'fr-FR', en: 'en-GB', es: 'es-ES' };
+export const DATE_LOCALE: Record<Locale, string> = {
+  fr: 'fr-FR',
+  en: 'en-GB',
+  es: 'es-ES',
+  it: 'it-IT',
+};
 
 export type PageKey =
   | 'home'
@@ -72,6 +78,15 @@ export const ROUTES: Record<Locale, RouteSet> = {
     journal: '/es/diario',
     contact: '/es/contacto',
     thankYou: '/es/contacto/gracias',
+  },
+  it: {
+    home: '/it',
+    projects: '/it/progetti',
+    projectBase: '/it/progetti/',
+    studio: '/it/studio',
+    journal: '/it/diario',
+    contact: '/it/contatti',
+    thankYou: '/it/contatti/grazie',
   },
 };
 

@@ -9,6 +9,8 @@ import { en } from './en.ts';
 import { enContent } from './en-content.ts';
 import { es } from './es.ts';
 import { esContent } from './es-content.ts';
+import { it } from './it.ts';
+import { itContent } from './it-content.ts';
 
 export type { Strings };
 
@@ -21,6 +23,7 @@ export const PACKS: Record<Locale, Pack> = {
   fr: { strings: fr, content: frContent },
   en: { strings: en, content: enContent },
   es: { strings: es, content: esContent },
+  it: { strings: it, content: itContent },
 };
 
 export function packFor(locale: Locale): Pack {
