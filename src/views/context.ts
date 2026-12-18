@@ -14,6 +14,8 @@ export interface Ctx {
   path: string;
   links: RouteSet;
   alternates: Record<Locale, string>;
+  /** Absolute origin, e.g. https://pe-mocha.vercel.app — for canonical and hreflang. */
+  origin: string;
 }
 
 export function number(ctx: Ctx, value: number): string {

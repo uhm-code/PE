@@ -6510,7 +6510,7 @@ function each(items, fn) {
 var iconSun = `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.6M12 18.8v2.6M2.6 12h2.6M18.8 12h2.6M5.4 5.4l1.9 1.9M16.7 16.7l1.9 1.9M18.6 5.4l-1.9 1.9M7.3 16.7l-1.9 1.9"/></svg>`;
 var iconMoon = `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 14.4A8.4 8.4 0 0 1 9.6 4a8.6 8.6 0 1 0 10.4 10.4Z"/></svg>`;
 function layout({ ctx, meta, nonce, body, page }) {
-  const { s, links, alternates, locale } = ctx;
+  const { s, links, alternates, locale, origin } = ctx;
   const title = page === "home" ? `${s.site.name} \u2014 ${s.site.tagline}` : `${meta.title} \u2014 ${s.site.name}`;
   const nav = [
     { href: links.projects, label: s.nav.work, key: "projects" },
@@ -6529,12 +6529,12 @@ function layout({ ctx, meta, nonce, body, page }) {
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>${title}</title>
 <meta name="description" content="${meta.description}" />
-<link rel="canonical" href="${alternates[locale]}" />
+<link rel="canonical" href="${origin}${alternates[locale]}" />
 ${LOCALES.map(
-    (alt) => html`<link rel="alternate" hreflang="${LOCALE_TAG[alt]}" href="${alternates[alt]}" />
+    (alt) => html`<link rel="alternate" hreflang="${LOCALE_TAG[alt]}" href="${origin}${alternates[alt]}" />
 `
   )}
-<link rel="alternate" hreflang="x-default" href="${alternates.fr}" />
+<link rel="alternate" hreflang="x-default" href="${origin}${alternates.fr}" />
 <meta name="color-scheme" content="light dark" />
 <meta name="theme-color" content="#f7f1e8" media="(prefers-color-scheme: light)" />
 <meta name="theme-color" content="#141210" media="(prefers-color-scheme: dark)" />
@@ -6543,7 +6543,8 @@ ${meta.noindex ? raw('<meta name="robots" content="noindex" />') : ""}
 <meta property="og:site_name" content="${s.site.name}" />
 <meta property="og:title" content="${meta.title}" />
 <meta property="og:description" content="${meta.description}" />
-<meta property="og:image" content="/assets/og.svg" />
+<meta property="og:image" content="${origin}/assets/og.svg" />
+<meta property="og:url" content="${origin}${alternates[locale]}" />
 <meta property="og:locale" content="${LOCALE_TAG[locale]}" />
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
 <link rel="stylesheet" href="/assets/styles.css" />
@@ -7432,7 +7433,7 @@ function securityHeaders(nonce) {
     "Cross-Origin-Opener-Policy": "same-origin"
   };
 }
-function buildCtx(match) {
+function buildCtx(match, origin = ORIGIN) {
   const pack = packFor(match.locale);
   return {
     locale: match.locale,
@@ -7441,6 +7442,7 @@ function buildCtx(match) {
     projects: projectsFor(pack.content),
     journal: journalFor(pack.content),
     path: match.path,
+    origin,
     links: {
       home: pathFor(match.locale, "home"),
       projects: pathFor(match.locale, "projects"),
@@ -7453,9 +7455,15 @@ function buildCtx(match) {
     alternates: alternatePaths(match)
   };
 }
-function fallbackCtx(pathname) {
+function fallbackCtx(pathname, origin = ORIGIN) {
   const locale = LOCALES.find((candidate) => candidate !== DEFAULT_LOCALE && pathname.startsWith(`/${candidate}`)) ?? DEFAULT_LOCALE;
-  return buildCtx({ locale, page: "home", path: pathname });
+  return buildCtx({ locale, page: "home", path: pathname }, origin);
+}
+function requestOrigin(req) {
+  if (process.env.SITE_ORIGIN) return process.env.SITE_ORIGIN.replace(/\/+$/, "");
+  const proto = String(req.headers["x-forwarded-proto"] ?? "http").split(",")[0].trim();
+  const host = String(req.headers["x-forwarded-host"] ?? req.headers.host ?? "localhost").split(",")[0].trim();
+  return `${proto}://${host}`;
 }
 function renderPage(res, ctx, page, rendered, meta) {
   const nonce = res.getHeader("x-nonce");
@@ -7540,19 +7548,19 @@ async function serveStatic(pathname, res) {
     return false;
   }
 }
-function sitemap() {
+function sitemap(origin = ORIGIN) {
   const entries = [];
   const pages = ["home", "projects", "studio", "journal", "contact"];
   const emit = (locale, page, slug) => {
     const match = { locale, page, slug, path: pathFor(locale, page, slug) };
     const alternates = alternatePaths(match);
     const links = LOCALES.map(
-      (alt) => `    <xhtml:link rel="alternate" hreflang="${LOCALE_TAG[alt]}" href="${ORIGIN}${alternates[alt]}" />`
+      (alt) => `    <xhtml:link rel="alternate" hreflang="${LOCALE_TAG[alt]}" href="${origin}${alternates[alt]}" />`
     ).join("\n");
     return `  <url>
-    <loc>${ORIGIN}${alternates[locale]}</loc>
+    <loc>${origin}${alternates[locale]}</loc>
 ${links}
-    <xhtml:link rel="alternate" hreflang="x-default" href="${ORIGIN}${alternates.fr}" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="${origin}${alternates.fr}" />
   </url>`;
   };
   const slugs = projectsFor(packFor(DEFAULT_LOCALE).content).map((project) => project.slug);
@@ -7593,6 +7601,7 @@ async function handle(req, res) {
   for (const [key, value] of Object.entries(securityHeaders(nonce))) res.setHeader(key, value);
   const url = new URL(req.url ?? "/", `http://${req.headers.host ?? "localhost"}`);
   const pathname = url.pathname.replace(/\/{2,}/g, "/");
+  const origin = requestOrigin(req);
   if (pathname.startsWith("/assets/")) {
     if (await serveStatic(pathname, res)) return;
     res.writeHead(404, { "Content-Type": "text/plain; charset=utf-8" });
@@ -7608,13 +7617,13 @@ async function handle(req, res) {
     res.writeHead(200, { "Content-Type": "text/plain; charset=utf-8" });
     res.end(`User-agent: *
 Allow: /
-Sitemap: ${ORIGIN}/sitemap.xml
+Sitemap: ${origin}/sitemap.xml
 `);
     return;
   }
   if (pathname === "/sitemap.xml") {
     res.writeHead(200, { "Content-Type": "application/xml; charset=utf-8" });
-    res.end(sitemap());
+    res.end(sitemap(origin));
     return;
   }
   if (pathname === "/healthz") {
@@ -7636,14 +7645,14 @@ Sitemap: ${ORIGIN}/sitemap.xml
   }
   const match = matchRoute(pathname);
   if (!match) {
-    const ctx2 = fallbackCtx(pathname);
+    const ctx2 = fallbackCtx(pathname, origin);
     renderPage(res, ctx2, "home", { status: 404, body: notFoundPage(ctx2) }, {
       ...ctx2.s.meta.notFound,
       noindex: true
     });
     return;
   }
-  const ctx = buildCtx(match);
+  const ctx = buildCtx(match, origin);
   if (match.page === "home" && req.method === "GET") {
     renderPage(res, ctx, "home", { status: 200, body: homePage(ctx) }, metaFor(ctx, "home"));
     return;
@@ -7839,7 +7848,7 @@ function createApp() {
     handle(req, res).catch((error) => {
       console.error("[error]", error);
       try {
-        const ctx = fallbackCtx(req.url ?? "/");
+        const ctx = fallbackCtx(req.url ?? "/", requestOrigin(req));
         const nonce = res.getHeader("x-nonce");
         const doc = layout({
           ctx,

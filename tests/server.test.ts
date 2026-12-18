@@ -72,11 +72,14 @@ test('every localised page responds 200', async () => {
 
 test('hreflang alternates and canonical point at the right locale', async () => {
   const body = await (await fetch(`${base}/en/projects`)).text();
-  assert.match(body, /<link rel="canonical" href="\/en\/projects" \/>/);
-  assert.match(body, /hreflang="fr" href="\/projets"/);
-  assert.match(body, /hreflang="en" href="\/en\/projects"/);
-  assert.match(body, /hreflang="es" href="\/es\/proyectos"/);
-  assert.match(body, /hreflang="x-default" href="\/projets"/);
+  // Absolute URLs: hreflang is only valid fully qualified.
+  assert.match(body, new RegExp(`<link rel="canonical" href="${base}/en/projects" />`));
+  assert.match(body, new RegExp(`hreflang="fr" href="${base}/projets"`));
+  assert.match(body, new RegExp(`hreflang="en" href="${base}/en/projects"`));
+  assert.match(body, new RegExp(`hreflang="es" href="${base}/es/proyectos"`));
+  assert.match(body, new RegExp(`hreflang="it" href="${base}/it/progetti"`));
+  assert.match(body, new RegExp(`hreflang="x-default" href="${base}/projets"`));
+  assert.match(body, new RegExp(`property="og:url" content="${base}/en/projects"`));
 });
 
 test('the language switcher marks the current language', async () => {

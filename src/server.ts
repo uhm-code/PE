@@ -120,7 +120,7 @@ function securityHeaders(nonce: string): Record<string, string> {
   };
 }
 
-function buildCtx(match: RouteMatch): Ctx {
+function buildCtx(match: RouteMatch, origin: string = ORIGIN): Ctx {
   const pack = packFor(match.locale);
   return {
     locale: match.locale,
@@ -129,6 +129,7 @@ function buildCtx(match: RouteMatch): Ctx {
     projects: projectsFor(pack.content),
     journal: journalFor(pack.content),
     path: match.path,
+    origin,
     links: {
       home: pathFor(match.locale, 'home'),
       projects: pathFor(match.locale, 'projects'),
@@ -143,11 +144,21 @@ function buildCtx(match: RouteMatch): Ctx {
 }
 
 /** A context for pages that exist outside the route table (404, 500). */
-function fallbackCtx(pathname: string): Ctx {
+function fallbackCtx(pathname: string, origin: string = ORIGIN): Ctx {
   const locale: Locale =
     LOCALES.find((candidate) => candidate !== DEFAULT_LOCALE && pathname.startsWith(`/${candidate}`)) ??
     DEFAULT_LOCALE;
-  return buildCtx({ locale, page: 'home', path: pathname });
+  return buildCtx({ locale, page: 'home', path: pathname }, origin);
+}
+
+/** Absolute origin of this request: SITE_ORIGIN when set, else the Host header. */
+function requestOrigin(req: IncomingMessage): string {
+  if (process.env.SITE_ORIGIN) return process.env.SITE_ORIGIN.replace(/\/+$/, '');
+  const proto = String(req.headers['x-forwarded-proto'] ?? 'http').split(',')[0].trim();
+  const host = String(req.headers['x-forwarded-host'] ?? req.headers.host ?? 'localhost')
+    .split(',')[0]
+    .trim();
+  return `${proto}://${host}`;
 }
 
 function renderPage(
@@ -253,7 +264,7 @@ async function serveStatic(pathname: string, res: ServerResponse): Promise<boole
   }
 }
 
-function sitemap(): string {
+function sitemap(origin: string = ORIGIN): string {
   const entries: string[] = [];
   const pages: PageKey[] = ['home', 'projects', 'studio', 'journal', 'contact'];
 
@@ -262,9 +273,9 @@ function sitemap(): string {
     const alternates = alternatePaths(match);
     const links = LOCALES.map(
       (alt) =>
-        `    <xhtml:link rel="alternate" hreflang="${LOCALE_TAG[alt]}" href="${ORIGIN}${alternates[alt]}" />`,
+        `    <xhtml:link rel="alternate" hreflang="${LOCALE_TAG[alt]}" href="${origin}${alternates[alt]}" />`,
     ).join('\n');
-    return `  <url>\n    <loc>${ORIGIN}${alternates[locale]}</loc>\n${links}\n    <xhtml:link rel="alternate" hreflang="x-default" href="${ORIGIN}${alternates.fr}" />\n  </url>`;
+    return `  <url>\n    <loc>${origin}${alternates[locale]}</loc>\n${links}\n    <xhtml:link rel="alternate" hreflang="x-default" href="${origin}${alternates.fr}" />\n  </url>`;
   };
 
   const slugs = projectsFor(packFor(DEFAULT_LOCALE).content).map((project) => project.slug);
@@ -306,6 +317,7 @@ async function handle(req: IncomingMessage, res: ServerResponse): Promise<void> 
 
   const url = new URL(req.url ?? '/', `http://${req.headers.host ?? 'localhost'}`);
   const pathname = url.pathname.replace(/\/{2,}/g, '/');
+  const origin = requestOrigin(req);
 
   if (pathname.startsWith('/assets/')) {
     if (await serveStatic(pathname, res)) return;
@@ -323,13 +335,13 @@ async function handle(req: IncomingMessage, res: ServerResponse): Promise<void> 
 
   if (pathname === '/robots.txt') {
     res.writeHead(200, { 'Content-Type': 'text/plain; charset=utf-8' });
-    res.end(`User-agent: *\nAllow: /\nSitemap: ${ORIGIN}/sitemap.xml\n`);
+    res.end(`User-agent: *\nAllow: /\nSitemap: ${origin}/sitemap.xml\n`);
     return;
   }
 
   if (pathname === '/sitemap.xml') {
     res.writeHead(200, { 'Content-Type': 'application/xml; charset=utf-8' });
-    res.end(sitemap());
+    res.end(sitemap(origin));
     return;
   }
 
@@ -355,7 +367,7 @@ async function handle(req: IncomingMessage, res: ServerResponse): Promise<void> 
   const match = matchRoute(pathname);
 
   if (!match) {
-    const ctx = fallbackCtx(pathname);
+    const ctx = fallbackCtx(pathname, origin);
     renderPage(res, ctx, 'home', { status: 404, body: notFoundPage(ctx) }, {
       ...ctx.s.meta.notFound,
       noindex: true,
@@ -363,7 +375,7 @@ async function handle(req: IncomingMessage, res: ServerResponse): Promise<void> 
     return;
   }
 
-  const ctx = buildCtx(match);
+  const ctx = buildCtx(match, origin);
 
   if (match.page === 'home' && req.method === 'GET') {
     renderPage(res, ctx, 'home', { status: 200, body: homePage(ctx) }, metaFor(ctx, 'home'));
@@ -581,7 +593,7 @@ export function createApp() {
     handle(req, res).catch((error: unknown) => {
       console.error('[error]', error);
       try {
-        const ctx = fallbackCtx(req.url ?? '/');
+        const ctx = fallbackCtx(req.url ?? '/', requestOrigin(req));
         const nonce = res.getHeader('x-nonce') as string;
         const doc = layout({
           ctx,

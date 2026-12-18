@@ -22,7 +22,7 @@ const iconSun = `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><
 const iconMoon = `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 14.4A8.4 8.4 0 0 1 9.6 4a8.6 8.6 0 1 0 10.4 10.4Z"/></svg>`;
 
 export function layout({ ctx, meta, nonce, body, page }: LayoutOptions): SafeHtml {
-  const { s, links, alternates, locale } = ctx;
+  const { s, links, alternates, locale, origin } = ctx;
   const title =
     page === 'home' ? `${s.site.name} — ${s.site.tagline}` : `${meta.title} — ${s.site.name}`;
 
@@ -45,13 +45,13 @@ export function layout({ ctx, meta, nonce, body, page }: LayoutOptions): SafeHtm
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>${title}</title>
 <meta name="description" content="${meta.description}" />
-<link rel="canonical" href="${alternates[locale]}" />
+<link rel="canonical" href="${origin}${alternates[locale]}" />
 ${LOCALES.map(
   (alt) =>
-    html`<link rel="alternate" hreflang="${LOCALE_TAG[alt]}" href="${alternates[alt]}" />
+    html`<link rel="alternate" hreflang="${LOCALE_TAG[alt]}" href="${origin}${alternates[alt]}" />
 `,
 )}
-<link rel="alternate" hreflang="x-default" href="${alternates.fr}" />
+<link rel="alternate" hreflang="x-default" href="${origin}${alternates.fr}" />
 <meta name="color-scheme" content="light dark" />
 <meta name="theme-color" content="#f7f1e8" media="(prefers-color-scheme: light)" />
 <meta name="theme-color" content="#141210" media="(prefers-color-scheme: dark)" />
@@ -60,7 +60,8 @@ ${meta.noindex ? raw('<meta name="robots" content="noindex" />') : ''}
 <meta property="og:site_name" content="${s.site.name}" />
 <meta property="og:title" content="${meta.title}" />
 <meta property="og:description" content="${meta.description}" />
-<meta property="og:image" content="/assets/og.svg" />
+<meta property="og:image" content="${origin}/assets/og.svg" />
+<meta property="og:url" content="${origin}${alternates[locale]}" />
 <meta property="og:locale" content="${LOCALE_TAG[locale]}" />
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
 <link rel="stylesheet" href="/assets/styles.css" />

@@ -34,7 +34,7 @@ const PAGES = [
 ];
 const WIDTHS = [320, 375, 414, 768, 1024, 1280, 1440, 1920];
 
-const report = { overflow: [], consoleErrors: [], interactions: {}, shots: [] };
+const report = { overflow: [], consoleErrors: [], failedRequests: [], interactions: {}, shots: [] };
 
 const browser = await puppeteer.launch({
   executablePath: CHROME,
@@ -49,6 +49,9 @@ page.on('console', (msg) => {
   if (msg.type() === 'error') report.consoleErrors.push(`error: ${msg.text()}`);
 });
 page.on('pageerror', (err) => report.consoleErrors.push(`pageerror: ${err.message}`));
+page.on('response', (res) => {
+  if (res.status() >= 400) report.failedRequests.push(`${res.status()} ${res.url()}`);
+});
 
 // --- overflow audit -------------------------------------------------------
 for (const [path] of PAGES) {
